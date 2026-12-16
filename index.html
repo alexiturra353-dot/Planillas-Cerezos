@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario Cerezos - Fundo</title>
+  <style>
+    /* =====================================================================
+       ESTILOS 100% AUTOCONTENIDOS (OFFLINE + SINCRONIZACIÓN EN LA NUBE)
+       ===================================================================== */
+    :root {
+      --bg-base: #f4f7f5;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-solid: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #94a3b8;
+      --border-color: rgba(226, 232, 240, 0.95);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -8px rgba(15, 23, 42, 0.16);
+
+      /* Paleta Agrícola */
+      --adultas-main: #059669;
+      --adultas-dark: #047857;
+      --adultas-soft: #ecfdf5;
+      --adultas-border: #a7f3d0;
+
+      --formacion-main: #d97706;
+      --formacion-bar: #84cc16;
+      --formacion-dark: #b45309;
+      --formacion-soft: #fffbeb;
+      --formacion-border: #fde68a;
+
+      --secas-main: #dc2626;
+      --secas-dark: #b91c1c;
+      --secas-soft: #fef2f2;
+      --secas-border: #fecaca;
+
+      --orient-bg: #f8fafc;
+      --orient-text: #334155;
+      --orient-border: #e2e8f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-base: #0b110e;
+        --bg-card: rgba(22, 32, 27, 0.92);
+        --bg-card-solid: #16201b;
+        --bg-subtle: #1e2b24;
+        --bg-input: #141d18;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --text-faint: #64748b;
+        --border-color: rgba(51, 65, 85, 0.55);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 20px 35px -8px rgba(0, 0, 0, 0.65);
+
+        --adultas-main: #10b981;
+        --adultas-dark: #34d399;
+        --adultas-soft: rgba(16, 185, 129, 0.14);
+        --adultas-border: rgba(16, 185, 129, 0.3);
+
+        --formacion-main: #fbbf24;
+        --formacion-bar: #a3e635;
+        --formacion-dark: #fcd34d;
+        --formacion-soft: rgba(245, 158, 11, 0.14);
+        --formacion-border: rgba(245, 158, 11, 0.3);
+
+        --secas-main: #f87171;
+        --secas-dark: #fca5a5;
+        --secas-soft: rgba(248, 113, 113, 0.14);
+        --secas-border: rgba(248, 113, 113, 0.3);
+
+        --orient-bg: rgba(30, 41, 59, 0.6);
+        --orient-text: #cbd5e1;
+        --orient-border: rgba(71, 85, 105, 0.5);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(5, 150, 105, 0.11) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(220, 38, 38, 0.05) 0px, transparent 50%);
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+      padding-bottom: 3.5rem;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Animaciones fluidas */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes backdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulsePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-view {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-card {
+      opacity: 0;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .modal-backdrop-anim {
+      animation: backdropIn 0.2s ease-out forwards;
+    }
+
+    .modal-panel-anim {
+      animation: scaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .stat-pop {
+      animation: pulsePop 0.25s ease-out;
+    }
+
+    .spin-icon {
+      display: inline-block;
+      animation: spin 0.9s linear infinite;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      max-width: 76rem;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 2.55rem;
+      height: 2.55rem;
+      border-radius: 0.9rem;
+      background: linear-gradient(135deg, #059669, #dc2626);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .sync-status-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+
+    .status-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .status-dot.online { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+    .status-dot.syncing { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+    .status-dot.offline { background: #ef4444; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-header:active {
+      transform: scale(0.95);
+    }
+
+    .btn-refresh {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-refresh:hover {
+      border-color: var(--adultas-main);
+    }
+
+    .btn-editor-off {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-editor-off:hover {
+      background: #1e293b;
+    }
+
+    .btn-editor-on {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-editor-on:hover {
+      background: #b45309;
+    }
+
+    .btn-sync-all {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .btn-sync-all:hover {
+      background: #047857;
+    }
+
+    /* Banner Informativo / Editor */
+    .info-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #059669;
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-banner.editor-active {
+      border-left-color: #d97706;
+      background: var(--formacion-soft);
+      color: var(--text-main);
+    }
+
+    /* Layout Principal */
+    .container {
+      max-width: 76rem;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 0;
+    }
+
+    .stack-lg > * + * {
+      margin-top: 1.15rem;
+    }
+
+    /* Tarjetas Resumen Global */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 1.15rem;
+      padding: 0.95rem 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-card.total-hero {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-card.adultas {
+      border-left: 4px solid var(--adultas-main);
+    }
+
+    .stat-card.formacion {
+      border-left: 4px solid var(--formacion-main);
+    }
+
+    .stat-card.secas {
+      border-left: 4px solid var(--secas-main);
+    }
+
+    .stat-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .total-hero .stat-label { color: #cbd5e1; }
+    .stat-card.adultas .stat-label { color: var(--adultas-dark); }
+    .stat-card.formacion .stat-label { color: var(--formacion-dark); }
+    .stat-card.secas .stat-label { color: var(--secas-dark); }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-top: 0.45rem;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .stat-value { font-size: 1.9rem; }
+    }
+
+    .stat-card.adultas .stat-value { color: var(--adultas-main); }
+    .stat-card.formacion .stat-value { color: var(--formacion-main); }
+    .stat-card.secas .stat-value { color: var(--secas-main); }
+
+    .stat-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      display: block;
+      font-weight: 500;
+    }
+
+    .total-hero .stat-meta { color: #94a3b8; }
+
+    /* Barra de búsqueda y filtros */
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.15rem;
+      padding: 0.85rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 860px) {
+      .controls-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-faint);
+      width: 1rem;
+      height: 1rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem 0.7rem 2.4rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.875rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--adultas-main);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.35rem;
+      background: var(--bg-subtle);
+      padding: 0.3rem;
+      border-radius: 0.85rem;
+      overflow-x: auto;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background: var(--bg-card-solid);
+      color: var(--text-main);
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Cuadrícula de Cuarteles */
+    .cuarteles-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .cuarteles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cuarteles-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .cuartel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.35rem;
+      padding: 1.15rem;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cuartel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--adultas-main);
+    }
+
+    .cuartel-card:active {
+      transform: scale(0.98);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      padding: 0.22rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-num {
+      background: var(--adultas-soft);
+      color: var(--adultas-dark);
+    }
+
+    .badge-c {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-rainier {
+      background: var(--formacion-soft);
+      color: var(--formacion-dark);
+      border: 1px solid var(--formacion-border);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .badge-c {
+        background: rgba(14, 165, 233, 0.16);
+        color: #7dd3fc;
+      }
+    }
+
+    .pill-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.65rem;
+    }
+
+    .card-title-row {
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      transition: color 0.2s ease;
+    }
+
+    .cuartel-card:hover .card-title {
+      color: var(--adultas-main);
+    }
+
+    .arrow-circle {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .cuartel-card:hover .arrow-circle {
+      background: var(--adultas-main);
+      color: #ffffff;
+    }
+
+    /* Pill de Orientación */
+    .orientacion-pill {
+      margin-top: 0.65rem;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      background: var(--orient-bg);
+      border: 1px solid var(--orient-border);
+      color: var(--orient-text);
+      padding: 0.4rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.35;
+      width: 100%;
+    }
+
+    .orientacion-icon {
+      width: 0.95rem;
+      height: 0.95rem;
+      color: var(--adultas-main);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .card-footer {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .progress-track {
+      height: 0.45rem;
+      width: 100%;
+      background: var(--bg-subtle);
+      border-radius: 9999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-adultas { background: var(--adultas-main); transition: width 0.5s ease; }
+    .bar-formacion { background: var(--formacion-bar); transition: width 0.5s ease; }
+    .bar-secas { background: var(--secas-main); transition: width 0.5s ease; }
+
+    .mini-stats {
+      margin-top: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .c-adultas { color: var(--adultas-main); }
+    .c-formacion { color: var(--formacion-dark); }
+    .c-secas { color: var(--secas-main); }
+
+    .total-chip {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.5rem;
+      font-weight: 800;
+    }
+
+    /* Vista 2: Detalle de Hileras del Cuartel */
+    .cuartel-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-back {
+      padding: 0.7rem 1rem;
+      border-radius: 0.85rem;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-back:active {
+      transform: scale(0.96);
+    }
+
+    .btn-copy-soft {
+      padding: 0.7rem 0.95rem;
+      border-radius: 0.85rem;
+      background: var(--adultas-soft);
+      color: var(--adultas-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cuartel-summary-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 820px) {
+      .cuartel-summary-flex {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .cuartel-big-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 0.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+      padding: 0.75rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .strip-item {
+      text-align: center;
+      padding: 0 0.35rem;
+    }
+
+    .strip-item + .strip-item {
+      border-left: 1px solid var(--border-color);
+    }
+
+    .strip-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .strip-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+      display: block;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0 0.25rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.72rem;
+    }
+
+    .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 9999px;
+      display: inline-block;
+      margin-right: 0.25rem;
+    }
+
+    /* Cuadrícula de Hileras */
+    .hileras-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .hileras-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hileras-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hileras-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .hilera-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.1rem;
+      padding: 0.95rem;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hilera-card:hover {
+      border-color: var(--adultas-main);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .hilera-card:active {
+      transform: scale(0.95);
+    }
+
+    .hilera-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    .hilera-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .hilera-card:hover .hilera-name {
+      color: var(--adultas-main);
+    }
+
+    .hilera-total-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    .hilera-rows-list {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .hilera-stat-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Modales */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 1rem;
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal-panel {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 31rem;
+      background: var(--bg-card-solid);
+      border-radius: 1.75rem 1.75rem 0 0;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 1.75rem;
+      }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .modal-subtitle {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6ee7b7;
+      display: block;
+    }
+
+    .modal-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+      line-height: 1.15;
+    }
+
+    .modal-orient-tag {
+      margin-top: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 0.28rem 0.6rem;
+      border-radius: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .btn-close-modal {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-close-modal:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .detail-box {
+      padding: 0.9rem 1rem;
+      border-radius: 1.15rem;
+      border: 1px solid transparent;
+    }
+
+    .detail-box.adultas {
+      background: var(--adultas-soft);
+      border-color: var(--adultas-border);
+    }
+
+    .detail-box.formacion {
+      background: var(--formacion-soft);
+      border-color: var(--formacion-border);
+    }
+
+    .detail-box.secas {
+      background: var(--secas-soft);
+      border-color: var(--secas-border);
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+
+    .detail-info {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .detail-emoji {
+      font-size: 1.55rem;
+    }
+
+    .detail-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .detail-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .detail-numbers {
+      text-align: right;
+    }
+
+    .detail-big-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .detail-box.adultas .detail-big-num { color: var(--adultas-main); }
+    .detail-box.formacion .detail-big-num { color: var(--formacion-dark); }
+    .detail-box.secas .detail-big-num { color: var(--secas-main); }
+
+    .detail-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .detail-bar-bg {
+      height: 0.45rem;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .detail-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .total-hilera-banner {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.95rem 1.1rem;
+      border-radius: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .total-hilera-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+    }
+
+    /* Edición en vivo */
+    .edit-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 1.15rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .edit-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .edit-input {
+      width: 100%;
+      padding: 0.6rem 0.65rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .edit-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-save {
+      flex: 1;
+      background: #059669;
+      color: #ffffff;
+      padding: 0.75rem;
+      border-radius: 0.8rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-save:disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .btn-cancel {
+      padding: 0.75rem 1rem;
+      border-radius: 0.8rem;
+      background: var(--bg-card-solid);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .edit-trigger-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-edit-trigger {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #d97706;
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-edit-trigger:hover {
+      background: #b45309;
+    }
+
+    .readonly-pill {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .modal-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-nav-prev {
+      padding: 0.8rem;
+      border-radius: 0.95rem;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .btn-nav-next {
+      padding: 0.8rem;
+      border-radius: 0.95rem;
+      background: #059669;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-nav-prev:disabled,
+    .btn-nav-next:disabled {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    /* Modal PIN */
+    .pin-box {
+      position: relative;
+      z-index: 10;
+      background: var(--bg-card-solid);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      max-width: 22rem;
+      width: 92%;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .pin-input {
+      width: 100%;
+      margin-top: 0.9rem;
+      padding: 0.85rem;
+      border-radius: 0.9rem;
+      border: 2px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.4em;
+    }
+
+    .pin-input:focus {
+      outline: none;
+      border-color: #d97706;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(1rem);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-box {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1.1rem;
+      border-radius: 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.5rem;
+      padding: 2.5rem 1rem;
+      text-align: center;
+    }
+
+    .text-faint {
+      color: var(--text-faint);
+    }
+
+    .hide-xs {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .hide-xs {
+        display: inline;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Notificación flotante -->
+  <div id="toast" class="toast">
+    <div class="toast-box">
+      <span id="toast-icon">✅</span>
+      <span id="toast-msg">Listo</span>
+    </div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">🍒</div>
+        <div>
+          <h1 class="brand-title">Inventario Cerezos - Fundo</h1>
+          <div class="sync-status-row">
+            <span id="sync-dot" class="status-dot"></span>
+            <span id="sync-label">Conectando a Google Sheets...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-refresh" onclick="fetchFromCloud(true)" class="btn-header btn-refresh" title="Actualizar datos desde Google Sheets">
+          <span id="refresh-icon">🔄</span>
+          <span class="hide-xs">Actualizar datos</span>
+        </button>
+
+        <button id="btn-sync-all" onclick="syncAllToCloud()" class="btn-header btn-sync-all hidden" title="Subir toda la planilla a Google Sheets">
+          <span>☁️</span>
+          <span>Subir todo a Google Sheets</span>
+        </button>
+
+        <button id="btn-reset-base" onclick="resetToBaseData()" class="btn-header btn-refresh hidden" title="Restaurar hileras limpias de fábrica y subir a Google Sheets">
+          <span>🧹</span>
+          <span>Limpiar y Subir Base</span>
+        </button>
+
+        <button id="btn-editor-toggle" onclick="handleEditorToggle()" class="btn-header btn-editor-off">
+          <span id="editor-toggle-icon">🔒</span>
+          <span id="editor-toggle-text">Modo Editor</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VISTA 1: GENERAL DEL CAMPO ==================== -->
+    <section id="view-cuarteles" class="animate-view stack-lg">
+
+      <!-- Banner de Estado (Lectura / Editor / Sheet vacío) -->
+      <div id="role-banner" class="info-banner">
+        <span id="role-banner-text">👁️ <strong>Modo Lectura:</strong> Visualizando datos en tiempo real. Presiona cualquier cuartel para revisar sus hileras.</span>
+        <button id="btn-banner-action" onclick="handleEditorToggle()" style="font-weight:800; color:var(--adultas-dark); text-decoration:underline; font-size:0.78rem;">
+          Activar Modo Editor
+        </button>
+      </div>
+
+      <!-- Totales Globales -->
+      <div class="stats-grid">
+        <div class="stat-card total-hero">
+          <div class="stat-label">
+            <span>Total Plantas</span>
+            <span>🌳</span>
+          </div>
+          <div>
+            <span id="global-total" class="stat-value">0</span>
+            <span id="global-sub-count" class="stat-meta">0 bloques</span>
+          </div>
+        </div>
+
+        <div class="stat-card adultas">
+          <div class="stat-label">
+            <span>Adultas</span>
+            <span>🍒</span>
+          </div>
+          <div>
+            <span id="global-adultas" class="stat-value">0</span>
+            <span id="global-adultas-pct" class="stat-meta">0%</span>
+          </div>
+        </div>
+
+        <div class="stat-card formacion">
+          <div class="stat-label">
+            <span>En Formación</span>
+            <span>🌱</span>
+          </div>
+          <div>
+            <span id="global-formacion" class="stat-value">0</span>
+            <span id="global-formacion-pct" class="stat-meta">0%</span>
+          </div>
+        </div>
+
+        <div class="stat-card secas">
+          <div class="stat-label">
+            <span>Secas</span>
+            <span>🍂</span>
+          </div>
+          <div>
+            <span id="global-secas" class="stat-value">0</span>
+            <span id="global-secas-pct" class="stat-meta">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buscador y Filtros -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="search-cuartel"
+            placeholder="Buscar cuartel u orientación (ej: 16, C-10, cartel, malla, afuera, arriba)..."
+            oninput="renderCuarteles()"
+            class="search-input"
+          />
+        </div>
+
+        <div class="filter-group">
+          <button onclick="setSectorFilter('ALL')" id="filter-ALL" class="filter-btn active">Todos</button>
+          <button onclick="setSectorFilter('1-27')" id="filter-1-27" class="filter-btn">Cuarteles 1 - 27</button>
+          <button onclick="setSectorFilter('C')" id="filter-C" class="filter-btn">Sector C</button>
+          <button onclick="setSectorFilter('RAINIER')" id="filter-RAINIER" class="filter-btn">Variedad Rainier</button>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Cuarteles -->
+      <div id="cuarteles-grid" class="cuarteles-grid"></div>
+    </section>
+
+    <!-- ==================== VISTA 2: HILERAS DEL CUARTEL ==================== -->
+    <section id="view-hileras" class="hidden animate-view stack-lg">
+      <div class="cuartel-header-card">
+        <div class="nav-top-row">
+          <button onclick="goHome()" class="btn-back">
+            <span>←</span> Volver a Cuarteles
+          </button>
+
+          <button onclick="copyCuartelSummary()" class="btn-copy-soft">
+            <span>📋</span> Copiar resumen del cuartel
+          </button>
+        </div>
+
+        <div class="cuartel-summary-flex">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <span id="cuartel-badge" class="badge badge-num">Cuartel</span>
+              <span id="cuartel-hileras-count" style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">0 hileras</span>
+            </div>
+            <h2 id="cuartel-title" class="cuartel-big-title">Cuartel</h2>
+            <div class="orientacion-pill" style="width:auto; margin-top:0.55rem;">
+              <svg class="orientacion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z" />
+              </svg>
+              <span id="cuartel-orientacion-text">Orientación</span>
+            </div>
+          </div>
+
+          <div class="summary-strip">
+            <div class="strip-item">
+              <span class="strip-label c-adultas">🍒 Adultas</span>
+              <span id="c-stat-adultas" class="strip-num">0</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-label c-formacion">🌱 Form.</span>
+              <span id="c-stat-formacion" class="strip-num">0</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-label c-secas">🍂 Secas</span>
+              <span id="c-stat-secas" class="strip-num">0</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-label" style="color:var(--text-muted);">🌳 Total</span>
+              <span id="c-stat-total" class="strip-num">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <div class="progress-track">
+            <div id="c-bar-a" class="bar-adultas" style="width:0%"></div>
+            <div id="c-bar-f" class="bar-formacion" style="width:0%"></div>
+            <div id="c-bar-s" class="bar-secas" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <span>Presiona una hilera para ver el detalle:</span>
+        <div class="legend-dots">
+          <span><span class="dot" style="background:var(--adultas-main)"></span>Adultas</span>
+          <span><span class="dot" style="background:var(--formacion-bar)"></span>Formación</span>
+          <span><span class="dot" style="background:var(--secas-main)"></span>Secas</span>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Hileras -->
+      <div id="hileras-grid" class="hileras-grid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: DETALLE DE HILERA ==================== -->
+  <div id="hilera-modal" class="modal-overlay hidden">
+    <div onclick="closeHileraModal()" class="modal-backdrop modal-backdrop-anim"></div>
+
+    <div id="hilera-panel" class="modal-panel modal-panel-anim">
+      <div class="modal-header">
+        <div>
+          <span id="modal-cuartel-name" class="modal-subtitle">Cuartel</span>
+          <h3 id="modal-hilera-title" class="modal-title">Hilera 1</h3>
+          <div class="modal-orient-tag">
+            <svg style="width:0.85rem; height:0.85rem; color:#6ee7b7; flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z" />
+            </svg>
+            <span id="modal-cuartel-orientacion">Orientación</span>
+          </div>
+        </div>
+        <button onclick="closeHileraModal()" class="btn-close-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Modo Lectura -->
+        <div id="modal-view-mode" style="display:flex; flex-direction:column; gap:0.75rem;">
+          <!-- Adultas -->
+          <div class="detail-box adultas">
+            <div class="detail-top">
+              <div class="detail-info">
+                <span class="detail-emoji">🍒</span>
+                <div>
+                  <p class="detail-name">Matas Adultas</p>
+                  <p class="detail-desc">En producción</p>
+                </div>
+              </div>
+              <div class="detail-numbers">
+                <span id="m-val-adultas" class="detail-big-num">0</span>
+                <span id="m-pct-adultas" class="detail-pct">0%</span>
+              </div>
+            </div>
+            <div class="detail-bar-bg">
+              <div id="m-bar-adultas" class="detail-bar-fill" style="width:0%; background:var(--adultas-main);"></div>
+            </div>
+          </div>
+
+          <!-- En Formación -->
+          <div class="detail-box formacion">
+            <div class="detail-top">
+              <div class="detail-info">
+                <span class="detail-emoji">🌱</span>
+                <div>
+                  <p class="detail-name">Matas en Formación</p>
+                  <p class="detail-desc">Plantas nuevas / replante</p>
+                </div>
+              </div>
+              <div class="detail-numbers">
+                <span id="m-val-formacion" class="detail-big-num">0</span>
+                <span id="m-pct-formacion" class="detail-pct">0%</span>
+              </div>
+            </div>
+            <div class="detail-bar-bg">
+              <div id="m-bar-formacion" class="detail-bar-fill" style="width:0%; background:var(--formacion-bar);"></div>
+            </div>
+          </div>
+
+          <!-- Secas -->
+          <div class="detail-box secas">
+            <div class="detail-top">
+              <div class="detail-info">
+                <span class="detail-emoji">🍂</span>
+                <div>
+                  <p class="detail-name">Matas Secas</p>
+                  <p class="detail-desc">Para reposición</p>
+                </div>
+              </div>
+              <div class="detail-numbers">
+                <span id="m-val-secas" class="detail-big-num">0</span>
+                <span id="m-pct-secas" class="detail-pct">0%</span>
+              </div>
+            </div>
+            <div class="detail-bar-bg">
+              <div id="m-bar-secas" class="detail-bar-fill" style="width:0%; background:var(--secas-main);"></div>
+            </div>
+          </div>
+
+          <!-- Total de la Hilera -->
+          <div class="total-hilera-banner">
+            <div class="detail-info">
+              <span class="detail-emoji">📊</span>
+              <div>
+                <p class="detail-name">Total de la Hilera</p>
+                <p style="font-size:0.72rem; color:#94a3b8;">Suma total de matas</p>
+              </div>
+            </div>
+            <span id="m-val-total" class="total-hilera-val">0</span>
+          </div>
+        </div>
+
+        <!-- Modo Edición en Vivo -->
+        <div id="modal-edit-mode" class="edit-panel hidden">
+          <p style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Editar conteo y sincronizar en Google Sheets</p>
+          <div class="edit-grid">
+            <div>
+              <label class="edit-label c-adultas">🍒 Adultas</label>
+              <input type="number" id="edit-a" min="0" class="edit-input" />
+            </div>
+            <div>
+              <label class="edit-label c-formacion">🌱 Formación</label>
+              <input type="number" id="edit-f" min="0" class="edit-input" />
+            </div>
+            <div>
+              <label class="edit-label c-secas">🍂 Secas</label>
+              <input type="number" id="edit-s" min="0" class="edit-input" />
+            </div>
+          </div>
+          <div class="edit-actions">
+            <button id="btn-save-hilera" onclick="saveHileraEdit()" class="btn-save">
+              <span>☁️</span> Guardar en Google Sheets
+            </button>
+            <button onclick="toggleEditMode(false)" class="btn-cancel">Cancelar</button>
+          </div>
+        </div>
+
+        <!-- Disparador de Edición / Aviso Modo Lectura -->
+        <div id="edit-trigger-row" class="edit-trigger-wrap">
+          <span id="readonly-hint" class="readonly-pill">🔒 Solo lectura (activa Modo Editor para cambiar)</span>
+          <button id="btn-open-edit" onclick="toggleEditMode(true)" class="btn-edit-trigger hidden">
+            <span>✏️</span> Editar esta hilera
+          </button>
+        </div>
+
+        <!-- Navegación rápida Anterior / Siguiente -->
+        <div class="modal-nav-grid">
+          <button id="btn-prev-hilera" onclick="navigateHilera(-1)" class="btn-nav-prev">
+            ← Hilera Anterior
+          </button>
+          <button id="btn-next-hilera" onclick="navigateHilera(1)" class="btn-nav-next">
+            Siguiente Hilera →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: INGRESAR PIN DE EDITOR ==================== -->
+  <div id="pin-modal" class="modal-overlay hidden" style="align-items:center;">
+    <div onclick="closePinModal()" class="modal-backdrop"></div>
+    <div class="pin-box modal-panel-anim">
+      <div style="font-size:2rem;">🔐</div>
+      <h4 style="font-size:1.15rem; font-weight:800; margin-top:0.5rem;">Activar Modo Editor</h4>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.3rem;">Ingresa tu contraseña para editar hileras y guardar los cambios en Google Sheets.</p>
+      <input
+        type="password"
+        id="pin-input"
+        maxlength="32"
+        placeholder="Contraseña"
+        class="pin-input"
+        style="letter-spacing: 0.15em; font-size: 1.15rem;"
+        onkeydown="if(event.key==='Enter') submitPin()"
+      />
+      <div style="display:flex; gap:0.6rem; margin-top:1.1rem;">
+        <button id="btn-submit-pin" onclick="submitPin()" class="btn-save" style="background:#d97706;">Desbloquear</button>
+        <button onclick="closePinModal()" class="btn-cancel" style="flex:1;">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMACIÓN DE ACCIÓN ==================== -->
+  <div id="confirm-modal" class="modal-overlay hidden" style="align-items:center;">
+    <div onclick="closeConfirmModal(false)" class="modal-backdrop"></div>
+    <div class="pin-box modal-panel-anim">
+      <div style="font-size:2rem;">⚠️</div>
+      <h4 id="confirm-title" style="font-size:1.1rem; font-weight:800; margin-top:0.5rem;">Confirmar acción</h4>
+      <p id="confirm-message" style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">¿Estás seguro de continuar?</p>
+      <div style="display:flex; gap:0.6rem; margin-top:1.1rem;">
+        <button onclick="closeConfirmModal(true)" class="btn-save" style="background:#dc2626;">Sí, restaurar</button>
+        <button onclick="closeConfirmModal(false)" class="btn-cancel" style="flex:1;">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ENDPOINT EN VIVO DE GOOGLE APPS SCRIPT
+    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbz9SDdpkO0YfchX7Ht2hzPXFvnAR80eK89pNGtJ5tBJf43I2q7mg_07cUaxVZYrBESo/exec";
+    const STORAGE_KEY = "inventario_cerezos_fundo_cache_v1";
+    const PENDING_SYNC_KEY = "inventario_cerezos_pending_sync_v1";
+
+    // =========================================================================
+    // DATASET AUDITADO DE LOS 54 BLOQUES
+    // Formato: { nombre, sector, variedad, orientacion, hileras: [[h, a, f, s], ...] }
+    // =========================================================================
+    const BASE_BLOCKS = [
+      { id: "b-01", nombre: "Cuartel 1", sector: "1-27", variedad: "General", orientacion: "De abajo hacia cartel", hileras: [[1,26,8,0],[2,37,4,0],[3,38,0,0],[4,42,0,0],[5,42,3,0],[6,41,0,0],[7,50,2,0],[8,55,0,0],[9,57,0,0],[10,61,0,0],[11,48,0,0],[12,44,2,0],[13,63,0,0],[14,62,0,1],[15,56,4,0],[16,70,0,0],[17,70,0,0],[18,45,0,0],[19,47,5,0],[20,33,6,0],[21,30,5,3]] },
+      { id: "b-02", nombre: "Cuartel 2", sector: "1-27", variedad: "General", orientacion: "No especificada", hileras: [[1,42,0,0],[2,52,0,1],[3,38,3,0],[4,42,0,0],[5,46,0,0],[6,45,0,0],[7,43,3,0],[8,22,0,0],[9,16,2,0],[10,8,0,0]] },
+      { id: "b-03", nombre: "Cuartel 3", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,63,1,2],[2,61,8,0],[3,67,0,1],[4,66,0,0],[5,66,0,2],[6,37,3,0],[7,59,0,0],[8,45,0,0],[9,38,0,1],[10,50,0,0],[11,31,1,0],[12,39,0,0],[13,32,0,0],[14,22,0,0],[15,23,0,0],[16,6,0,0],[17,5,0,0],[18,7,0,0],[19,6,0,0],[20,11,0,0],[21,16,2,0]] },
+      { id: "b-04", nombre: "Cuartel 4", sector: "1-27", variedad: "General", orientacion: "De abajo hacia arriba", hileras: [[1,69,7,0],[2,71,0,0],[3,63,3,0],[4,68,1,0],[5,63,0,0],[6,48,0,0],[7,58,0,0],[8,64,0,0],[9,63,0,1],[10,57,8,0],[11,59,0,0],[12,61,0,0],[13,59,0,0],[14,54,0,0],[15,55,0,0],[16,54,1,0],[17,55,0,0],[18,54,1,0],[19,51,0,0],[20,39,0,0],[21,36,0,0],[22,41,0,0]] },
+      { id: "b-05", nombre: "Cuartel 5", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,23,4,0],[2,60,0,0],[3,58,0,0],[4,49,0,0],[5,43,16,0],[6,46,11,0],[7,45,0,2],[8,41,2,3],[9,44,16,4],[10,55,12,0],[11,61,0,1],[12,57,12,0],[13,67,6,0],[14,114,4,2],[15,58,0,0],[16,79,1,0],[17,59,2,0],[18,29,10,0],[19,37,0,0],[20,13,3,1],[21,42,4,0],[22,40,2,0],[23,36,1,0],[24,16,3,0]] },
+      { id: "b-07", nombre: "Cuartel 6", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,47,0,0],[2,43,0,0],[3,41,0,1],[4,48,0,1],[5,36,5,0],[6,62,0,0],[7,52,0,1],[8,37,4,0],[9,36,0,0],[10,64,0,0],[11,84,0,0],[12,94,5,0],[13,83,0,0],[14,92,0,0],[15,85,0,0],[16,91,1,0],[17,76,9,0],[18,87,0,0]] },
+      { id: "b-08", nombre: "Cuartel 7", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,38,2,2],[2,78,0,0],[3,77,0,0],[4,74,2,0],[5,79,0,0],[6,67,8,0],[7,82,0,0],[8,79,0,0],[9,76,0,0],[10,57,0,0],[11,51,0,0],[12,87,0,0],[13,79,0,1],[14,58,10,0],[15,79,2,0],[16,79,0,2],[17,36,0,1],[18,34,5,0],[19,56,0,0],[20,60,1,0],[21,61,0,2],[22,68,0,0],[23,51,5,0],[24,62,0,0],[25,54,0,0],[26,28,6,0],[27,22,0,0]] },
+      { id: "b-09", nombre: "Cuartel 8", sector: "1-27", variedad: "General", orientacion: "De abajo hacia arriba", hileras: [[1,43,0,0],[2,42,0,0],[3,50,0,0],[4,51,0,1],[5,58,0,0],[6,63,0,0],[7,68,0,0],[8,63,8,0],[9,70,0,1],[10,69,1,0],[11,68,6,0],[12,76,0,0],[13,69,0,0],[14,64,0,0],[15,56,0,0],[16,51,7,0],[17,56,0,0]] },
+      { id: "b-10", nombre: "Cuartel 9", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,11,1,0],[2,37,1,0],[3,53,7,0],[4,68,1,0],[5,61,8,4],[6,96,0,1],[7,129,1,1],[8,136,0,0],[9,136,6,0],[10,160,8,0],[11,158,5,0],[12,160,2,1],[13,149,12,0],[14,142,0,0],[15,136,0,0],[16,112,10,0],[17,101,0,0],[18,49,2,1]] },
+      { id: "b-11", nombre: "Cuartel 10", sector: "1-27", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,13,0,0],[2,17,0,0],[3,21,0,0],[4,20,2,0],[5,21,1,0],[6,33,0,2],[7,25,2,0],[8,30,0,0],[9,31,0,0],[10,33,0,0],[11,30,4,0],[12,31,0,0],[13,35,0,0],[14,38,0,0],[15,33,0,2],[16,33,3,0],[17,29,0,0],[18,28,0,0],[19,22,0,0],[20,23,1,0]] },
+      { id: "b-12", nombre: "Cuartel 11", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,41,1,0],[2,108,9,2],[3,105,19,13],[4,67,24,0],[5,126,7,9],[6,62,26,0],[7,134,4,4],[8,121,8,3],[9,111,9,4],[10,102,0,0],[11,111,18,0],[12,159,9,4],[13,114,45,0],[14,117,16,2],[15,132,30,15],[16,127,10,2],[17,102,2,0],[18,128,24,0],[19,139,11,1],[20,114,8,0],[21,111,5,0],[22,133,1,0],[23,92,21,0],[24,108,2,1],[25,25,4,0],[26,38,4,3],[27,32,9,2],[28,31,3,0],[29,68,1,0],[30,79,8,0],[31,116,7,1],[32,80,29,1]] },
+      { id: "b-13", nombre: "Cuartel 12", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,12,0,0],[2,23,0,2],[3,38,0,0],[4,40,1,1],[5,55,0,0],[6,59,0,0],[7,70,2,0],[8,57,13,0],[9,69,0,0],[10,32,0,0],[11,33,0,0],[12,33,0,0],[13,23,0,0],[14,30,0,0],[15,13,0,0],[16,9,0,0],[17,9,0,0]] },
+      { id: "b-14", nombre: "Cuartel 13", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,13,0,0],[2,22,0,0],[3,29,0,0],[4,37,0,0],[5,38,0,0],[6,44,0,0],[7,44,0,0],[8,32,9,0],[9,43,0,0],[10,45,0,0],[11,41,0,0],[12,38,0,0],[13,27,0,0],[14,38,3,0]] },
+      { id: "b-15", nombre: "Cuartel 14", sector: "1-27", variedad: "General", orientacion: "De cartel hacia abajo", hileras: [[1,20,0,0],[2,22,3,0],[3,30,0,0],[4,33,0,2]] },
+      { id: "b-16", nombre: "Cuartel 15", sector: "1-27", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,16,0,0],[2,28,0,0],[3,33,13,0],[4,50,0,0],[5,36,0,0],[6,33,0,0]] },
+      { id: "b-17", nombre: "Cuartel 16", sector: "1-27", variedad: "General", orientacion: "Desde el cartel", hileras: [[1,20,0,0],[2,80,1,0],[3,124,4,2],[4,139,1,0],[5,122,2,0],[6,45,1,0],[7,83,1,0]] },
+      { id: "b-18", nombre: "Cuartel 17", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,21,0,0],[2,25,0,0],[3,35,0,0],[4,29,0,0],[5,44,0,0],[6,48,0,0],[7,58,2,0],[8,74,0,0],[9,76,1,1],[10,83,0,0],[11,65,0,0],[12,7,0,1],[13,78,2,0],[14,82,1,0],[15,80,0,0],[16,75,0,0],[17,89,0,0],[18,90,1,0],[19,99,0,0],[20,97,0,0],[21,97,0,0],[22,96,0,0],[23,91,0,0],[24,93,0,0],[25,81,0,0],[26,89,0,1],[27,81,1,0],[28,84,0,0],[29,82,0,0],[30,87,0,0],[31,82,0,0],[32,83,0,0],[33,80,0,0],[34,78,0,0],[35,79,4,0],[36,79,0,1],[37,89,0,0],[38,62,0,0],[39,59,0,0],[40,52,0,0],[41,89,0,0],[42,46,0,0],[43,45,0,0],[44,45,0,0],[45,45,0,0]] },
+      { id: "b-19", nombre: "Cuartel 18", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,15,0,0],[2,15,0,0],[3,24,0,0],[4,27,0,0],[5,25,0,0],[6,21,0,0],[7,22,0,0],[8,24,0,0],[9,31,0,0],[10,30,0,0],[11,17,17,5],[12,12,9,3],[13,12,9,3],[14,9,4,5],[15,2,7,9],[16,6,9,7],[17,11,6,4],[18,9,9,3],[19,7,5,5],[20,4,10,6],[21,9,7,4],[22,2,15,3],[23,2,1,9]] },
+      { id: "b-20", nombre: "Cuartel 19", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,17,0,0],[2,75,5,0],[3,94,7,0],[4,100,3,0],[5,102,6,0],[6,92,13,0],[7,98,9,0]] },
+      { id: "b-21", nombre: "Cuartel 20", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,28,1,0],[2,56,0,0],[3,186,6,0],[4,117,4,0],[5,160,0,0],[6,142,3,0],[7,28,0,0],[8,25,0,0]] },
+      { id: "b-22", nombre: "Cuartel 21", sector: "1-27", variedad: "General", orientacion: "De abajo hacia arriba", hileras: [[1,48,0,0],[2,129,0,1],[3,138,3,1],[4,142,13,0],[5,98,0,0],[6,144,0,0],[7,45,0,0],[8,18,0,0]] },
+      { id: "b-23", nombre: "Cuartel 22", sector: "1-27", variedad: "General", orientacion: "No especificada", hileras: [[1,11,19,0],[2,14,15,3],[3,19,17,0],[4,12,21,1],[5,16,15,3],[6,10,15,2],[7,13,18,3],[8,19,18,0],[9,12,5,3],[10,16,15,1],[11,10,7,3],[12,10,3,0],[13,7,4,2],[14,10,9,3],[15,9,12,0],[16,9,13,3],[17,11,6,2],[18,10,10,0],[19,10,12,3],[20,6,12,2],[21,11,4,3],[22,6,10,1],[23,2,15,1],[24,2,14,1],[25,4,19,2],[26,3,23,0],[27,10,14,3],[28,5,14,2],[29,6,12,0],[30,10,8,0],[31,2,14,0],[32,1,8,2],[33,3,7,0],[34,4,8,0],[35,2,5,1]] },
+      { id: "b-24", nombre: "Cuartel 23", sector: "1-27", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,9,0,1],[2,7,5,1],[3,12,8,0],[4,8,8,3],[5,15,11,1],[6,19,9,0],[7,15,16,2],[8,19,17,0],[9,17,10,0],[10,27,8,1],[11,17,18,5],[12,19,16,0],[13,16,11,0],[14,15,6,1],[15,13,4,0],[16,14,2,1],[17,7,8,2],[18,7,5,0],[19,8,6,0],[20,10,6,1]] },
+      { id: "b-25", nombre: "Cuartel 24", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,8,1,0],[2,10,0,0],[3,11,0,0],[4,11,1,0],[5,9,7,0],[6,17,2,0],[7,14,2,2],[8,19,4,1],[9,13,6,0],[10,25,5,0],[11,17,12,0],[12,27,7,0],[13,26,8,0],[14,28,8,0],[15,11,13,1],[16,30,1,2],[17,19,12,0],[18,25,3,0],[19,21,11,0],[20,28,8,0],[21,26,14,0],[22,30,2,0],[23,36,2,1],[24,36,3,1],[25,27,9,1],[26,32,12,0],[27,39,9,1],[28,40,5,1],[29,33,1,2],[30,29,6,2],[31,17,9,3],[32,13,10,2]] },
+      { id: "b-26", nombre: "Cuartel 25", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,8,12,0],[2,14,8,0],[3,8,8,0],[4,7,7,0],[5,7,7,1],[6,7,5,1],[7,18,13,0],[8,21,21,1],[9,20,25,1],[10,18,12,0],[11,26,18,2],[12,34,16,1],[13,21,25,1],[14,30,16,2],[15,32,14,0],[16,11,6,0],[17,5,7,0],[18,9,6,0],[19,11,5,0],[20,9,9,1],[21,0,10,0],[22,9,10,0],[23,5,3,0]] },
+      { id: "b-27", nombre: "Cuartel 26", sector: "1-27", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,14,0,0],[2,15,2,4],[3,13,5,7],[4,15,12,4],[5,15,15,1],[6,13,25,2],[7,12,12,8],[8,32,13,3],[9,22,22,2],[10,48,14,3],[11,20,24,4],[12,23,16,10],[13,12,5,3],[14,5,8,5],[15,11,8,4],[16,19,7,2],[17,13,9,1],[18,15,10,1],[19,8,14,5],[20,12,13,2],[21,15,11,1],[22,4,14,4],[23,13,15,4],[24,13,12,3],[25,9,12,1],[26,4,12,9],[27,7,17,4],[28,6,13,2],[29,11,13,2],[30,5,12,0],[31,14,12,0],[32,12,13,1],[33,11,11,2],[34,16,6,0],[35,20,9,1],[36,15,15,2],[37,13,13,1],[38,11,10,5],[39,12,10,0],[40,15,12,2],[41,2,15,0],[42,3,10,3],[43,4,20,0],[44,5,15,6],[45,10,11,0],[46,14,4,1],[47,7,7,1],[48,0,0,0]] },
+      { id: "b-28", nombre: "Cuartel 27", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,37,16,3],[2,26,14,1],[3,34,26,3],[4,36,15,2],[5,22,31,2],[6,25,22,1],[7,30,18,4],[8,29,15,3],[9,24,10,5],[10,6,7,2]] },
+      { id: "b-29", nombre: "Cuartel C-1 (Lapins)", sector: "C", variedad: "Lapins", orientacion: "Desde el camino hacia cartel", hileras: [[1,18,3,0],[2,21,1,0],[3,27,0,0],[4,28,1,0],[5,32,0,0],[6,29,3,0],[7,35,0,0],[8,34,3,0],[9,29,0,0],[10,33,1,0],[11,37,1,0],[12,37,0,0],[13,35,2,0],[14,36,1,0],[15,37,8,0],[16,43,1,0],[17,34,2,0],[18,37,2,0],[19,36,0,0],[20,32,2,0]] },
+      { id: "b-30", nombre: "Cuartel C-1 (Santina)", sector: "C", variedad: "Santina", orientacion: "Desde el camino hacia cartel", hileras: [[1,16,27,0],[2,37,1,0],[3,41,1,0],[4,43,4,0],[5,39,1,0],[6,37,2,1],[7,39,1,0],[8,36,0,0],[9,35,1,0],[10,33,0,0]] },
+      { id: "b-31", nombre: "Cuartel C-2", sector: "C", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,10,0,0],[2,12,0,0],[3,14,0,0],[4,19,0,0],[5,22,0,0],[6,24,1,0],[7,46,3,0],[8,52,1,0],[9,54,0,0],[10,56,2,5],[11,67,2,0],[12,60,2,0],[13,60,3,2],[14,62,0,2],[15,63,11,0],[16,72,3,1],[17,72,3,0],[18,67,3,0],[19,73,1,0],[20,75,4,0],[21,79,4,1],[22,72,5,1],[23,81,1,0],[24,64,9,0],[25,67,1,0],[26,83,7,0],[27,81,0,1],[28,72,5,0],[29,78,0,1],[30,69,4,0],[31,60,3,0],[32,60,1,0],[33,72,3,0],[34,69,0,0],[35,73,0,1]] },
+      { id: "b-32", nombre: "Cuartel C-3 (Santina)", sector: "C", variedad: "Santina", orientacion: "Del cartel hacia abajo", hileras: [[1,21,0,1],[2,12,0,0],[3,18,0,0],[4,23,1,0],[5,26,0,0],[6,20,0,0],[7,22,1,1],[8,17,0,0],[9,13,0,0],[10,25,0,0],[11,25,0,0],[12,24,0,0],[13,36,0,1],[14,13,0,0],[15,17,0,0],[16,18,0,0],[17,25,1,0],[18,34,0,0],[19,40,0,0],[20,28,1,1],[21,26,0,1],[22,41,0,0],[23,52,0,1],[24,51,0,0],[25,56,3,0],[26,54,0,0],[27,51,0,0],[28,51,0,0],[29,43,0,0],[30,29,1,0],[31,31,0,0],[32,22,0,0],[33,21,0,0],[34,8,0,0]] },
+      { id: "b-33", nombre: "Cuartel C-4 (Lapins)", sector: "C", variedad: "Lapins", orientacion: "Del cartel hacia arriba", hileras: [[1,26,2,1],[2,24,16,2],[3,23,12,1],[4,29,19,3],[5,29,18,1],[6,10,0,0],[7,31,0,0],[8,28,0,0],[9,26,0,0],[10,15,0,2],[11,20,0,1],[12,13,0,0],[13,13,1,0],[14,9,0,0],[15,6,0,0]] },
+      { id: "b-34", nombre: "Cuartel C-4 (Rainier)", sector: "C", variedad: "Rainier", orientacion: "De afuera hacia adentro", hileras: [[1,0,65,0],[2,0,64,0],[3,0,64,0],[4,0,63,0],[5,0,61,0],[6,0,59,1],[7,0,56,1],[8,0,61,0],[9,0,59,0],[10,0,60,0],[11,0,55,1],[12,0,58,1],[13,0,58,1],[14,0,53,0]] },
+      { id: "b-35", nombre: "Cuartel C-5 (Santina)", sector: "C", variedad: "Santina", orientacion: "De abajo hacia cartel", hileras: [[1,16,8,0],[2,13,4,0],[3,22,13,1],[4,34,12,0],[5,23,22,0],[6,36,20,1],[7,39,13,0],[8,39,5,2],[9,38,2,1],[10,36,7,3],[11,42,8,2],[12,44,23,0],[13,63,4,0],[14,63,19,0],[15,39,14,0],[16,41,4,1],[17,49,24,2],[18,49,12,0],[19,56,3,1],[20,55,33,0],[21,58,30,2],[22,53,34,0],[23,54,49,3]] },
+      { id: "b-36", nombre: "Cuartel C-5 (Rainier)", sector: "C", variedad: "Rainier", orientacion: "De afuera hacia adentro", hileras: [[1,0,34,0],[2,0,33,0],[3,0,32,0],[4,0,37,0],[5,0,37,2],[6,0,37,1],[7,0,37,2],[8,0,36,0],[9,0,32,0],[10,0,30,2],[11,0,31,1],[12,0,31,1],[13,0,33,1],[14,0,44,0],[15,0,40,4],[16,0,36,0],[17,0,41,0],[18,0,36,1]] },
+      { id: "b-37", nombre: "Cuartel C-6", sector: "C", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,69,12,2],[2,87,1,0],[3,88,90,0],[4,84,73,9],[5,80,73,13],[6,67,8,2],[7,67,0,0],[8,71,67,7],[9,65,73,7],[10,66,60,13],[11,50,7,0],[12,52,68,0],[13,54,66,0],[14,50,36,0],[15,48,36,0],[16,46,3,4],[17,49,7,3],[18,39,2,0]] },
+      { id: "b-38", nombre: "Cuartel C-7", sector: "C", variedad: "General", orientacion: "Desde la malla hacia cartel", hileras: [[1,71,1,0],[2,69,7,1],[3,70,4,1],[4,70,5,1],[5,73,3,0],[6,62,1,9],[7,71,2,1],[8,66,7,1],[9,68,5,0],[10,72,2,1],[11,67,5,0],[12,64,4,0],[13,70,7,0],[14,71,2,0],[15,61,3,0],[16,61,2,0],[17,56,0,0],[18,69,3,0],[19,0,86,4],[20,0,68,23],[21,0,62,18],[22,65,3,3],[23,73,0,0]] },
+      { id: "b-39", nombre: "Cuartel C-8", sector: "C", variedad: "General", orientacion: "No especificada", hileras: [[1,61,48,5],[2,56,44,5],[3,33,27,2],[4,22,0,0],[5,15,53,0],[6,49,9,1],[7,90,0,0],[8,87,1,0],[9,86,0,0],[10,91,0,0],[11,83,2,0],[12,79,1,1],[13,93,1,0],[14,76,6,1],[15,87,4,0],[16,88,2,0],[17,82,2,0],[18,75,0,0],[19,76,2,0],[20,100,2,0],[21,94,1,0],[22,91,3,0],[23,88,6,0],[24,44,0,1],[25,44,1,0],[26,54,4,0],[27,40,7,0],[28,41,3,1],[29,32,2,0],[30,32,1,1],[31,29,2,1],[32,26,1,0]] },
+      { id: "b-40", nombre: "Cuartel C-9", sector: "C", variedad: "General", orientacion: "No especificada", hileras: [[1,63,6,0],[2,62,5,0],[3,43,28,3],[4,44,30,2],[5,82,8,1],[6,76,11,0],[7,76,11,0],[8,72,9,0],[9,59,13,1],[10,63,14,1],[11,67,14,0],[12,30,2,0],[13,19,2,0]] },
+      { id: "b-41", nombre: "Cuartel C-10", sector: "C", variedad: "General", orientacion: "De afuera hacia adentro", hileras: [[1,62,13,1],[2,56,1,0],[3,73,3,0],[4,70,3,1],[5,73,2,0],[6,69,4,0],[7,22,2,0],[8,21,0,1],[9,19,2,0],[10,20,1,0],[11,13,8,0],[12,13,10,2],[13,17,7,0],[14,24,6,0],[15,11,17,0]] },
+      { id: "b-42", nombre: "Cuartel C-10 (Parte de abajo)", sector: "C", variedad: "General", orientacion: "De adentro hacia afuera", hileras: [[1,11,17,0],[2,12,13,0],[3,16,6,0],[4,17,6,0],[5,21,3,2],[6,22,2,1],[7,22,0,0],[8,18,2,0],[9,23,3,0],[10,24,2,0],[11,25,0,0],[12,25,2,0],[13,24,2,0],[14,25,4,0],[15,20,5,0]] },
+      { id: "b-43", nombre: "Cuartel C-11", sector: "C", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,16,79,1],[2,75,3,0],[3,61,13,0],[4,87,9,2],[5,61,12,0],[6,47,5,0],[7,53,4,0],[8,67,13,0]] },
+      { id: "b-44", nombre: "Cuartel C-11 (Rainier)", sector: "C", variedad: "Rainier", orientacion: "Del letrero hacia adentro", hileras: [[9,0,42,0],[10,0,41,0],[11,0,28,0],[12,0,65,0],[13,0,40,0],[14,0,41,0],[15,0,38,0],[16,0,34,0],[17,0,39,0],[18,0,36,0],[19,0,28,1],[20,0,24,0],[21,0,19,0],[22,0,9,0],[23,0,5,0]] },
+      { id: "b-45", nombre: "Cuartel C-12", sector: "C", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,6,39,0],[2,34,0,0],[3,32,2,0],[4,32,3,0],[5,31,4,0],[6,33,2,0],[7,33,3,0],[8,33,1,0],[9,19,18,2],[10,20,13,4],[11,17,20,5],[12,23,8,1],[13,24,6,2],[14,26,1,0]] },
+      { id: "b-46", nombre: "Cuartel C-13", sector: "C", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,14,33,0],[2,38,1,0],[3,32,6,0],[4,34,3,0],[5,37,0,0],[6,34,3,0],[7,34,6,0],[8,39,5,0],[9,32,9,0],[10,26,8,2],[11,44,6,0],[12,27,10,0]] },
+      { id: "b-47", nombre: "Cuartel C-14", sector: "C", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,0,7,0],[2,0,6,1],[3,0,11,0],[4,51,3,0],[5,74,7,0],[6,52,30,0],[7,99,14,2],[8,82,22,1],[9,98,12,0],[10,95,5,0],[11,96,1,0],[12,108,2,0],[13,98,2,0],[14,81,16,0],[15,61,5,0],[16,84,12,0],[17,89,6,0],[18,81,9,0],[19,19,50,2]] },
+      { id: "b-48", nombre: "Cuartel C-15", sector: "C", variedad: "General", orientacion: "De afuera hacia adentro", hileras: [[1,17,11,0],[2,9,53,1],[3,37,24,1],[4,43,33,2],[5,32,45,0],[6,54,14,1],[7,65,12,0],[8,34,58,1],[9,23,52,0],[10,27,49,0],[11,40,9,0],[12,61,6,1],[13,20,43,0],[14,25,43,1],[15,34,31,0],[16,54,4,1],[17,52,4,2],[18,53,29,0],[19,30,29,1],[20,35,15,0],[21,32,14,1],[22,43,3,2],[23,31,19,0],[24,26,21,0],[25,34,11,0],[26,36,14,0],[27,29,6,0],[28,31,9,2],[29,40,8,0],[30,45,7,1],[31,46,2,0],[32,43,4,0],[33,47,3,0],[34,43,5,0],[35,37,7,0],[36,46,5,0],[37,45,5,0],[38,46,4,0],[39,43,4,1],[40,41,1,1],[41,23,13,1],[42,45,6,0],[43,42,15,0],[44,22,6,0],[45,17,5,0],[46,60,3,1]] },
+      { id: "b-49", nombre: "Cuartel C-16", sector: "C", variedad: "General", orientacion: "De adentro hacia afuera", hileras: [[1,0,0,0],[2,11,6,0],[3,28,4,0],[4,25,10,0],[5,19,24,2],[6,26,18,3],[7,26,16,2],[8,35,5,0],[9,39,14,0],[10,43,37,4],[11,47,28,0],[12,51,32,0],[13,69,0,0],[14,75,29,2],[15,56,35,1],[16,36,56,3],[17,31,76,6],[18,12,52,5],[19,12,50,4]] },
+      { id: "b-50", nombre: "Cuartel C-17", sector: "C", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,1,11,1],[2,0,18,0],[3,0,18,0],[4,3,5,0],[5,3,8,3],[6,6,10,0],[7,8,11,0],[8,1,24,2],[9,13,15,0],[10,27,2,0],[11,14,0,2],[12,10,13,0],[13,23,13,1],[14,18,8,4],[15,20,0,0],[16,18,1,1],[17,30,1,1],[18,25,1,0],[19,14,2,0],[20,17,3,3]] },
+      { id: "b-51", nombre: "Cuartel C-18", sector: "C", variedad: "General", orientacion: "De abajo hacia arriba", hileras: [[1,18,14,0],[2,14,11,1],[3,24,23,0],[4,21,27,3],[5,20,39,5],[6,5,8,0],[7,7,13,0],[8,3,15,1],[9,7,11,0],[10,10,4,3],[11,6,10,0],[12,9,9,0],[13,8,13,1],[14,15,14,3],[15,44,30,1],[16,49,25,2],[17,52,24,1],[18,14,15,0],[19,42,31,4],[20,37,27,4],[21,31,43,1],[22,25,29,11],[23,29,17,11],[24,19,23,11],[25,23,17,8],[26,29,18,3],[27,32,10,8],[28,35,11,4],[29,33,10,9],[30,39,13,1],[31,12,21,13],[32,21,27,3],[33,22,20,2],[34,19,10,6],[35,15,10,6],[36,4,9,17],[37,3,5,21],[38,6,13,10],[39,9,4,3],[40,6,9,16],[41,12,16,3],[42,19,4,3],[43,26,4,12],[44,18,6,0],[45,26,5,1],[46,40,0,0]] },
+      { id: "b-52", nombre: "Cuartel C-18 (Rainier)", sector: "C", variedad: "Rainier", orientacion: "De arriba hacia abajo", hileras: [[1,0,24,2],[2,0,25,0],[3,0,29,1],[4,0,29,0],[5,0,31,0],[6,0,37,0],[7,0,29,0],[8,0,18,2]] },
+      { id: "b-53", nombre: "Cuartel C-19", sector: "C", variedad: "General", orientacion: "De abajo hacia arriba", hileras: [[1,27,0,0],[2,24,2,2],[3,25,5,2],[4,35,3,2],[5,9,1,0],[6,20,0,0],[7,17,1,0],[8,17,0,1],[9,18,2,0],[10,39,4,1],[11,44,2,0],[12,43,8,2],[13,38,10,15],[14,30,14,9],[15,28,27,5],[16,19,20,4],[17,30,1,0],[18,16,13,5]] },
+      { id: "b-54", nombre: "Cuartel C-20", sector: "C", variedad: "General", orientacion: "De afuera hacia adentro", hileras: [[1,0,10,2],[2,0,18,1],[3,0,25,3],[4,0,41,0],[5,0,59,4],[6,0,51,5],[7,0,52,6],[8,0,49,9],[9,0,47,10],[10,0,59,3],[11,0,18,20],[12,0,28,13],[13,0,14,33],[14,0,22,40],[15,0,10,46],[16,0,16,16],[17,0,51,31],[18,0,4,11],[19,0,42,41],[20,0,91,10],[21,0,96,12],[22,0,63,10],[23,0,16,2],[24,0,25,4]] }
+    ];
+
+    function buildBaseData() {
+      return BASE_BLOCKS.map(b => ({
+        id: b.id,
+        nombre: b.nombre,
+        sector: b.sector,
+        variedad: b.variedad,
+        orientacion: b.orientacion,
+        hileras: b.hileras.map(r => ({
+          h: r[0],
+          a: r[1],
+          f: r[2],
+          s: r[3]
+        }))
+      }));
+    }
+
+    // Alias de compatibilidad para evitar ReferenceError si alguna llamada usa buildInitialData
+    function buildInitialData() {
+      return buildBaseData();
+    }
+
+    // =========================================================================
+    // ESTADO GLOBAL DE LA APLICACIÓN
+    // =========================================================================
+    let orchardData = buildBaseData();
+    let currentFilter = "ALL";
+    let selectedBlockId = null;
+    let selectedRowIndex = null;
+    let isEditorMode = false;
+    let currentPin = "";
+    let sheetIsEmpty = false;
+    let isSyncing = false;
+    let hasPendingSync = false;
+    let confirmResolver = null;
+
+    const fmt = (num) => Number(num).toLocaleString("es-CL");
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+
+    // Evita que una petición a Apps Script deje la interfaz esperando indefinidamente.
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    // La caché debe respetar la estructura de la base para evitar datos corruptos.
+    function isValidOrchardData(data) {
+      if (!Array.isArray(data) || data.length !== BASE_BLOCKS.length) return false;
+      const baseById = new Map(BASE_BLOCKS.map(block => [block.id, block]));
+      return data.every(block => {
+        const base = block && baseById.get(block.id);
+        if (!base || !Array.isArray(block.hileras) || block.hileras.length !== base.hileras.length) return false;
+        return block.hileras.every((row, index) => {
+          const expected = base.hileras[index];
+          return row && Number(row.h) === Number(expected.h) &&
+            [row.a, row.f, row.s].every(value => Number.isFinite(Number(value)) && Number(value) >= 0);
+        });
+      });
+    }
+
+    function setSyncStatus(state, text) {
+      const dot = document.getElementById("sync-dot");
+      const label = document.getElementById("sync-label");
+      dot.className = `status-dot ${state}`;
+      label.textContent = text;
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orchardData));
+      } catch (e) {
+        console.warn("No se pudo guardar copia offline en localStorage:", e);
+      }
+    }
+
+    function setPendingSync(flag) {
+      hasPendingSync = Boolean(flag);
+      try {
+        if (hasPendingSync) {
+          localStorage.setItem(PENDING_SYNC_KEY, "1");
+        } else {
+          localStorage.removeItem(PENDING_SYNC_KEY);
+        }
+      } catch (e) {
+        console.warn("No se pudo actualizar estado de sincronización pendiente:", e);
+      }
+    }
+
+    function loadLocalCache() {
+      try {
+        hasPendingSync = localStorage.getItem(PENDING_SYNC_KEY) === "1";
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (isValidOrchardData(parsed)) {
+            orchardData = parsed.map(block => ({
+              ...block,
+              hileras: block.hileras.map(row => ({ ...row, h: Number(row.h), a: Number(row.a), f: Number(row.f), s: Number(row.s) }))
+            }));
+            return true;
+          }
+        }
+      } catch (e) {
+        console.warn("Error leyendo caché offline:", e);
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // SINCRONIZACIÓN CON GOOGLE SHEETS (GET Y POST)
+    // =========================================================================
+    function applyCloudRows(cloudRows) {
+      // Partimos del orden y metadatos base
+      const merged = buildBaseData();
+      const blockMap = new Map();
+
+      merged.forEach(block => {
+        const key = `${block.nombre.trim().toLowerCase()}||${block.orientacion.trim().toLowerCase()}`;
+        blockMap.set(key, block);
+      });
+
+      // Agrupar filas recibidas desde Google Sheets por [Cuartel, Orientacion]
+      const groupedCloud = new Map();
+      cloudRows.forEach(r => {
+        if (!Array.isArray(r) || r.length < 6) return;
+        const cName = String(r[0] || "").trim();
+        const cOrient = String(r[1] || "No especificada").trim();
+        const hNum = parseInt(r[2], 10);
+        if (!cName || isNaN(hNum)) return;
+
+        const aVal = Math.max(0, parseInt(r[3], 10) || 0);
+        const fVal = Math.max(0, parseInt(r[4], 10) || 0);
+        const sVal = Math.max(0, parseInt(r[5], 10) || 0);
+
+        const key = `${cName.toLowerCase()}||${cOrient.toLowerCase()}`;
+        if (!groupedCloud.has(key)) {
+          groupedCloud.set(key, { nombre: cName, orientacion: cOrient, rows: [] });
+        }
+        groupedCloud.get(key).rows.push({ h: hNum, a: aVal, f: fVal, s: sVal });
+      });
+
+      // Actualizar bloques existentes (solo hileras válidas definidas en BASE_BLOCKS)
+      groupedCloud.forEach((group, key) => {
+        if (blockMap.has(key)) {
+          const target = blockMap.get(key);
+          const rowMap = new Map(target.hileras.map(item => [item.h, item]));
+          group.rows.forEach(cr => {
+            if (rowMap.has(cr.h)) {
+              const existing = rowMap.get(cr.h);
+              existing.a = cr.a;
+              existing.f = cr.f;
+              existing.s = cr.s;
+            }
+          });
+        } else {
+          // Intentar coincidir solo por nombre si la orientación fue editada manualmente en el Sheet
+          const byName = merged.find(b => b.nombre.trim().toLowerCase() === group.nombre.toLowerCase());
+          if (byName) {
+            byName.orientacion = group.orientacion;
+            const rowMap = new Map(byName.hileras.map(item => [item.h, item]));
+            group.rows.forEach(cr => {
+              if (rowMap.has(cr.h)) {
+                const existing = rowMap.get(cr.h);
+                existing.a = cr.a;
+                existing.f = cr.f;
+                existing.s = cr.s;
+              }
+            });
+          }
+        }
+      });
+
+      orchardData = merged;
+      saveLocalCache();
+    }
+
+    async function fetchFromCloud(manualTrigger = false) {
+      if (isSyncing) {
+        if (manualTrigger) showToast("⏳", "Hay una sincronización en curso, espera un momento...");
+        return;
+      }
+      if (hasPendingSync) {
+        setSyncStatus("offline", "Cambios locales pendientes · Activa Modo Editor y sube a Google Sheets");
+        if (manualTrigger) showToast("⚠️", "Tienes cambios sin subir en este dispositivo. Súbelos antes de descargar.");
+        return;
+      }
+
+      isSyncing = true;
+      const refreshIcon = document.getElementById("refresh-icon");
+      refreshIcon.classList.add("spin-icon");
+      setSyncStatus("syncing", "Sincronizando con Google Sheets...");
+
+      try {
+        const res = await fetchWithTimeout(API_URL, { method: "GET", cache: "no-store" });
+        if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data && data.ok && Array.isArray(data.rows)) {
+          if (data.rows.length > 0) {
+            sheetIsEmpty = false;
+            applyCloudRows(data.rows);
+            const nowStr = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+            setSyncStatus("online", `En vivo · Actualizado ${nowStr}`);
+            if (manualTrigger) showToast("☁️", "Datos actualizados desde Google Sheets");
+          } else {
+            sheetIsEmpty = true;
+            setSyncStatus("online", "Conectado · Planilla aún sin inicializar");
+            if (manualTrigger) showToast("ℹ️", "La hoja está vacía; activa Modo Editor para subir la base");
+          }
+        } else {
+          throw new Error("Respuesta inválida del servidor");
+        }
+      } catch (err) {
+        console.warn("Modo offline activo:", err);
+        const hasCache = loadLocalCache();
+        setSyncStatus("offline", hasCache ? "Sin internet · Usando respaldo guardado" : "Sin internet · Base local");
+        if (manualTrigger) showToast("📡", "Sin conexión: mostrando datos guardados");
+      } finally {
+        isSyncing = false;
+        refreshIcon.classList.remove("spin-icon");
+        updateRoleUI();
+        refreshCurrentView();
+      }
+    }
+    async function pushToCloud(successMessage = "Guardado en Google Sheets ✓", customPin = null) {
+      const pinToUse = customPin || currentPin;
+      if (!pinToUse) {
+        openPinModal();
+        return false;
+      }
+      if (isSyncing) {
+        showToast("⏳", "Espera a que termine la sincronización actual...");
+        return false;
+      }
+
+      isSyncing = true;
+      setSyncStatus("syncing", "Guardando en Google Sheets...");
+      const flatRows = buildFlatRows();
+
+      try {
+        const res = await fetchWithTimeout(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            pin: pinToUse,
+            rows: flatRows
+          })
+        });
+        if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
+
+        const result = await res.json();
+
+        if (result && result.ok) {
+          sheetIsEmpty = false;
+          setPendingSync(false);
+          saveLocalCache();
+          const nowStr = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+          setSyncStatus("online", `Guardado en nube · ${nowStr}`);
+          updateRoleUI();
+          if (successMessage) showToast("✅", successMessage);
+          return true;
+        } else {
+          const errMsg = result && result.error ? result.error : "Error al guardar";
+          setSyncStatus("offline", `Error: ${errMsg}`);
+          if (errMsg.toLowerCase().includes("pin") || errMsg.toLowerCase().includes("contraseña")) {
+            clearSessionPin();
+            currentPin = "";
+            isEditorMode = false;
+            updateRoleUI();
+            showToast("🔐", "Contraseña incorrecta. Verifica e intenta nuevamente.");
+          } else {
+            showToast("⚠️", errMsg);
+          }
+          return false;
+        }
+      } catch (err) {
+        console.error("Error POST Google Sheets:", err);
+        setSyncStatus("offline", "Sin señal · Cambios pendientes de sincronización");
+        showToast("📡", "Sin internet: guardado localmente, sincroniza cuando tengas señal");
+        return false;
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function syncAllToCloud() {
+      const btn = document.getElementById("btn-sync-all");
+      btn.disabled = true;
+      await pushToCloud("Planilla completa sincronizada con Google Sheets ✓");
+      btn.disabled = false;
+    }
+
+    function openConfirmModal(title, message) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+      });
+    }
+
+    function closeConfirmModal(accepted) {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      if (confirmResolver) {
+        const resolve = confirmResolver;
+        confirmResolver = null;
+        resolve(accepted);
+      }
+    }
+
+    async function resetToBaseData() {
+      if (!isEditorMode || !currentPin) {
+        openPinModal();
+        return;
+      }
+      const confirmed = await openConfirmModal(
+        "Restaurar base inicial",
+        "Esto reemplazará los conteos actuales en Google Sheets por la base inicial de los 54 bloques. ¿Continuar?"
+      );
+      if (!confirmed) return;
+
+      const previousData = orchardData;
+      orchardData = buildBaseData();
+      refreshCurrentView();
+      const saved = await pushToCloud("Base inicial subida a Google Sheets ✓");
+      if (saved) {
+        saveLocalCache();
+      } else {
+        orchardData = previousData;
+        saveLocalCache();
+        refreshCurrentView();
+        showToast("⚠️", "No se reemplazó la base: se restauraron los datos anteriores.");
+      }
+    }
+
+    // =========================================================================
+    // CONTROL DE ROLES (MODO LECTURA VS MODO EDITOR CON CONTRASEÑA)
+    // =========================================================================
+    function clearSessionPin() {
+      try {
+        sessionStorage.removeItem("inventario_cerezos_editor_pin");
+      } catch (e) {
+        // Ignorar si el navegador restringe sessionStorage en vista previa
+      }
+    }
+
+    function initRoleFromSession() {
+      clearSessionPin();
+      currentPin = "";
+      isEditorMode = false;
+      updateRoleUI();
+    }
+
+    function handleEditorToggle() {
+      if (isEditorMode) {
+        // Salir del modo editor
+        isEditorMode = false;
+        currentPin = "";
+        clearSessionPin();
+        toggleEditMode(false);
+        updateRoleUI();
+        showToast("🔒", "Modo Lectura activado");
+      } else {
+        openPinModal();
+      }
+    }
+
+    function openPinModal() {
+      const input = document.getElementById("pin-input");
+      input.value = "";
+      document.getElementById("pin-modal").classList.remove("hidden");
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById("pin-modal").classList.add("hidden");
+    }
+
+    async function submitPin() {
+      const input = document.getElementById("pin-input");
+      const btn = document.getElementById("btn-submit-pin");
+      const val = input.value.trim();
+      if (!val) {
+        showToast("⚠️", "Ingresa tu contraseña");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        if (!hasPendingSync && !isSyncing) {
+          await fetchFromCloud(false);
+        }
+        const valid = await pushToCloud(null, val);
+        if (valid) {
+          currentPin = val;
+          isEditorMode = true;
+          closePinModal();
+          updateRoleUI();
+          showToast("🔓", "Contraseña verificada · Modo Editor activado");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Desbloquear";
+      }
+    }
+
+    function updateRoleUI() {
+      const toggleBtn = document.getElementById("btn-editor-toggle");
+      const toggleIcon = document.getElementById("editor-toggle-icon");
+      const toggleText = document.getElementById("editor-toggle-text");
+      const syncAllBtn = document.getElementById("btn-sync-all");
+      const resetBaseBtn = document.getElementById("btn-reset-base");
+      const banner = document.getElementById("role-banner");
+      const bannerText = document.getElementById("role-banner-text");
+      const bannerAction = document.getElementById("btn-banner-action");
+
+      const readonlyHint = document.getElementById("readonly-hint");
+      const openEditBtn = document.getElementById("btn-open-edit");
+
+      if (isEditorMode) {
+        toggleBtn.className = "btn-header btn-editor-on";
+        toggleIcon.textContent = "✏️";
+        toggleText.textContent = "Editor Activo";
+        syncAllBtn.classList.remove("hidden");
+        if (resetBaseBtn) resetBaseBtn.classList.remove("hidden");
+
+        banner.classList.add("editor-active");
+        bannerText.innerHTML = sheetIsEmpty
+          ? "⚠️ <strong>Planilla vacía en Google Sheets:</strong> Presiona <em>Subir todo a Google Sheets</em> para cargar los 54 bloques iniciales en la nube."
+          : "✏️ <strong>Modo Editor activo:</strong> Puedes abrir cualquier hilera para modificar sus conteos y sincronizarlos en vivo.";
+        bannerAction.textContent = "Salir de edición";
+
+        if (readonlyHint) readonlyHint.classList.add("hidden");
+        if (openEditBtn) openEditBtn.classList.remove("hidden");
+      } else {
+        toggleBtn.className = "btn-header btn-editor-off";
+        toggleIcon.textContent = "🔒";
+        toggleText.textContent = "Modo Editor";
+        syncAllBtn.classList.add("hidden");
+        if (resetBaseBtn) resetBaseBtn.classList.add("hidden");
+
+        banner.classList.remove("editor-active");
+        bannerText.innerHTML = sheetIsEmpty
+          ? "ℹ️ <strong>Base inicial local cargada:</strong> Aún no se ha subido la planilla a Google Sheets. Activa <em>Modo Editor</em> para subirla."
+          : "👁️ <strong>Modo Lectura:</strong> Visualizando datos en tiempo real. Presiona cualquier cuartel para revisar sus hileras.";
+        bannerAction.textContent = "Activar Modo Editor";
+
+        if (readonlyHint) readonlyHint.classList.remove("hidden");
+        if (openEditBtn) openEditBtn.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // CÁLCULOS Y RENDERIZADO DE VISTAS
+    // =========================================================================
+    function getBlockStats(block) {
+      let a = 0, f = 0, s = 0;
+      for (const r of block.hileras) {
+        a += Number(r.a) || 0;
+        f += Number(r.f) || 0;
+        s += Number(r.s) || 0;
+      }
+      return { a, f, s, total: a + f + s, count: block.hileras.length };
+    }
+
+    function getGlobalStats() {
+      let a = 0, f = 0, s = 0, hileras = 0;
+      for (const b of orchardData) {
+        const st = getBlockStats(b);
+        a += st.a;
+        f += st.f;
+        s += st.s;
+        hileras += st.count;
+      }
+      return {
+        bloques: orchardData.length,
+        hileras,
+        a,
+        f,
+        s,
+        total: a + f + s
+      };
+    }
+
+    function updateGlobalSummary() {
+      const g = getGlobalStats();
+      document.getElementById("global-total").textContent = fmt(g.total);
+      document.getElementById("global-sub-count").textContent = `${fmt(g.bloques)} bloques · ${fmt(g.hileras)} hileras`;
+      document.getElementById("global-adultas").textContent = fmt(g.a);
+      document.getElementById("global-formacion").textContent = fmt(g.f);
+      document.getElementById("global-secas").textContent = fmt(g.s);
+
+      const pctA = g.total ? ((g.a / g.total) * 100).toFixed(1) : 0;
+      const pctF = g.total ? ((g.f / g.total) * 100).toFixed(1) : 0;
+      const pctS = g.total ? ((g.s / g.total) * 100).toFixed(1) : 0;
+
+      document.getElementById("global-adultas-pct").textContent = `${pctA}% del total`;
+      document.getElementById("global-formacion-pct").textContent = `${pctF}% del total`;
+      document.getElementById("global-secas-pct").textContent = `${pctS}% del total`;
+    }
+
+    function setSectorFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(`filter-${filter}`).classList.add("active");
+      renderCuarteles();
+    }
+
+    function renderCuarteles() {
+      const query = document.getElementById("search-cuartel").value.trim().toLowerCase();
+      const grid = document.getElementById("cuarteles-grid");
+      grid.innerHTML = "";
+
+      const filtered = orchardData.filter(b => {
+        let matchesFilter = true;
+        if (currentFilter === "1-27") matchesFilter = b.sector === "1-27";
+        else if (currentFilter === "C") matchesFilter = b.sector === "C";
+        else if (currentFilter === "RAINIER") matchesFilter = b.variedad.toLowerCase().includes("rainier");
+
+        const matchesQuery =
+          b.nombre.toLowerCase().includes(query) ||
+          b.orientacion.toLowerCase().includes(query) ||
+          b.variedad.toLowerCase().includes(query);
+
+        return matchesFilter && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <span style="font-size:2.2rem; display:block; margin-bottom:0.5rem;">🔍</span>
+            <p style="font-weight:800; font-size:1rem;">No se encontraron cuarteles</p>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">Intenta buscando otro número u orientación (ej: cartel, malla, afuera, arriba).</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((block, idx) => {
+        const st = getBlockStats(block);
+        const pctA = st.total ? (st.a / st.total) * 100 : 0;
+        const pctF = st.total ? (st.f / st.total) * 100 : 0;
+        const pctS = st.total ? (st.s / st.total) * 100 : 0;
+
+        let badgeClass = "badge badge-num";
+        let badgeText = "Cuarteles 1 - 27";
+
+        if (block.variedad.toLowerCase().includes("rainier")) {
+          badgeClass = "badge badge-rainier";
+          badgeText = "Sector C · Rainier";
+        } else if (block.sector === "C") {
+          badgeClass = "badge badge-c";
+          badgeText = "Sector C";
+        }
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => openCuartel(block.id);
+        card.style.animationDelay = `${Math.min(idx * 15, 300)}ms`;
+        card.className = "animate-card cuartel-card";
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="${badgeClass}">${badgeText}</span>
+              <span class="pill-count">${st.count} ${st.count === 1 ? "hilera" : "hileras"}</span>
+            </div>
+
+            <div class="card-title-row">
+              <h3 class="card-title">${block.nombre}</h3>
+              <span class="arrow-circle">→</span>
+            </div>
+
+            <div class="orientacion-pill">
+              <svg class="orientacion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z" />
+              </svg>
+              <span>${block.orientacion}</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="progress-track">
+              <div class="bar-adultas" style="width:${pctA}%"></div>
+              <div class="bar-formacion" style="width:${pctF}%"></div>
+              <div class="bar-secas" style="width:${pctS}%"></div>
+            </div>
+
+            <div class="mini-stats">
+              <span class="c-adultas">🍒 ${fmt(st.a)}</span>
+              <span class="c-formacion">🌱 ${fmt(st.f)}</span>
+              <span class="c-secas">🍂 ${fmt(st.s)}</span>
+              <span class="total-chip">Total: ${fmt(st.total)}</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // VISTA 2: HILERAS DEL CUARTEL
+    // =========================================================================
+    function openCuartel(blockId) {
+      selectedBlockId = blockId;
+      const block = orchardData.find(b => b.id === blockId);
+      if (!block) return;
+
+      document.getElementById("view-cuarteles").classList.add("hidden");
+      const viewHileras = document.getElementById("view-hileras");
+      viewHileras.classList.remove("hidden");
+      viewHileras.classList.remove("animate-view");
+      void viewHileras.offsetWidth;
+      viewHileras.classList.add("animate-view");
+
+      renderCuartelDetail();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      selectedBlockId = null;
+      document.getElementById("view-hileras").classList.add("hidden");
+      const viewCuarteles = document.getElementById("view-cuarteles");
+      viewCuarteles.classList.remove("hidden");
+      viewCuarteles.classList.remove("animate-view");
+      void viewCuarteles.offsetWidth;
+      viewCuarteles.classList.add("animate-view");
+
+      updateGlobalSummary();
+      renderCuarteles();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function refreshCurrentView() {
+      updateGlobalSummary();
+      if (selectedBlockId) {
+        renderCuartelDetail();
+        if (selectedRowIndex !== null) {
+          updateModalContent();
+        }
+      } else {
+        renderCuarteles();
+      }
+    }
+
+    function renderCuartelDetail() {
+      const block = orchardData.find(b => b.id === selectedBlockId);
+      if (!block) return;
+
+      const st = getBlockStats(block);
+      const badge = document.getElementById("cuartel-badge");
+
+      if (block.variedad.toLowerCase().includes("rainier")) {
+        badge.textContent = "Sector C · Rainier";
+        badge.className = "badge badge-rainier";
+      } else if (block.sector === "C") {
+        badge.textContent = "Sector C";
+        badge.className = "badge badge-c";
+      } else {
+        badge.textContent = "Cuarteles 1 - 27";
+        badge.className = "badge badge-num";
+      }
+
+      document.getElementById("cuartel-hileras-count").textContent = `${st.count} ${st.count === 1 ? "hilera" : "hileras"}`;
+      document.getElementById("cuartel-title").textContent = block.nombre;
+      document.getElementById("cuartel-orientacion-text").textContent = block.orientacion;
+
+      document.getElementById("c-stat-adultas").textContent = fmt(st.a);
+      document.getElementById("c-stat-formacion").textContent = fmt(st.f);
+      document.getElementById("c-stat-secas").textContent = fmt(st.s);
+      document.getElementById("c-stat-total").textContent = fmt(st.total);
+
+      const pctA = st.total ? (st.a / st.total) * 100 : 0;
+      const pctF = st.total ? (st.f / st.total) * 100 : 0;
+      const pctS = st.total ? (st.s / st.total) * 100 : 0;
+
+      document.getElementById("c-bar-a").style.width = `${pctA}%`;
+      document.getElementById("c-bar-f").style.width = `${pctF}%`;
+      document.getElementById("c-bar-s").style.width = `${pctS}%`;
+
+      const hGrid = document.getElementById("hileras-grid");
+      hGrid.innerHTML = "";
+
+      block.hileras.forEach((row, idx) => {
+        const rowTotal = row.a + row.f + row.s;
+        const pctRowA = rowTotal ? (row.a / rowTotal) * 100 : 0;
+        const pctRowF = rowTotal ? (row.f / rowTotal) * 100 : 0;
+        const pctRowS = rowTotal ? (row.s / rowTotal) * 100 : 0;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => openHileraModal(idx);
+        btn.style.animationDelay = `${Math.min(idx * 14, 300)}ms`;
+        btn.className = "animate-card hilera-card";
+
+        btn.innerHTML = `
+          <div>
+            <div class="hilera-header">
+              <span class="hilera-name">Hilera ${row.h}</span>
+              <span class="hilera-total-badge">${rowTotal}</span>
+            </div>
+
+            <div class="progress-track" style="margin-top:0.55rem; height:0.35rem;">
+              <div class="bar-adultas" style="width:${pctRowA}%"></div>
+              <div class="bar-formacion" style="width:${pctRowF}%"></div>
+              <div class="bar-secas" style="width:${pctRowS}%"></div>
+            </div>
+          </div>
+
+          <div class="hilera-rows-list">
+            <div class="hilera-stat-line ${row.a > 0 ? "c-adultas" : "text-faint"}">
+              <span>🍒 Adultas</span>
+              <span>${row.a}</span>
+            </div>
+            <div class="hilera-stat-line ${row.f > 0 ? "c-formacion" : "text-faint"}">
+              <span>🌱 Form.</span>
+              <span>${row.f}</span>
+            </div>
+            <div class="hilera-stat-line ${row.s > 0 ? "c-secas" : "text-faint"}">
+              <span>🍂 Secas</span>
+              <span>${row.s}</span>
+            </div>
+          </div>
+        `;
+        hGrid.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // MODAL DETALLE DE HILERA Y EDICIÓN SINCRONIZADA
+    // =========================================================================
+    function openHileraModal(rowIdx) {
+      selectedRowIndex = rowIdx;
+      toggleEditMode(false);
+      updateRoleUI();
+      updateModalContent();
+      document.getElementById("hilera-modal").classList.remove("hidden");
+    }
+
+    function closeHileraModal() {
+      document.getElementById("hilera-modal").classList.add("hidden");
+      selectedRowIndex = null;
+    }
+
+    function updateModalContent() {
+      const block = orchardData.find(b => b.id === selectedBlockId);
+      if (!block || selectedRowIndex === null) return;
+
+      const row = block.hileras[selectedRowIndex];
+      const total = row.a + row.f + row.s;
+
+      document.getElementById("modal-cuartel-name").textContent = block.nombre;
+      document.getElementById("modal-hilera-title").textContent = `Hilera ${row.h}`;
+      document.getElementById("modal-cuartel-orientacion").textContent = block.orientacion;
+
+      document.getElementById("m-val-adultas").textContent = fmt(row.a);
+      document.getElementById("m-val-formacion").textContent = fmt(row.f);
+      document.getElementById("m-val-secas").textContent = fmt(row.s);
+      document.getElementById("m-val-total").textContent = fmt(total);
+
+      const pctA = total ? ((row.a / total) * 100).toFixed(0) : 0;
+      const pctF = total ? ((row.f / total) * 100).toFixed(0) : 0;
+      const pctS = total ? ((row.s / total) * 100).toFixed(0) : 0;
+
+      document.getElementById("m-pct-adultas").textContent = `${pctA}%`;
+      document.getElementById("m-pct-formacion").textContent = `${pctF}%`;
+      document.getElementById("m-pct-secas").textContent = `${pctS}%`;
+
+      document.getElementById("m-bar-adultas").style.width = `${pctA}%`;
+      document.getElementById("m-bar-formacion").style.width = `${pctF}%`;
+      document.getElementById("m-bar-secas").style.width = `${pctS}%`;
+
+      document.getElementById("btn-prev-hilera").disabled = selectedRowIndex <= 0;
+      document.getElementById("btn-next-hilera").disabled = selectedRowIndex >= block.hileras.length - 1;
+    }
+
+    function navigateHilera(delta) {
+      const block = orchardData.find(b => b.id === selectedBlockId);
+      if (!block || selectedRowIndex === null) return;
+
+      const nextIdx = selectedRowIndex + delta;
+      if (nextIdx >= 0 && nextIdx < block.hileras.length) {
+        selectedRowIndex = nextIdx;
+        toggleEditMode(false);
+        updateModalContent();
+
+        const panel = document.getElementById("hilera-panel");
+        panel.classList.remove("stat-pop");
+        void panel.offsetWidth;
+        panel.classList.add("stat-pop");
+      }
+    }
+
+    function toggleEditMode(enable) {
+      const viewMode = document.getElementById("modal-view-mode");
+      const editMode = document.getElementById("modal-edit-mode");
+      const triggerRow = document.getElementById("edit-trigger-row");
+
+      if (enable) {
+        if (!isEditorMode) {
+          openPinModal();
+          return;
+        }
+        const block = orchardData.find(b => b.id === selectedBlockId);
+        const row = block.hileras[selectedRowIndex];
+        document.getElementById("edit-a").value = row.a;
+        document.getElementById("edit-f").value = row.f;
+        document.getElementById("edit-s").value = row.s;
+
+        viewMode.classList.add("hidden");
+        triggerRow.classList.add("hidden");
+        editMode.classList.remove("hidden");
+      } else {
+        viewMode.classList.remove("hidden");
+        triggerRow.classList.remove("hidden");
+        editMode.classList.add("hidden");
+      }
+    }
+
+    function buildFlatRows() {
+      const nowISO = new Date().toISOString();
+      const flat = [];
+      orchardData.forEach(block => {
+        block.hileras.forEach(r => {
+          const total = (Number(r.a) || 0) + (Number(r.f) || 0) + (Number(r.s) || 0);
+          flat.push([
+            block.nombre,
+            block.orientacion,
+            r.h,
+            Number(r.a) || 0,
+            Number(r.f) || 0,
+            Number(r.s) || 0,
+            total,
+            nowISO
+          ]);
+        });
+      });
+      return flat;
+    }
+
+    async function saveHileraEdit() {
+      const block = orchardData.find(b => b.id === selectedBlockId);
+      if (!block || selectedRowIndex === null) return;
+
+      const fields = ["edit-a", "edit-f", "edit-s"].map(id => document.getElementById(id));
+      const values = fields.map(field => field.value.trim());
+      if (values.some(value => value === "" || !/^\d+$/.test(value) || Number(value) > 1000000)) {
+        showToast("⚠️", "Ingresa números enteros entre 0 y 1.000.000.");
+        return;
+      }
+
+      const saveBtn = document.getElementById("btn-save-hilera");
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<span class="spin-icon">⏳</span> Guardando...`;
+      try {
+        const row = block.hileras[selectedRowIndex];
+        [row.a, row.f, row.s] = values.map(Number);
+        setPendingSync(true);
+        saveLocalCache();
+        updateModalContent();
+        renderCuartelDetail();
+        updateGlobalSummary();
+        await pushToCloud(`Hilera ${row.h} guardada en Google Sheets ✓`);
+        toggleEditMode(false);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = `<span>☁️</span> Guardar en Google Sheets`;
+      }
+    }
+
+    // =========================================================================
+    // UTILIDADES: PORTAPAPELES Y TOAST
+    // =========================================================================
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("📋", "Resumen copiado al portapapeles");
+      } catch (err) {
+        showToast("⚠️", "No se pudo copiar");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyCuartelSummary() {
+      const block = orchardData.find(b => b.id === selectedBlockId);
+      if (!block) return;
+      const st = getBlockStats(block);
+      const lines = [
+        `🍒 ${block.nombre.toUpperCase()}`,
+        `🧭 Orientación: ${block.orientacion}`,
+        `Adultas: ${st.a} | En Formación: ${st.f} | Secas: ${st.s} | Total: ${st.total}`,
+        "----------------------------------------"
+      ];
+      block.hileras.forEach(r => {
+        lines.push(`Hilera ${r.h}: Adultas ${r.a} | En Formación ${r.f} | Secas ${r.s} (Total: ${r.a + r.f + r.s})`);
+      });
+      copyTextToClipboard(lines.join("\n"));
+    }
+
+    let toastTimeout;
+    function showToast(icon, msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-icon").textContent = icon;
+      document.getElementById("toast-msg").textContent = msg;
+
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const modalHidden = document.getElementById("hilera-modal").classList.contains("hidden");
+      const editHidden = document.getElementById("modal-edit-mode").classList.contains("hidden");
+      if (!modalHidden && editHidden) {
+        if (e.key === "ArrowLeft") navigateHilera(-1);
+        if (e.key === "ArrowRight") navigateHilera(1);
+        if (e.key === "Escape") closeHileraModal();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadLocalCache();
+      initRoleFromSession();
+      updateGlobalSummary();
+      renderCuarteles();
+      fetchFromCloud(false);
+    });
+  </script>
+</body>
+</html>
