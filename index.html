@@ -1875,7 +1875,11 @@
       updateRoleUI();
       updateGlobalSummary();
       renderCuarteles();
-      fetchFromCloud(false);
+      if (navigator.onLine) {
+        fetchFromCloud(false);
+      } else {
+        setSyncStatus("offline", "Sin internet · Mostrando respaldo local");
+      }
     });
   </script>
 </body>
