@@ -711,7 +711,7 @@
       { id: "b-56", nombre: "Cuartel C-4 (Royal Dawn)", sector: "C", variedad: "Royal Dawn", orientacion: "Del cartel hacia arriba", hileras: [[1,26,2,1],[2,24,16,2]] },
       { id: "b-33", nombre: "Cuartel C-4 (Lapins)", sector: "C", variedad: "Lapins", orientacion: "Del cartel hacia arriba", hileras: [[3,23,12,1],[4,29,19,3],[5,29,18,1],[6,10,0,0],[7,31,0,0],[8,28,0,0],[9,26,0,0],[10,15,0,2],[11,20,0,1],[12,13,0,0],[13,13,1,0],[14,9,0,0],[15,6,0,0]] },
       { id: "b-34", nombre: "Cuartel C-4 (Rainier)", sector: "C", variedad: "Rainier", orientacion: "De afuera hacia adentro", hileras: [[1,0,65,0],[2,0,64,0],[3,0,64,0],[4,0,63,0],[5,0,61,0],[6,0,59,1],[7,0,56,1],[8,0,61,0],[9,0,59,0],[10,0,60,0],[11,0,55,1],[12,0,58,1],[13,0,58,1],[14,0,53,0]] },
-      { id: "b-35", nombre: "Cuartel C-5 (Santina)", sector: "C", variedad: "Santina", orientacion: "De abajo hacia cartel", hileras: [[1,16,8,0],[2,13,4,0],[3,22,13,1],[4,34,12,0],[5,23,22,0],[6,36,20,1],[7,39,13,0],[8,39,5,2],[9,38,2,1],[10,36,7,3],[11,42,8,2],[12,44,23,0],[13,63,4,0],[14,63,19,0],[15,39,14,0],[16,41,4,1],[17,49,24,2],[18,49,12,0],[19,56,3,1],[20,55,33,0],[21,58,30,2],[22,53,34,0],[23,54,49,3]] },
+      { id: "b-35", nombre: "Cuartel C-5 (Santina)", sector: "C", variedad: "Santina", orientacion: "De abajo hacia cartel", hileras: [[1,16,8,0],[2,13,4,0],[3,22,13,1],[4,34,12,0],[5,23,22,0],[6,36,20,1],[7,39,13,0],[8,39,5,2],[9,38,2,1],[10,36,7,3],[11,42,8,2],[12,44,23,0],[13,63,4,0],[14,63,19,0],[15,39,14,0],[16,41,4,1],[17,49,24,2],[18,49,12,0],[19,56,3,1],[20,55,33,0],[21,58,30,2],[22,53,34,0],[23,54,49,3],["1 (Jardin)",0,5,0],["2 (Jardin)",0,8,0]] },
       { id: "b-36", nombre: "Cuartel C-5 (Rainier)", sector: "C", variedad: "Rainier", orientacion: "De afuera hacia adentro", hileras: [[1,0,34,0],[2,0,33,0],[3,0,32,0],[4,0,37,0],[5,0,37,2],[6,0,37,1],[7,0,37,2],[8,0,36,0],[9,0,32,0],[10,0,30,2],[11,0,31,1],[12,0,31,1],[13,0,33,1],[14,0,44,0],[15,0,40,4],[16,0,36,0],[17,0,41,0],[18,0,36,1]] },
       { id: "b-37", nombre: "Cuartel C-6", sector: "C", variedad: "General", orientacion: "Del cartel hacia arriba", hileras: [[1,69,12,2],[2,87,1,0],[3,88,90,0],[4,84,73,9],[5,80,73,13],[6,67,8,2],[7,67,0,0],[8,71,67,7],[9,65,73,7],[10,66,60,13],[11,50,7,0],[12,52,68,0],[13,54,66,0],[14,50,36,0],[15,48,36,0],[16,46,3,4],[17,49,7,3],[18,39,2,0]] },
       { id: "b-38", nombre: "Cuartel C-7", sector: "C", variedad: "General", orientacion: "Desde la malla hacia cartel", hileras: [[1,71,1,0],[2,69,7,1],[3,70,4,1],[4,70,5,1],[5,73,3,0],[6,62,1,9],[7,71,2,1],[8,66,7,1],[9,68,5,0],[10,72,2,1],[11,67,5,0],[12,64,4,0],[13,70,7,0],[14,71,2,0],[15,61,3,0],[16,61,2,0],[17,56,0,0],[18,69,3,0],[19,0,86,4],[20,0,68,23],[21,0,62,18],[22,65,3,3],[23,73,0,0]] },
@@ -773,7 +773,7 @@
         if (!base || !Array.isArray(block.hileras) || block.hileras.length !== base.hileras.length) return false;
         return block.hileras.every((row, index) => {
           const expected = base.hileras[index];
-          return row && Number(row.h) === Number(expected[0]) &&
+          return row && String(row.h) === String(expected[0]) &&
             [row.a, row.f, row.s].every(value => Number.isFinite(Number(value)) && Number(value) >= 0);
         });
       });
@@ -800,7 +800,7 @@
           if (isValidOrchardData(parsed)) {
             orchardData = parsed.map(block => ({
               ...block,
-              hileras: block.hileras.map(row => ({ ...row, h: Number(row.h), a: Number(row.a), f: Number(row.f), s: Number(row.s) }))
+              hileras: block.hileras.map(row => ({ ...row, h: String(row.h), a: Number(row.a), f: Number(row.f), s: Number(row.s) }))
             }));
             return true;
           }
@@ -823,13 +823,13 @@
         if (!Array.isArray(r) || r.length < 6) return;
         const cName = String(r[0] || "").trim();
         const cOrient = String(r[1] || "No especificada").trim();
-        const hNum = parseInt(r[2], 10);
-        if (!cName || isNaN(hNum)) return;
+        const hLabel = String(r[2] ?? "").trim();
+        if (!cName || !hLabel) return;
 
         const key = `${cName.toLowerCase()}||${cOrient.toLowerCase()}`;
         if (!groupedCloud.has(key)) groupedCloud.set(key, { nombre: cName, orientacion: cOrient, rows: [] });
         groupedCloud.get(key).rows.push({
-          h: hNum,
+          h: hLabel,
           a: Math.max(0, parseInt(r[3], 10) || 0),
           f: Math.max(0, parseInt(r[4], 10) || 0),
           s: Math.max(0, parseInt(r[5], 10) || 0)
@@ -839,10 +839,10 @@
       groupedCloud.forEach((group, key) => {
         const target = blockMap.get(key) || merged.find(b => b.nombre.trim().toLowerCase() === group.nombre.toLowerCase());
         if (!target) return;
-        const rowMap = new Map(target.hileras.map(item => [item.h, item]));
+        const rowMap = new Map(target.hileras.map(item => [String(item.h), item]));
         group.rows.forEach(cr => {
-          if (rowMap.has(cr.h)) {
-            const existing = rowMap.get(cr.h);
+          if (rowMap.has(String(cr.h))) {
+            const existing = rowMap.get(String(cr.h));
             existing.a = cr.a;
             existing.f = cr.f;
             existing.s = cr.s;
@@ -1234,7 +1234,7 @@
         btn.className = "animate-card hilera-card";
         btn.innerHTML = `
           <div>
-            <div class="hilera-header"><span class="hilera-name">Hilera ${row.h}</span><span class="hilera-total-badge">${rowTotal}</span></div>
+            <div class="hilera-header"><span class="hilera-name">Hilera ${escapeHTML(row.h)}</span><span class="hilera-total-badge">${rowTotal}</span></div>
             <div class="progress-track" style="margin-top:0.55rem; height:0.35rem;">
               <div class="bar-adultas" style="width:${rowTotal ? (row.a / rowTotal) * 100 : 0}%"></div>
               <div class="bar-formacion" style="width:${rowTotal ? (row.f / rowTotal) * 100 : 0}%"></div>
