@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
     /* =====================================================================
        ESTILOS 100% AUTOCONTENIDOS (OFFLINE + SINCRONIZACIÓN EN LA NUBE)
        ===================================================================== */
-    :root {<
+    :root {
       --bg-base: #f4f7f5;
       --bg-card: rgba(255, 255, 255, 0.94);
       --bg-card-solid: #ffffff;
@@ -81,11 +81,7 @@
       }
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -102,83 +98,40 @@
       overflow-x: hidden;
     }
 
-    button, input {
-      font-family: inherit;
-    }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    .hidden { display: none !important; }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Animaciones fluidas */
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
     @keyframes scaleIn {
-      from {
-        opacity: 0;
-        transform: scale(0.94) translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      from { opacity: 0; transform: scale(0.94) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-
-    @keyframes backdropIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
+    @keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes pulsePop {
       0% { transform: scale(1); }
       50% { transform: scale(1.02); }
       100% { transform: scale(1); }
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .animate-view { animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-card { opacity: 0; animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .modal-backdrop-anim { animation: backdropIn 0.2s ease-out forwards; }
+    .modal-panel-anim { animation: scaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .stat-pop { animation: pulsePop 0.25s ease-out; }
+    .spin-icon { display: inline-block; animation: spin 0.9s linear infinite; }
 
-    .animate-view {
-      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .animate-card {
-      opacity: 0;
-      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .modal-backdrop-anim {
-      animation: backdropIn 0.2s ease-out forwards;
-    }
-
-    .modal-panel-anim {
-      animation: scaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .stat-pop {
-      animation: pulsePop 0.25s ease-out;
-    }
-
-    .spin-icon {
-      display: inline-block;
-      animation: spin 0.9s linear infinite;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* Header */
@@ -203,1153 +156,229 @@
       gap: 0.65rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      cursor: pointer;
-    }
-
+    .brand { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; }
     .brand-icon {
-      width: 2.55rem;
-      height: 2.55rem;
-      border-radius: 0.9rem;
+      width: 2.55rem; height: 2.55rem; border-radius: 0.9rem;
       background: linear-gradient(135deg, #059669, #dc2626);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
-      flex-shrink: 0;
+      color: #ffffff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); flex-shrink: 0;
     }
-
-    .brand-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .sync-status-row {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 0.1rem;
-    }
-
-    .status-dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 9999px;
-      background: #94a3b8;
-      flex-shrink: 0;
-    }
-
+    .brand-title { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .sync-status-row { display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; margin-top: 0.1rem; }
+    .status-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: #94a3b8; flex-shrink: 0; }
     .status-dot.online { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
     .status-dot.syncing { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
     .status-dot.offline { background: #ef4444; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
     .btn-header {
-      padding: 0.6rem 0.85rem;
-      border-radius: 0.85rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      box-shadow: var(--shadow-sm);
+      padding: 0.6rem 0.85rem; border-radius: 0.85rem; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 0.38rem; box-shadow: var(--shadow-sm);
       transition: transform 0.15s ease, background-color 0.2s ease;
     }
+    .btn-header:active { transform: scale(0.95); }
+    .btn-refresh { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-color); }
+    .btn-refresh:hover { border-color: var(--adultas-main); }
+    .btn-editor-off { background: #0f172a; color: #ffffff; }
+    .btn-editor-on { background: #d97706; color: #ffffff; }
+    .btn-sync-all { background: #059669; color: #ffffff; }
 
-    .btn-header:active {
-      transform: scale(0.95);
-    }
-
-    .btn-refresh {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-    }
-
-    .btn-refresh:hover {
-      border-color: var(--adultas-main);
-    }
-
-    .btn-editor-off {
-      background: #0f172a;
-      color: #ffffff;
-    }
-
-    .btn-editor-off:hover {
-      background: #1e293b;
-    }
-
-    .btn-editor-on {
-      background: #d97706;
-      color: #ffffff;
-    }
-
-    .btn-editor-on:hover {
-      background: #b45309;
-    }
-
-    .btn-sync-all {
-      background: #059669;
-      color: #ffffff;
-    }
-
-    .btn-sync-all:hover {
-      background: #047857;
-    }
-
-    /* Banner Informativo / Editor */
     .info-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid #059669;
-      border-radius: 1rem;
-      padding: 0.75rem 1rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid #059669;
+      border-radius: 1rem; padding: 0.75rem 1rem; font-size: 0.8rem; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
       box-shadow: var(--shadow-sm);
     }
+    .info-banner.editor-active { border-left-color: #d97706; background: var(--formacion-soft); color: var(--text-main); }
 
-    .info-banner.editor-active {
-      border-left-color: #d97706;
-      background: var(--formacion-soft);
-      color: var(--text-main);
-    }
+    .container { max-width: 76rem; margin: 0 auto; padding: 1.15rem 1rem 0; }
+    .stack-lg > * + * { margin-top: 1.15rem; }
 
-    /* Layout Principal */
-    .container {
-      max-width: 76rem;
-      margin: 0 auto;
-      padding: 1.15rem 1rem 0;
-    }
-
-    .stack-lg > * + * {
-      margin-top: 1.15rem;
-    }
-
-    /* Tarjetas Resumen Global */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    @media (min-width: 640px) {
-      .stats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     .stat-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-color);
-      border-radius: 1.15rem;
-      padding: 0.95rem 1rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.15rem;
+      padding: 0.95rem 1rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
     }
+    .stat-card.total-hero { background: linear-gradient(135deg, #0f172a, #1e293b); color: #ffffff; }
+    .stat-card.adultas { border-left: 4px solid var(--adultas-main); }
+    .stat-card.formacion { border-left: 4px solid var(--formacion-main); }
+    .stat-card.secas { border-left: 4px solid var(--secas-main); }
 
-    .stat-card.total-hero {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .stat-card.adultas {
-      border-left: 4px solid var(--adultas-main);
-    }
-
-    .stat-card.formacion {
-      border-left: 4px solid var(--formacion-main);
-    }
-
-    .stat-card.secas {
-      border-left: 4px solid var(--secas-main);
-    }
-
-    .stat-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
+    .stat-label { display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
     .total-hero .stat-label { color: #cbd5e1; }
     .stat-card.adultas .stat-label { color: var(--adultas-dark); }
     .stat-card.formacion .stat-label { color: var(--formacion-dark); }
     .stat-card.secas .stat-label { color: var(--secas-dark); }
-
-    .stat-value {
-      font-size: 1.65rem;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-top: 0.45rem;
-      display: block;
-    }
-
-    @media (min-width: 640px) {
-      .stat-value { font-size: 1.9rem; }
-    }
-
+    .stat-value { font-size: 1.65rem; font-weight: 800; line-height: 1.15; margin-top: 0.45rem; display: block; }
     .stat-card.adultas .stat-value { color: var(--adultas-main); }
     .stat-card.formacion .stat-value { color: var(--formacion-main); }
     .stat-card.secas .stat-value { color: var(--secas-main); }
-
-    .stat-meta {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-      display: block;
-      font-weight: 500;
-    }
-
+    .stat-meta { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.2rem; display: block; font-weight: 500; }
     .total-hero .stat-meta { color: #94a3b8; }
 
-    /* Barra de búsqueda y filtros */
     .controls-bar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 1.15rem;
-      padding: 0.85rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.15rem;
+      padding: 0.85rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.75rem;
     }
+    @media (min-width: 860px) { .controls-bar { flex-direction: row; align-items: center; justify-content: space-between; } }
 
-    @media (min-width: 860px) {
-      .controls-bar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-faint);
-      width: 1rem;
-      height: 1rem;
-      pointer-events: none;
-    }
-
+    .search-box { position: relative; flex: 1; }
+    .search-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--text-faint); width: 1rem; height: 1rem; pointer-events: none; }
     .search-input {
-      width: 100%;
-      padding: 0.7rem 0.9rem 0.7rem 2.4rem;
-      border-radius: 0.85rem;
-      border: 1px solid var(--border-color);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 0.875rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 100%; padding: 0.7rem 0.9rem 0.7rem 2.4rem; border-radius: 0.85rem;
+      border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 0.875rem;
     }
+    .search-input:focus { outline: none; border-color: var(--adultas-main); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18); }
 
-    .search-input:focus {
-      outline: none;
-      border-color: var(--adultas-main);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
-    }
+    .filter-group { display: flex; gap: 0.35rem; background: var(--bg-subtle); padding: 0.3rem; border-radius: 0.85rem; overflow-x: auto; }
+    .filter-btn { padding: 0.55rem 0.85rem; border-radius: 0.65rem; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+    .filter-btn.active { background: var(--bg-card-solid); color: var(--text-main); font-weight: 800; box-shadow: var(--shadow-sm); }
 
-    .filter-group {
-      display: flex;
-      gap: 0.35rem;
-      background: var(--bg-subtle);
-      padding: 0.3rem;
-      border-radius: 0.85rem;
-      overflow-x: auto;
-    }
-
-    .filter-btn {
-      padding: 0.55rem 0.85rem;
-      border-radius: 0.65rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text-main);
-    }
-
-    .filter-btn.active {
-      background: var(--bg-card-solid);
-      color: var(--text-main);
-      font-weight: 800;
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Cuadrícula de Cuarteles */
-    .cuarteles-grid {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-
-    @media (min-width: 640px) {
-      .cuarteles-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .cuarteles-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
+    .cuarteles-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 0.9rem; }
+    @media (min-width: 640px) { .cuarteles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .cuarteles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
     .cuartel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 1.35rem;
-      padding: 1.15rem;
-      text-align: left;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.35rem;
+      padding: 1.15rem; text-align: left; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
+    .cuartel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--adultas-main); }
 
-    .cuartel-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--adultas-main);
-    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .badge { padding: 0.22rem 0.65rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700; }
+    .badge-num { background: var(--adultas-soft); color: var(--adultas-dark); }
+    .badge-c { background: #e0f2fe; color: #0369a1; }
+    .badge-rainier { background: var(--formacion-soft); color: var(--formacion-dark); border: 1px solid var(--formacion-border); }
+    @media (prefers-color-scheme: dark) { .badge-c { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; } }
 
-    .cuartel-card:active {
-      transform: scale(0.98);
-    }
+    .pill-count { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); padding: 0.25rem 0.6rem; border-radius: 0.65rem; }
+    .card-title-row { margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
+    .arrow-circle { width: 2rem; height: 2rem; border-radius: 9999px; background: var(--bg-subtle); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    .cuartel-card:hover .arrow-circle { background: var(--adultas-main); color: #ffffff; }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .badge {
-      padding: 0.22rem 0.65rem;
-      border-radius: 9999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-
-    .badge-num {
-      background: var(--adultas-soft);
-      color: var(--adultas-dark);
-    }
-
-    .badge-c {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .badge-rainier {
-      background: var(--formacion-soft);
-      color: var(--formacion-dark);
-      border: 1px solid var(--formacion-border);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .badge-c {
-        background: rgba(14, 165, 233, 0.16);
-        color: #7dd3fc;
-      }
-    }
-
-    .pill-count {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.65rem;
-    }
-
-    .card-title-row {
-      margin-top: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text-main);
-      transition: color 0.2s ease;
-    }
-
-    .cuartel-card:hover .card-title {
-      color: var(--adultas-main);
-    }
-
-    .arrow-circle {
-      width: 2rem;
-      height: 2rem;
-      border-radius: 9999px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
-    }
-
-    .cuartel-card:hover .arrow-circle {
-      background: var(--adultas-main);
-      color: #ffffff;
-    }
-
-    /* Pill de Orientación */
     .orientacion-pill {
-      margin-top: 0.65rem;
-      display: inline-flex;
-      align-items: flex-start;
-      gap: 0.45rem;
-      background: var(--orient-bg);
-      border: 1px solid var(--orient-border);
-      color: var(--orient-text);
-      padding: 0.4rem 0.65rem;
-      border-radius: 0.75rem;
-      font-size: 0.76rem;
-      font-weight: 600;
-      line-height: 1.35;
-      width: 100%;
+      margin-top: 0.65rem; display: inline-flex; align-items: flex-start; gap: 0.45rem;
+      background: var(--orient-bg); border: 1px solid var(--orient-border); color: var(--orient-text);
+      padding: 0.4rem 0.65rem; border-radius: 0.75rem; font-size: 0.76rem; font-weight: 600; width: 100%;
     }
+    .orientacion-icon { width: 0.95rem; height: 0.95rem; color: var(--adultas-main); flex-shrink: 0; margin-top: 0.1rem; }
 
-    .orientacion-icon {
-      width: 0.95rem;
-      height: 0.95rem;
-      color: var(--adultas-main);
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-
-    .card-footer {
-      margin-top: 0.9rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .progress-track {
-      height: 0.45rem;
-      width: 100%;
-      background: var(--bg-subtle);
-      border-radius: 9999px;
-      overflow: hidden;
-      display: flex;
-    }
-
+    .card-footer { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); }
+    .progress-track { height: 0.45rem; width: 100%; background: var(--bg-subtle); border-radius: 9999px; overflow: hidden; display: flex; }
     .bar-adultas { background: var(--adultas-main); transition: width 0.5s ease; }
     .bar-formacion { background: var(--formacion-bar); transition: width 0.5s ease; }
     .bar-secas { background: var(--secas-main); transition: width 0.5s ease; }
-
-    .mini-stats {
-      margin-top: 0.65rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
+    .mini-stats { margin-top: 0.65rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; font-weight: 700; }
     .c-adultas { color: var(--adultas-main); }
     .c-formacion { color: var(--formacion-dark); }
     .c-secas { color: var(--secas-main); }
+    .total-chip { background: var(--bg-subtle); color: var(--text-main); padding: 0.2rem 0.55rem; border-radius: 0.5rem; font-weight: 800; }
 
-    .total-chip {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      padding: 0.2rem 0.55rem;
-      border-radius: 0.5rem;
-      font-weight: 800;
-    }
+    .cuartel-header-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.5rem; padding: 1.25rem; box-shadow: var(--shadow-sm); }
+    .nav-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+    .btn-back { padding: 0.7rem 1rem; border-radius: 0.85rem; background: var(--bg-subtle); color: var(--text-main); font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .btn-copy-soft { padding: 0.7rem 0.95rem; border-radius: 0.85rem; background: var(--adultas-soft); color: var(--adultas-dark); font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; }
 
-    /* Vista 2: Detalle de Hileras del Cuartel */
-    .cuartel-header-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 1.5rem;
-      padding: 1.25rem;
-      box-shadow: var(--shadow-sm);
-    }
+    .cuartel-summary-flex { display: flex; flex-direction: column; gap: 1rem; }
+    @media (min-width: 820px) { .cuartel-summary-flex { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .cuartel-big-title { font-size: 1.65rem; font-weight: 800; margin-top: 0.35rem; letter-spacing: -0.02em; }
 
-    .nav-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
+    .summary-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; background: var(--bg-subtle); padding: 0.75rem; border-radius: 1rem; border: 1px solid var(--border-color); flex-shrink: 0; }
+    .strip-item { text-align: center; padding: 0 0.35rem; }
+    .strip-item + .strip-item { border-left: 1px solid var(--border-color); }
+    .strip-label { display: block; font-size: 0.7rem; font-weight: 700; }
+    .strip-num { font-size: 1.15rem; font-weight: 800; margin-top: 0.15rem; display: block; }
 
-    .btn-back {
-      padding: 0.7rem 1rem;
-      border-radius: 0.85rem;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: transform 0.15s ease;
-    }
+    .legend-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0 0.25rem; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .legend-dots { display: flex; align-items: center; gap: 0.85rem; font-size: 0.72rem; }
+    .dot { width: 0.55rem; height: 0.55rem; border-radius: 9999px; display: inline-block; margin-right: 0.25rem; }
 
-    .btn-back:active {
-      transform: scale(0.96);
-    }
-
-    .btn-copy-soft {
-      padding: 0.7rem 0.95rem;
-      border-radius: 0.85rem;
-      background: var(--adultas-soft);
-      color: var(--adultas-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .cuartel-summary-flex {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    @media (min-width: 820px) {
-      .cuartel-summary-flex {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .cuartel-big-title {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-top: 0.35rem;
-      letter-spacing: -0.02em;
-    }
-
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.5rem;
-      background: var(--bg-subtle);
-      padding: 0.75rem;
-      border-radius: 1rem;
-      border: 1px solid var(--border-color);
-      flex-shrink: 0;
-    }
-
-    .strip-item {
-      text-align: center;
-      padding: 0 0.35rem;
-    }
-
-    .strip-item + .strip-item {
-      border-left: 1px solid var(--border-color);
-    }
-
-    .strip-label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-
-    .strip-num {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-top: 0.15rem;
-      display: block;
-    }
-
-    .legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0 0.25rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .legend-dots {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      font-size: 0.72rem;
-    }
-
-    .dot {
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 9999px;
-      display: inline-block;
-      margin-right: 0.25rem;
-    }
-
-    /* Cuadrícula de Hileras */
-    .hileras-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    @media (min-width: 640px) {
-      .hileras-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 768px) {
-      .hileras-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .hileras-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
+    .hileras-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    @media (min-width: 640px) { .hileras-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 768px) { .hileras-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .hileras-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
     .hilera-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 1.1rem;
-      padding: 0.95rem;
-      text-align: left;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.1rem;
+      padding: 0.95rem; text-align: left; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.18s ease, border-color 0.2s ease;
     }
-
-    .hilera-card:hover {
-      border-color: var(--adultas-main);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-
-    .hilera-card:active {
-      transform: scale(0.95);
-    }
-
-    .hilera-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.25rem;
-    }
-
-    .hilera-name {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .hilera-card:hover .hilera-name {
-      color: var(--adultas-main);
-    }
-
-    .hilera-total-badge {
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      padding: 0.15rem 0.5rem;
-      border-radius: 0.5rem;
-    }
-
-    .hilera-rows-list {
-      margin-top: 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
-    .hilera-stat-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .hilera-card:hover { border-color: var(--adultas-main); transform: translateY(-2px); }
+    .hilera-header { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
+    .hilera-name { font-size: 0.98rem; font-weight: 800; color: var(--text-main); }
+    .hilera-total-badge { font-size: 0.75rem; font-weight: 800; background: var(--bg-subtle); color: var(--text-main); padding: 0.15rem 0.5rem; border-radius: 0.5rem; }
+    .hilera-rows-list { margin-top: 0.65rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.76rem; font-weight: 600; }
+    .hilera-stat-line { display: flex; justify-content: space-between; align-items: center; }
 
     /* Modales */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
+    .modal-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+    @media (min-width: 640px) { .modal-overlay { align-items: center; padding: 1rem; } }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .modal-panel { position: relative; z-index: 10; width: 100%; max-width: 31rem; background: var(--bg-card-solid); border-radius: 1.75rem 1.75rem 0 0; box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid var(--border-color); }
+    @media (min-width: 640px) { .modal-panel { border-radius: 1.75rem; } }
 
-    @media (min-width: 640px) {
-      .modal-overlay {
-        align-items: center;
-        padding: 1rem;
-      }
-    }
+    .modal-header { background: linear-gradient(135deg, #0f172a, #1e293b); color: #ffffff; padding: 1.15rem 1.35rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    .modal-subtitle { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #6ee7b7; display: block; }
+    .modal-title { font-size: 1.55rem; font-weight: 800; margin-top: 0.1rem; line-height: 1.15; }
+    .modal-orient-tag { margin-top: 0.45rem; display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #e2e8f0; padding: 0.28rem 0.6rem; border-radius: 0.6rem; font-size: 0.72rem; font-weight: 600; }
+    .btn-close-modal { width: 2.35rem; height: 2.35rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .modal-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
-
-    .modal-panel {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 31rem;
-      background: var(--bg-card-solid);
-      border-radius: 1.75rem 1.75rem 0 0;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      border: 1px solid var(--border-color);
-    }
-
-    @media (min-width: 640px) {
-      .modal-panel {
-        border-radius: 1.75rem;
-      }
-    }
-
-    .modal-header {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #ffffff;
-      padding: 1.15rem 1.35rem;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .modal-subtitle {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #6ee7b7;
-      display: block;
-    }
-
-    .modal-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin-top: 0.1rem;
-      line-height: 1.15;
-    }
-
-    .modal-orient-tag {
-      margin-top: 0.45rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
-      padding: 0.28rem 0.6rem;
-      border-radius: 0.6rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .btn-close-modal {
-      width: 2.35rem;
-      height: 2.35rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-close-modal:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .modal-body {
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .detail-box {
-      padding: 0.9rem 1rem;
-      border-radius: 1.15rem;
-      border: 1px solid transparent;
-    }
-
-    .detail-box.adultas {
-      background: var(--adultas-soft);
-      border-color: var(--adultas-border);
-    }
-
-    .detail-box.formacion {
-      background: var(--formacion-soft);
-      border-color: var(--formacion-border);
-    }
-
-    .detail-box.secas {
-      background: var(--secas-soft);
-      border-color: var(--secas-border);
-    }
-
-    .detail-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.45rem;
-    }
-
-    .detail-info {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .detail-emoji {
-      font-size: 1.55rem;
-    }
-
-    .detail-name {
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .detail-desc {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .detail-numbers {
-      text-align: right;
-    }
-
-    .detail-big-num {
-      font-size: 1.65rem;
-      font-weight: 800;
-      line-height: 1.1;
-      display: block;
-    }
-
+    .detail-box { padding: 0.9rem 1rem; border-radius: 1.15rem; border: 1px solid transparent; }
+    .detail-box.adultas { background: var(--adultas-soft); border-color: var(--adultas-border); }
+    .detail-box.formacion { background: var(--formacion-soft); border-color: var(--formacion-border); }
+    .detail-box.secas { background: var(--secas-soft); border-color: var(--secas-border); }
+    .detail-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem; }
+    .detail-info { display: flex; align-items: center; gap: 0.65rem; }
+    .detail-emoji { font-size: 1.55rem; }
+    .detail-name { font-weight: 800; font-size: 0.92rem; }
+    .detail-desc { font-size: 0.72rem; color: var(--text-muted); }
+    .detail-numbers { text-align: right; }
+    .detail-big-num { font-size: 1.65rem; font-weight: 800; line-height: 1.1; display: block; }
     .detail-box.adultas .detail-big-num { color: var(--adultas-main); }
     .detail-box.formacion .detail-big-num { color: var(--formacion-dark); }
     .detail-box.secas .detail-big-num { color: var(--secas-main); }
+    .detail-pct { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .detail-bar-bg { height: 0.45rem; width: 100%; background: rgba(148, 163, 184, 0.25); border-radius: 9999px; overflow: hidden; }
+    .detail-bar-fill { height: 100%; border-radius: 9999px; transition: width 0.45s ease; }
 
-    .detail-pct {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .total-hilera-banner { background: #0f172a; color: #ffffff; padding: 0.95rem 1.1rem; border-radius: 1.15rem; display: flex; align-items: center; justify-content: space-between; }
+    .total-hilera-val { font-size: 1.85rem; font-weight: 800; }
 
-    .detail-bar-bg {
-      height: 0.45rem;
-      width: 100%;
-      background: rgba(148, 163, 184, 0.25);
-      border-radius: 9999px;
-      overflow: hidden;
-    }
+    .edit-panel { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 1.15rem; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .edit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+    .edit-label { display: block; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .edit-input { width: 100%; padding: 0.6rem 0.65rem; border-radius: 0.75rem; border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 0.95rem; font-weight: 800; }
+    .edit-actions { display: flex; gap: 0.5rem; }
+    .btn-save { flex: 1; background: #059669; color: #ffffff; padding: 0.75rem; border-radius: 0.8rem; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+    .btn-save:disabled { opacity: 0.6; pointer-events: none; }
+    .btn-cancel { padding: 0.75rem 1rem; border-radius: 0.8rem; background: var(--bg-card-solid); color: var(--text-muted); font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border-color); }
 
-    .detail-bar-fill {
-      height: 100%;
-      border-radius: 9999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .edit-trigger-wrap { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .btn-edit-trigger { font-size: 0.78rem; font-weight: 700; color: #ffffff; background: #d97706; padding: 0.55rem 0.85rem; border-radius: 0.75rem; display: inline-flex; align-items: center; gap: 0.35rem; }
+    .readonly-pill { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; }
 
-    .total-hilera-banner {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 0.95rem 1.1rem;
-      border-radius: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .modal-nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; padding-top: 0.45rem; border-top: 1px solid var(--border-color); }
+    .btn-nav-prev { padding: 0.8rem; border-radius: 0.95rem; background: var(--bg-subtle); color: var(--text-main); font-weight: 700; font-size: 0.82rem; }
+    .btn-nav-next { padding: 0.8rem; border-radius: 0.95rem; background: #059669; color: #ffffff; font-weight: 700; font-size: 0.82rem; }
+    .btn-nav-prev:disabled, .btn-nav-next:disabled { opacity: 0.38; pointer-events: none; }
 
-    .total-hilera-val {
-      font-size: 1.85rem;
-      font-weight: 800;
-    }
+    .pin-box { position: relative; z-index: 10; background: var(--bg-card-solid); border-radius: 1.5rem; padding: 1.5rem; max-width: 22rem; width: 92%; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); text-align: center; }
+    .pin-input { width: 100%; margin-top: 0.9rem; padding: 0.85rem; border-radius: 0.9rem; border: 2px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 1.15rem; font-weight: 800; text-align: center; letter-spacing: 0.15em; }
+    .pin-input:focus { outline: none; border-color: #d97706; }
 
-    /* Edición en vivo */
-    .edit-panel {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 1.15rem;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
+    .toast { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%) translateY(1rem); z-index: 60; opacity: 0; pointer-events: none; transition: all 0.28s ease; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-box { background: #0f172a; color: #ffffff; padding: 0.65rem 1.1rem; border-radius: 1rem; font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; gap: 0.45rem; box-shadow: var(--shadow-lg); }
 
-    .edit-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.65rem;
-    }
-
-    .edit-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .edit-input {
-      width: 100%;
-      padding: 0.6rem 0.65rem;
-      border-radius: 0.75rem;
-      border: 1px solid var(--border-color);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
-
-    .edit-actions {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .btn-save {
-      flex: 1;
-      background: #059669;
-      color: #ffffff;
-      padding: 0.75rem;
-      border-radius: 0.8rem;
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-    }
-
-    .btn-save:disabled {
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    .btn-cancel {
-      padding: 0.75rem 1rem;
-      border-radius: 0.8rem;
-      background: var(--bg-card-solid);
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.85rem;
-      border: 1px solid var(--border-color);
-    }
-
-    .edit-trigger-wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .btn-edit-trigger {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: #d97706;
-      padding: 0.55rem 0.85rem;
-      border-radius: 0.75rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-edit-trigger:hover {
-      background: #b45309;
-    }
-
-    .readonly-pill {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .modal-nav-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-      padding-top: 0.45rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .btn-nav-prev {
-      padding: 0.8rem;
-      border-radius: 0.95rem;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-
-    .btn-nav-next {
-      padding: 0.8rem;
-      border-radius: 0.95rem;
-      background: #059669;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.82rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-nav-prev:disabled,
-    .btn-nav-next:disabled {
-      opacity: 0.38;
-      pointer-events: none;
-    }
-
-    /* Modal PIN */
-    .pin-box {
-      position: relative;
-      z-index: 10;
-      background: var(--bg-card-solid);
-      border-radius: 1.5rem;
-      padding: 1.5rem;
-      max-width: 22rem;
-      width: 92%;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border-color);
-      text-align: center;
-    }
-
-    .pin-input {
-      width: 100%;
-      margin-top: 0.9rem;
-      padding: 0.85rem;
-      border-radius: 0.9rem;
-      border: 2px solid var(--border-color);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 1.5rem;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 0.4em;
-    }
-
-    .pin-input:focus {
-      outline: none;
-      border-color: #d97706;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(1rem);
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.28s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .toast-box {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 0.65rem 1.1rem;
-      border-radius: 1rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 1.5rem;
-      padding: 2.5rem 1rem;
-      text-align: center;
-    }
-
-    .text-faint {
-      color: var(--text-faint);
-    }
-
-    .hide-xs {
-      display: none;
-    }
-
-    @media (min-width: 640px) {
-      .hide-xs {
-        display: inline;
-      }
-    }
+    .empty-state { grid-column: 1 / -1; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.5rem; padding: 2.5rem 1rem; text-align: center; }
+    .text-faint { color: var(--text-faint); }
+    .hide-xs { display: none; }
+    @media (min-width: 640px) { .hide-xs { display: inline; } }
   </style>
 </head>
 <body>
@@ -1387,7 +416,7 @@
           <span>Subir todo a Google Sheets</span>
         </button>
 
-        <button id="btn-reset-base" onclick="resetToBaseData()" class="btn-header btn-refresh hidden" title="Restaurar hileras limpias de fábrica y subir a Google Sheets">
+        <button id="btn-reset-base" onclick="openResetConfirmModal()" class="btn-header btn-refresh hidden" title="Restaurar hileras limpias de fábrica y subir a Google Sheets">
           <span>🧹</span>
           <span>Limpiar y Subir Base</span>
         </button>
@@ -1404,7 +433,6 @@
     <!-- ==================== VISTA 1: GENERAL DEL CAMPO ==================== -->
     <section id="view-cuarteles" class="animate-view stack-lg">
 
-      <!-- Banner de Estado (Lectura / Editor / Sheet vacío) -->
       <div id="role-banner" class="info-banner">
         <span id="role-banner-text">👁️ <strong>Modo Lectura:</strong> Visualizando datos en tiempo real. Presiona cualquier cuartel para revisar sus hileras.</span>
         <button id="btn-banner-action" onclick="handleEditorToggle()" style="font-weight:800; color:var(--adultas-dark); text-decoration:underline; font-size:0.78rem;">
@@ -1412,13 +440,9 @@
         </button>
       </div>
 
-      <!-- Totales Globales -->
       <div class="stats-grid">
         <div class="stat-card total-hero">
-          <div class="stat-label">
-            <span>Total Plantas</span>
-            <span>🌳</span>
-          </div>
+          <div class="stat-label"><span>Total Plantas</span><span>🌳</span></div>
           <div>
             <span id="global-total" class="stat-value">0</span>
             <span id="global-sub-count" class="stat-meta">0 bloques</span>
@@ -1426,10 +450,7 @@
         </div>
 
         <div class="stat-card adultas">
-          <div class="stat-label">
-            <span>Adultas</span>
-            <span>🍒</span>
-          </div>
+          <div class="stat-label"><span>Adultas</span><span>🍒</span></div>
           <div>
             <span id="global-adultas" class="stat-value">0</span>
             <span id="global-adultas-pct" class="stat-meta">0%</span>
@@ -1437,10 +458,7 @@
         </div>
 
         <div class="stat-card formacion">
-          <div class="stat-label">
-            <span>En Formación</span>
-            <span>🌱</span>
-          </div>
+          <div class="stat-label"><span>En Formación</span><span>🌱</span></div>
           <div>
             <span id="global-formacion" class="stat-value">0</span>
             <span id="global-formacion-pct" class="stat-meta">0%</span>
@@ -1448,10 +466,7 @@
         </div>
 
         <div class="stat-card secas">
-          <div class="stat-label">
-            <span>Secas</span>
-            <span>🍂</span>
-          </div>
+          <div class="stat-label"><span>Secas</span><span>🍂</span></div>
           <div>
             <span id="global-secas" class="stat-value">0</span>
             <span id="global-secas-pct" class="stat-meta">0%</span>
@@ -1459,7 +474,6 @@
         </div>
       </div>
 
-      <!-- Buscador y Filtros -->
       <div class="controls-bar">
         <div class="search-box">
           <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1482,7 +496,6 @@
         </div>
       </div>
 
-      <!-- Cuadrícula de Cuarteles -->
       <div id="cuarteles-grid" class="cuarteles-grid"></div>
     </section>
 
@@ -1490,13 +503,8 @@
     <section id="view-hileras" class="hidden animate-view stack-lg">
       <div class="cuartel-header-card">
         <div class="nav-top-row">
-          <button onclick="goHome()" class="btn-back">
-            <span>←</span> Volver a Cuarteles
-          </button>
-
-          <button onclick="copyCuartelSummary()" class="btn-copy-soft">
-            <span>📋</span> Copiar resumen del cuartel
-          </button>
+          <button onclick="goHome()" class="btn-back"><span>←</span> Volver a Cuarteles</button>
+          <button onclick="copyCuartelSummary()" class="btn-copy-soft"><span>📋</span> Copiar resumen del cuartel</button>
         </div>
 
         <div class="cuartel-summary-flex">
@@ -1515,22 +523,10 @@
           </div>
 
           <div class="summary-strip">
-            <div class="strip-item">
-              <span class="strip-label c-adultas">🍒 Adultas</span>
-              <span id="c-stat-adultas" class="strip-num">0</span>
-            </div>
-            <div class="strip-item">
-              <span class="strip-label c-formacion">🌱 Form.</span>
-              <span id="c-stat-formacion" class="strip-num">0</span>
-            </div>
-            <div class="strip-item">
-              <span class="strip-label c-secas">🍂 Secas</span>
-              <span id="c-stat-secas" class="strip-num">0</span>
-            </div>
-            <div class="strip-item">
-              <span class="strip-label" style="color:var(--text-muted);">🌳 Total</span>
-              <span id="c-stat-total" class="strip-num">0</span>
-            </div>
+            <div class="strip-item"><span class="strip-label c-adultas">🍒 Adultas</span><span id="c-stat-adultas" class="strip-num">0</span></div>
+            <div class="strip-item"><span class="strip-label c-formacion">🌱 Form.</span><span id="c-stat-formacion" class="strip-num">0</span></div>
+            <div class="strip-item"><span class="strip-label c-secas">🍂 Secas</span><span id="c-stat-secas" class="strip-num">0</span></div>
+            <div class="strip-item"><span class="strip-label" style="color:var(--text-muted);">🌳 Total</span><span id="c-stat-total" class="strip-num">0</span></div>
           </div>
         </div>
 
@@ -1552,7 +548,6 @@
         </div>
       </div>
 
-      <!-- Cuadrícula de Hileras -->
       <div id="hileras-grid" class="hileras-grid"></div>
     </section>
   </main>
@@ -1577,128 +572,64 @@
       </div>
 
       <div class="modal-body">
-        <!-- Modo Lectura -->
         <div id="modal-view-mode" style="display:flex; flex-direction:column; gap:0.75rem;">
-          <!-- Adultas -->
           <div class="detail-box adultas">
             <div class="detail-top">
-              <div class="detail-info">
-                <span class="detail-emoji">🍒</span>
-                <div>
-                  <p class="detail-name">Matas Adultas</p>
-                  <p class="detail-desc">En producción</p>
-                </div>
-              </div>
-              <div class="detail-numbers">
-                <span id="m-val-adultas" class="detail-big-num">0</span>
-                <span id="m-pct-adultas" class="detail-pct">0%</span>
-              </div>
+              <div class="detail-info"><span class="detail-emoji">🍒</span><div><p class="detail-name">Matas Adultas</p><p class="detail-desc">En producción</p></div></div>
+              <div class="detail-numbers"><span id="m-val-adultas" class="detail-big-num">0</span><span id="m-pct-adultas" class="detail-pct">0%</span></div>
             </div>
-            <div class="detail-bar-bg">
-              <div id="m-bar-adultas" class="detail-bar-fill" style="width:0%; background:var(--adultas-main);"></div>
-            </div>
+            <div class="detail-bar-bg"><div id="m-bar-adultas" class="detail-bar-fill" style="width:0%; background:var(--adultas-main);"></div></div>
           </div>
 
-          <!-- En Formación -->
           <div class="detail-box formacion">
             <div class="detail-top">
-              <div class="detail-info">
-                <span class="detail-emoji">🌱</span>
-                <div>
-                  <p class="detail-name">Matas en Formación</p>
-                  <p class="detail-desc">Plantas nuevas / replante</p>
-                </div>
-              </div>
-              <div class="detail-numbers">
-                <span id="m-val-formacion" class="detail-big-num">0</span>
-                <span id="m-pct-formacion" class="detail-pct">0%</span>
-              </div>
+              <div class="detail-info"><span class="detail-emoji">🌱</span><div><p class="detail-name">Matas en Formación</p><p class="detail-desc">Plantas nuevas / replante</p></div></div>
+              <div class="detail-numbers"><span id="m-val-formacion" class="detail-big-num">0</span><span id="m-pct-formacion" class="detail-pct">0%</span></div>
             </div>
-            <div class="detail-bar-bg">
-              <div id="m-bar-formacion" class="detail-bar-fill" style="width:0%; background:var(--formacion-bar);"></div>
-            </div>
+            <div class="detail-bar-bg"><div id="m-bar-formacion" class="detail-bar-fill" style="width:0%; background:var(--formacion-bar);"></div></div>
           </div>
 
-          <!-- Secas -->
           <div class="detail-box secas">
             <div class="detail-top">
-              <div class="detail-info">
-                <span class="detail-emoji">🍂</span>
-                <div>
-                  <p class="detail-name">Matas Secas</p>
-                  <p class="detail-desc">Para reposición</p>
-                </div>
-              </div>
-              <div class="detail-numbers">
-                <span id="m-val-secas" class="detail-big-num">0</span>
-                <span id="m-pct-secas" class="detail-pct">0%</span>
-              </div>
+              <div class="detail-info"><span class="detail-emoji">🍂</span><div><p class="detail-name">Matas Secas</p><p class="detail-desc">Para reposición</p></div></div>
+              <div class="detail-numbers"><span id="m-val-secas" class="detail-big-num">0</span><span id="m-pct-secas" class="detail-pct">0%</span></div>
             </div>
-            <div class="detail-bar-bg">
-              <div id="m-bar-secas" class="detail-bar-fill" style="width:0%; background:var(--secas-main);"></div>
-            </div>
+            <div class="detail-bar-bg"><div id="m-bar-secas" class="detail-bar-fill" style="width:0%; background:var(--secas-main);"></div></div>
           </div>
 
-          <!-- Total de la Hilera -->
           <div class="total-hilera-banner">
-            <div class="detail-info">
-              <span class="detail-emoji">📊</span>
-              <div>
-                <p class="detail-name">Total de la Hilera</p>
-                <p style="font-size:0.72rem; color:#94a3b8;">Suma total de matas</p>
-              </div>
-            </div>
+            <div class="detail-info"><span class="detail-emoji">📊</span><div><p class="detail-name">Total de la Hilera</p><p style="font-size:0.72rem; color:#94a3b8;">Suma total de matas</p></div></div>
             <span id="m-val-total" class="total-hilera-val">0</span>
           </div>
         </div>
 
-        <!-- Modo Edición en Vivo -->
         <div id="modal-edit-mode" class="edit-panel hidden">
           <p style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Editar conteo y sincronizar en Google Sheets</p>
           <div class="edit-grid">
-            <div>
-              <label class="edit-label c-adultas">🍒 Adultas</label>
-              <input type="number" id="edit-a" min="0" class="edit-input" />
-            </div>
-            <div>
-              <label class="edit-label c-formacion">🌱 Formación</label>
-              <input type="number" id="edit-f" min="0" class="edit-input" />
-            </div>
-            <div>
-              <label class="edit-label c-secas">🍂 Secas</label>
-              <input type="number" id="edit-s" min="0" class="edit-input" />
-            </div>
+            <div><label class="edit-label c-adultas">🍒 Adultas</label><input type="number" id="edit-a" min="0" class="edit-input" /></div>
+            <div><label class="edit-label c-formacion">🌱 Formación</label><input type="number" id="edit-f" min="0" class="edit-input" /></div>
+            <div><label class="edit-label c-secas">🍂 Secas</label><input type="number" id="edit-s" min="0" class="edit-input" /></div>
           </div>
           <div class="edit-actions">
-            <button id="btn-save-hilera" onclick="saveHileraEdit()" class="btn-save">
-              <span>☁️</span> Guardar en Google Sheets
-            </button>
+            <button id="btn-save-hilera" onclick="saveHileraEdit()" class="btn-save"><span>☁️</span> Guardar en Google Sheets</button>
             <button onclick="toggleEditMode(false)" class="btn-cancel">Cancelar</button>
           </div>
         </div>
 
-        <!-- Disparador de Edición / Aviso Modo Lectura -->
         <div id="edit-trigger-row" class="edit-trigger-wrap">
           <span id="readonly-hint" class="readonly-pill">🔒 Solo lectura (activa Modo Editor para cambiar)</span>
-          <button id="btn-open-edit" onclick="toggleEditMode(true)" class="btn-edit-trigger hidden">
-            <span>✏️</span> Editar esta hilera
-          </button>
+          <button id="btn-open-edit" onclick="toggleEditMode(true)" class="btn-edit-trigger hidden"><span>✏️</span> Editar esta hilera</button>
         </div>
 
-        <!-- Navegación rápida Anterior / Siguiente -->
         <div class="modal-nav-grid">
-          <button id="btn-prev-hilera" onclick="navigateHilera(-1)" class="btn-nav-prev">
-            ← Hilera Anterior
-          </button>
-          <button id="btn-next-hilera" onclick="navigateHilera(1)" class="btn-nav-next">
-            Siguiente Hilera →
-          </button>
+          <button id="btn-prev-hilera" onclick="navigateHilera(-1)" class="btn-nav-prev">← Hilera Anterior</button>
+          <button id="btn-next-hilera" onclick="navigateHilera(1)" class="btn-nav-next">Siguiente Hilera →</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: INGRESAR PIN DE EDITOR ==================== -->
+  <!-- ==================== MODAL: INGRESAR CONTRASEÑA ==================== -->
   <div id="pin-modal" class="modal-overlay hidden" style="align-items:center;">
     <div onclick="closePinModal()" class="modal-backdrop"></div>
     <div class="pin-box modal-panel-anim">
@@ -1711,7 +642,6 @@
         maxlength="32"
         placeholder="Contraseña"
         class="pin-input"
-        style="letter-spacing: 0.15em; font-size: 1.15rem;"
         onkeydown="if(event.key==='Enter') submitPin()"
       />
       <div style="display:flex; gap:0.6rem; margin-top:1.1rem;">
@@ -1721,37 +651,35 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: CONFIRMACIÓN DE ACCIÓN ==================== -->
-  <div id="confirm-modal" class="modal-overlay hidden" style="align-items:center;">
-    <div onclick="closeConfirmModal(false)" class="modal-backdrop"></div>
+  <!-- ==================== MODAL: CONFIRMAR RESTAURACIÓN ==================== -->
+  <div id="reset-modal" class="modal-overlay hidden" style="align-items:center;">
+    <div onclick="closeResetConfirmModal()" class="modal-backdrop"></div>
     <div class="pin-box modal-panel-anim">
       <div style="font-size:2rem;">⚠️</div>
-      <h4 id="confirm-title" style="font-size:1.1rem; font-weight:800; margin-top:0.5rem;">Confirmar acción</h4>
-      <p id="confirm-message" style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">¿Estás seguro de continuar?</p>
+      <h4 style="font-size:1.12rem; font-weight:800; margin-top:0.5rem;">¿Restaurar base inicial?</h4>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">Esto reemplazará los conteos actuales en Google Sheets por la base inicial de los 54 bloques.</p>
       <div style="display:flex; gap:0.6rem; margin-top:1.1rem;">
-        <button onclick="closeConfirmModal(true)" class="btn-save" style="background:#dc2626;">Sí, restaurar</button>
-        <button onclick="closeConfirmModal(false)" class="btn-cancel" style="flex:1;">Cancelar</button>
+        <button id="btn-confirm-reset" onclick="confirmResetToBaseData()" class="btn-save" style="background:#dc2626;">Sí, restaurar</button>
+        <button onclick="closeResetConfirmModal()" class="btn-cancel" style="flex:1;">Cancelar</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // ENDPOINT EN VIVO DE GOOGLE APPS SCRIPT
+    // ENDPOINT EN VIVO DE GOOGLE APPS SCRIPT (ACTUALIZADO)
     // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwER-F19AcBVA39imfb2SsH4XehKw6dIEhYoU_5veMm5tmN_k7U34jw6J8ajhTCUdHM/exec";
     const STORAGE_KEY = "inventario_cerezos_fundo_cache_v1";
-    const PENDING_SYNC_KEY = "inventario_cerezos_pending_sync_v1";
 
     // =========================================================================
     // DATASET AUDITADO DE LOS 54 BLOQUES
-    // Formato: { nombre, sector, variedad, orientacion, hileras: [[h, a, f, s], ...] }
     // =========================================================================
     const BASE_BLOCKS = [
       { id: "b-01", nombre: "Cuartel 1", sector: "1-27", variedad: "General", orientacion: "De abajo hacia cartel", hileras: [[1,26,8,0],[2,37,4,0],[3,38,0,0],[4,42,0,0],[5,42,3,0],[6,41,0,0],[7,50,2,0],[8,55,0,0],[9,57,0,0],[10,61,0,0],[11,48,0,0],[12,44,2,0],[13,63,0,0],[14,62,0,1],[15,56,4,0],[16,70,0,0],[17,70,0,0],[18,45,0,0],[19,47,5,0],[20,33,6,0],[21,30,5,3]] },
       { id: "b-02", nombre: "Cuartel 2", sector: "1-27", variedad: "General", orientacion: "No especificada", hileras: [[1,42,0,0],[2,52,0,1],[3,38,3,0],[4,42,0,0],[5,46,0,0],[6,45,0,0],[7,43,3,0],[8,22,0,0],[9,16,2,0],[10,8,0,0]] },
       { id: "b-03", nombre: "Cuartel 3", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,63,1,2],[2,61,8,0],[3,67,0,1],[4,66,0,0],[5,66,0,2],[6,37,3,0],[7,59,0,0],[8,45,0,0],[9,38,0,1],[10,50,0,0],[11,31,1,0],[12,39,0,0],[13,32,0,0],[14,22,0,0],[15,23,0,0],[16,6,0,0],[17,5,0,0],[18,7,0,0],[19,6,0,0],[20,11,0,0],[21,16,2,0]] },
-      { id: "b-04", nombre: "Cuartel 4", sector: "1-27", variedad: "General", orientacion: "De abajo hacia arriba", hileras: [[1,69,7,0],[2,71,0,0],[3,63,3,0],[4,68,1,0],[5,63,0,0],[6,48,0,0],[7,58,0,0],[8,64,0,0],[9,63,0,1],[10,57,8,0],[11,59,0,0],[12,61,0,0],[13,59,0,0],[14,54,0,0],[15,55,0,0],[16,54,1,0],[17,55,0,0],[18,54,1,0],[19,51,0,0],[20,39,0,0],[21,36,0,0],[22,41,0,0]] },
+      { id: "b-04", nombre: "Cuartel 4", sector: "1-27", variedad: "General", orientacion: "De abajo hacia arriba", hileras: [[1,69,7,0],[2,71,0,0],[3,63,3,0],[4,68,1,0],[5,63,0,0],[6,48,0,0],[7,58,0,0],[8,64,0,0],[9,63,0,1],[10,57,8,0],[11,59,0,0],[12,61,0,0],[13,59,0,0],[14,54,0,0],[15,55,0,0],[16,54,1,0],[17,55,0,0],[18,54,0,1],[19,51,0,0],[20,39,0,0],[21,36,0,0],[22,41,0,0]] },
       { id: "b-05", nombre: "Cuartel 5", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,23,4,0],[2,60,0,0],[3,58,0,0],[4,49,0,0],[5,43,16,0],[6,46,11,0],[7,45,0,2],[8,41,2,3],[9,44,16,4],[10,55,12,0],[11,61,0,1],[12,57,12,0],[13,67,6,0],[14,114,4,2],[15,58,0,0],[16,79,1,0],[17,59,2,0],[18,29,10,0],[19,37,0,0],[20,13,3,1],[21,42,4,0],[22,40,2,0],[23,36,1,0],[24,16,3,0]] },
       { id: "b-07", nombre: "Cuartel 6", sector: "1-27", variedad: "General", orientacion: "De arriba hacia abajo", hileras: [[1,47,0,0],[2,43,0,0],[3,41,0,1],[4,48,0,1],[5,36,5,0],[6,62,0,0],[7,52,0,1],[8,37,4,0],[9,36,0,0],[10,64,0,0],[11,84,0,0],[12,94,5,0],[13,83,0,0],[14,92,0,0],[15,85,0,0],[16,91,1,0],[17,76,9,0],[18,87,0,0]] },
       { id: "b-08", nombre: "Cuartel 7", sector: "1-27", variedad: "General", orientacion: "De arriba hacia cartel", hileras: [[1,38,2,2],[2,78,0,0],[3,77,0,0],[4,74,2,0],[5,79,0,0],[6,67,8,0],[7,82,0,0],[8,79,0,0],[9,76,0,0],[10,57,0,0],[11,51,0,0],[12,87,0,0],[13,79,0,1],[14,58,10,0],[15,79,2,0],[16,79,0,2],[17,36,0,1],[18,34,5,0],[19,56,0,0],[20,60,1,0],[21,61,0,2],[22,68,0,0],[23,51,5,0],[24,62,0,0],[25,54,0,0],[26,28,6,0],[27,22,0,0]] },
@@ -1805,28 +733,11 @@
 
     function buildBaseData() {
       return BASE_BLOCKS.map(b => ({
-        id: b.id,
-        nombre: b.nombre,
-        sector: b.sector,
-        variedad: b.variedad,
-        orientacion: b.orientacion,
-        hileras: b.hileras.map(r => ({
-          h: r[0],
-          a: r[1],
-          f: r[2],
-          s: r[3]
-        }))
+        id: b.id, nombre: b.nombre, sector: b.sector, variedad: b.variedad, orientacion: b.orientacion,
+        hileras: b.hileras.map(r => ({ h: r[0], a: r[1], f: r[2], s: r[3] }))
       }));
     }
 
-    // Alias de compatibilidad para evitar ReferenceError si alguna llamada usa buildInitialData
-    function buildInitialData() {
-      return buildBaseData();
-    }
-
-    // =========================================================================
-    // ESTADO GLOBAL DE LA APLICACIÓN
-    // =========================================================================
     let orchardData = buildBaseData();
     let currentFilter = "ALL";
     let selectedBlockId = null;
@@ -1836,14 +747,12 @@
     let sheetIsEmpty = false;
     let isSyncing = false;
     let hasPendingSync = false;
-    let confirmResolver = null;
 
     const fmt = (num) => Number(num).toLocaleString("es-CL");
     const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[char]);
 
-    // Evita que una petición a Apps Script deje la interfaz esperando indefinidamente.
     async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -1854,7 +763,6 @@
       }
     }
 
-    // La caché debe respetar la estructura de la base para evitar datos corruptos.
     function isValidOrchardData(data) {
       if (!Array.isArray(data) || data.length !== BASE_BLOCKS.length) return false;
       const baseById = new Map(BASE_BLOCKS.map(block => [block.id, block]));
@@ -1863,43 +771,27 @@
         if (!base || !Array.isArray(block.hileras) || block.hileras.length !== base.hileras.length) return false;
         return block.hileras.every((row, index) => {
           const expected = base.hileras[index];
-          return row && Number(row.h) === Number(expected.h) &&
+          return row && Number(row.h) === Number(expected[0]) &&
             [row.a, row.f, row.s].every(value => Number.isFinite(Number(value)) && Number(value) >= 0);
         });
       });
     }
 
     function setSyncStatus(state, text) {
-      const dot = document.getElementById("sync-dot");
-      const label = document.getElementById("sync-label");
-      dot.className = `status-dot ${state}`;
-      label.textContent = text;
+      document.getElementById("sync-dot").className = `status-dot ${state}`;
+      document.getElementById("sync-label").textContent = text;
     }
 
     function saveLocalCache() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(orchardData));
       } catch (e) {
-        console.warn("No se pudo guardar copia offline en localStorage:", e);
-      }
-    }
-
-    function setPendingSync(flag) {
-      hasPendingSync = Boolean(flag);
-      try {
-        if (hasPendingSync) {
-          localStorage.setItem(PENDING_SYNC_KEY, "1");
-        } else {
-          localStorage.removeItem(PENDING_SYNC_KEY);
-        }
-      } catch (e) {
-        console.warn("No se pudo actualizar estado de sincronización pendiente:", e);
+        console.warn("No se pudo guardar respaldo local:", e);
       }
     }
 
     function loadLocalCache() {
       try {
-        hasPendingSync = localStorage.getItem(PENDING_SYNC_KEY) === "1";
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
@@ -1912,25 +804,18 @@
           }
         }
       } catch (e) {
-        console.warn("Error leyendo caché offline:", e);
+        console.warn("Error leyendo caché local:", e);
       }
       return false;
     }
 
-    // =========================================================================
-    // SINCRONIZACIÓN CON GOOGLE SHEETS (GET Y POST)
-    // =========================================================================
     function applyCloudRows(cloudRows) {
-      // Partimos del orden y metadatos base
       const merged = buildBaseData();
       const blockMap = new Map();
-
       merged.forEach(block => {
-        const key = `${block.nombre.trim().toLowerCase()}||${block.orientacion.trim().toLowerCase()}`;
-        blockMap.set(key, block);
+        blockMap.set(`${block.nombre.trim().toLowerCase()}||${block.orientacion.trim().toLowerCase()}`, block);
       });
 
-      // Agrupar filas recibidas desde Google Sheets por [Cuartel, Orientacion]
       const groupedCloud = new Map();
       cloudRows.forEach(r => {
         if (!Array.isArray(r) || r.length < 6) return;
@@ -1939,46 +824,28 @@
         const hNum = parseInt(r[2], 10);
         if (!cName || isNaN(hNum)) return;
 
-        const aVal = Math.max(0, parseInt(r[3], 10) || 0);
-        const fVal = Math.max(0, parseInt(r[4], 10) || 0);
-        const sVal = Math.max(0, parseInt(r[5], 10) || 0);
-
         const key = `${cName.toLowerCase()}||${cOrient.toLowerCase()}`;
-        if (!groupedCloud.has(key)) {
-          groupedCloud.set(key, { nombre: cName, orientacion: cOrient, rows: [] });
-        }
-        groupedCloud.get(key).rows.push({ h: hNum, a: aVal, f: fVal, s: sVal });
+        if (!groupedCloud.has(key)) groupedCloud.set(key, { nombre: cName, orientacion: cOrient, rows: [] });
+        groupedCloud.get(key).rows.push({
+          h: hNum,
+          a: Math.max(0, parseInt(r[3], 10) || 0),
+          f: Math.max(0, parseInt(r[4], 10) || 0),
+          s: Math.max(0, parseInt(r[5], 10) || 0)
+        });
       });
 
-      // Actualizar bloques existentes (solo hileras válidas definidas en BASE_BLOCKS)
       groupedCloud.forEach((group, key) => {
-        if (blockMap.has(key)) {
-          const target = blockMap.get(key);
-          const rowMap = new Map(target.hileras.map(item => [item.h, item]));
-          group.rows.forEach(cr => {
-            if (rowMap.has(cr.h)) {
-              const existing = rowMap.get(cr.h);
-              existing.a = cr.a;
-              existing.f = cr.f;
-              existing.s = cr.s;
-            }
-          });
-        } else {
-          // Intentar coincidir solo por nombre si la orientación fue editada manualmente en el Sheet
-          const byName = merged.find(b => b.nombre.trim().toLowerCase() === group.nombre.toLowerCase());
-          if (byName) {
-            byName.orientacion = group.orientacion;
-            const rowMap = new Map(byName.hileras.map(item => [item.h, item]));
-            group.rows.forEach(cr => {
-              if (rowMap.has(cr.h)) {
-                const existing = rowMap.get(cr.h);
-                existing.a = cr.a;
-                existing.f = cr.f;
-                existing.s = cr.s;
-              }
-            });
+        const target = blockMap.get(key) || merged.find(b => b.nombre.trim().toLowerCase() === group.nombre.toLowerCase());
+        if (!target) return;
+        const rowMap = new Map(target.hileras.map(item => [item.h, item]));
+        group.rows.forEach(cr => {
+          if (rowMap.has(cr.h)) {
+            const existing = rowMap.get(cr.h);
+            existing.a = cr.a;
+            existing.f = cr.f;
+            existing.s = cr.s;
           }
-        }
+        });
       });
 
       orchardData = merged;
@@ -1986,13 +853,9 @@
     }
 
     async function fetchFromCloud(manualTrigger = false) {
-      if (isSyncing) {
-        if (manualTrigger) showToast("⏳", "Hay una sincronización en curso, espera un momento...");
-        return;
-      }
-      if (hasPendingSync) {
-        setSyncStatus("offline", "Cambios locales pendientes · Activa Modo Editor y sube a Google Sheets");
-        if (manualTrigger) showToast("⚠️", "Tienes cambios sin subir en este dispositivo. Súbelos antes de descargar.");
+      if (isSyncing) return;
+      if (hasPendingSync && manualTrigger) {
+        showToast("⚠️", "Tienes cambios locales pendientes; súbelos antes de recargar.");
         return;
       }
 
@@ -2009,7 +872,7 @@
         if (data && data.ok && Array.isArray(data.rows)) {
           if (data.rows.length > 0) {
             sheetIsEmpty = false;
-            applyCloudRows(data.rows);
+            if (!hasPendingSync) applyCloudRows(data.rows);
             const nowStr = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
             setSyncStatus("online", `En vivo · Actualizado ${nowStr}`);
             if (manualTrigger) showToast("☁️", "Datos actualizados desde Google Sheets");
@@ -2022,7 +885,6 @@
           throw new Error("Respuesta inválida del servidor");
         }
       } catch (err) {
-        console.warn("Modo offline activo:", err);
         const hasCache = loadLocalCache();
         setSyncStatus("offline", hasCache ? "Sin internet · Usando respaldo guardado" : "Sin internet · Base local");
         if (manualTrigger) showToast("📡", "Sin conexión: mostrando datos guardados");
@@ -2033,63 +895,67 @@
         refreshCurrentView();
       }
     }
-    async function pushToCloud(successMessage = "Guardado en Google Sheets ✓", customPin = null) {
-      const pinToUse = customPin || currentPin;
+
+    function buildFlatRows() {
+      const nowISO = new Date().toISOString();
+      const flat = [];
+      orchardData.forEach(block => {
+        block.hileras.forEach(r => {
+          const total = (Number(r.a) || 0) + (Number(r.f) || 0) + (Number(r.s) || 0);
+          flat.push([block.nombre, block.orientacion, r.h, Number(r.a) || 0, Number(r.f) || 0, Number(r.s) || 0, total, nowISO]);
+        });
+      });
+      return flat;
+    }
+
+    async function pushToCloud(successMessage = "Guardado en Google Sheets ✓", pinOverride = null) {
+      const pinToUse = pinOverride !== null ? pinOverride : currentPin;
       if (!pinToUse) {
         openPinModal();
         return false;
       }
       if (isSyncing) {
-        showToast("⏳", "Espera a que termine la sincronización actual...");
+        showToast("⏳", "Espera a que termine la sincronización actual.");
         return false;
       }
 
       isSyncing = true;
       setSyncStatus("syncing", "Guardando en Google Sheets...");
-      const flatRows = buildFlatRows();
-
       try {
         const res = await fetchWithTimeout(API_URL, {
           method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify({
-            pin: pinToUse,
-            rows: flatRows
-          })
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ pin: pinToUse, rows: buildFlatRows() })
         });
         if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
-
         const result = await res.json();
 
         if (result && result.ok) {
           sheetIsEmpty = false;
-          setPendingSync(false);
+          hasPendingSync = false;
           saveLocalCache();
           const nowStr = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
           setSyncStatus("online", `Guardado en nube · ${nowStr}`);
           updateRoleUI();
-          if (successMessage) showToast("✅", successMessage);
+          showToast("✅", successMessage);
           return true;
         } else {
           const errMsg = result && result.error ? result.error : "Error al guardar";
           setSyncStatus("offline", `Error: ${errMsg}`);
           if (errMsg.toLowerCase().includes("pin") || errMsg.toLowerCase().includes("contraseña")) {
-            clearSessionPin();
             currentPin = "";
             isEditorMode = false;
             updateRoleUI();
-            showToast("🔐", "Contraseña incorrecta. Verifica e intenta nuevamente.");
+            showToast("🔐", "Contraseña incorrecta.");
           } else {
             showToast("⚠️", errMsg);
           }
           return false;
         }
       } catch (err) {
-        console.error("Error POST Google Sheets:", err);
-        setSyncStatus("offline", "Sin señal · Cambios pendientes de sincronización");
-        showToast("📡", "Sin internet: guardado localmente, sincroniza cuando tengas señal");
+        hasPendingSync = true;
+        setSyncStatus("offline", "Sin señal · Cambios pendientes de subir");
+        showToast("📡", "Sin internet: guardado localmente, sincroniza al tener señal");
         return false;
       } finally {
         isSyncing = false;
@@ -2103,35 +969,17 @@
       btn.disabled = false;
     }
 
-    function openConfirmModal(title, message) {
-      document.getElementById("confirm-title").textContent = title;
-      document.getElementById("confirm-message").textContent = message;
-      document.getElementById("confirm-modal").classList.remove("hidden");
-      return new Promise(resolve => {
-        confirmResolver = resolve;
-      });
+    function openResetConfirmModal() {
+      if (!isEditorMode || !currentPin) { openPinModal(); return; }
+      document.getElementById("reset-modal").classList.remove("hidden");
     }
 
-    function closeConfirmModal(accepted) {
-      document.getElementById("confirm-modal").classList.add("hidden");
-      if (confirmResolver) {
-        const resolve = confirmResolver;
-        confirmResolver = null;
-        resolve(accepted);
-      }
+    function closeResetConfirmModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
     }
 
-    async function resetToBaseData() {
-      if (!isEditorMode || !currentPin) {
-        openPinModal();
-        return;
-      }
-      const confirmed = await openConfirmModal(
-        "Restaurar base inicial",
-        "Esto reemplazará los conteos actuales en Google Sheets por la base inicial de los 54 bloques. ¿Continuar?"
-      );
-      if (!confirmed) return;
-
+    async function confirmResetToBaseData() {
+      closeResetConfirmModal();
       const previousData = orchardData;
       orchardData = buildBaseData();
       refreshCurrentView();
@@ -2146,30 +994,10 @@
       }
     }
 
-    // =========================================================================
-    // CONTROL DE ROLES (MODO LECTURA VS MODO EDITOR CON CONTRASEÑA)
-    // =========================================================================
-    function clearSessionPin() {
-      try {
-        sessionStorage.removeItem("inventario_cerezos_editor_pin");
-      } catch (e) {
-        // Ignorar si el navegador restringe sessionStorage en vista previa
-      }
-    }
-
-    function initRoleFromSession() {
-      clearSessionPin();
-      currentPin = "";
-      isEditorMode = false;
-      updateRoleUI();
-    }
-
     function handleEditorToggle() {
       if (isEditorMode) {
-        // Salir del modo editor
         isEditorMode = false;
         currentPin = "";
-        clearSessionPin();
         toggleEditMode(false);
         updateRoleUI();
         showToast("🔒", "Modo Lectura activado");
@@ -2190,28 +1018,19 @@
     }
 
     async function submitPin() {
-      const input = document.getElementById("pin-input");
-      const btn = document.getElementById("btn-submit-pin");
-      const val = input.value.trim();
-      if (!val) {
-        showToast("⚠️", "Ingresa tu contraseña");
-        return;
-      }
+      const val = document.getElementById("pin-input").value.trim();
+      if (!val) { showToast("⚠️", "Ingresa tu contraseña"); return; }
 
+      const btn = document.getElementById("btn-submit-pin");
       btn.disabled = true;
       btn.textContent = "Verificando...";
-
       try {
-        if (!hasPendingSync && !isSyncing) {
-          await fetchFromCloud(false);
-        }
-        const valid = await pushToCloud(null, val);
-        if (valid) {
+        const verified = await pushToCloud("Contraseña verificada · Modo Editor activado", val);
+        if (verified) {
           currentPin = val;
           isEditorMode = true;
           closePinModal();
           updateRoleUI();
-          showToast("🔓", "Contraseña verificada · Modo Editor activado");
         }
       } finally {
         btn.disabled = false;
@@ -2228,7 +1047,6 @@
       const banner = document.getElementById("role-banner");
       const bannerText = document.getElementById("role-banner-text");
       const bannerAction = document.getElementById("btn-banner-action");
-
       const readonlyHint = document.getElementById("readonly-hint");
       const openEditBtn = document.getElementById("btn-open-edit");
 
@@ -2237,14 +1055,12 @@
         toggleIcon.textContent = "✏️";
         toggleText.textContent = "Editor Activo";
         syncAllBtn.classList.remove("hidden");
-        if (resetBaseBtn) resetBaseBtn.classList.remove("hidden");
-
+        resetBaseBtn.classList.remove("hidden");
         banner.classList.add("editor-active");
         bannerText.innerHTML = sheetIsEmpty
-          ? "⚠️ <strong>Planilla vacía en Google Sheets:</strong> Presiona <em>Subir todo a Google Sheets</em> para cargar los 54 bloques iniciales en la nube."
+          ? "⚠️ <strong>Planilla vacía en Google Sheets:</strong> Presiona <em>Subir todo a Google Sheets</em> para cargar los 54 bloques iniciales."
           : "✏️ <strong>Modo Editor activo:</strong> Puedes abrir cualquier hilera para modificar sus conteos y sincronizarlos en vivo.";
         bannerAction.textContent = "Salir de edición";
-
         if (readonlyHint) readonlyHint.classList.add("hidden");
         if (openEditBtn) openEditBtn.classList.remove("hidden");
       } else {
@@ -2252,29 +1068,20 @@
         toggleIcon.textContent = "🔒";
         toggleText.textContent = "Modo Editor";
         syncAllBtn.classList.add("hidden");
-        if (resetBaseBtn) resetBaseBtn.classList.add("hidden");
-
+        resetBaseBtn.classList.add("hidden");
         banner.classList.remove("editor-active");
         bannerText.innerHTML = sheetIsEmpty
           ? "ℹ️ <strong>Base inicial local cargada:</strong> Aún no se ha subido la planilla a Google Sheets. Activa <em>Modo Editor</em> para subirla."
           : "👁️ <strong>Modo Lectura:</strong> Visualizando datos en tiempo real. Presiona cualquier cuartel para revisar sus hileras.";
         bannerAction.textContent = "Activar Modo Editor";
-
         if (readonlyHint) readonlyHint.classList.remove("hidden");
         if (openEditBtn) openEditBtn.classList.add("hidden");
       }
     }
 
-    // =========================================================================
-    // CÁLCULOS Y RENDERIZADO DE VISTAS
-    // =========================================================================
     function getBlockStats(block) {
       let a = 0, f = 0, s = 0;
-      for (const r of block.hileras) {
-        a += Number(r.a) || 0;
-        f += Number(r.f) || 0;
-        s += Number(r.s) || 0;
-      }
+      for (const r of block.hileras) { a += Number(r.a) || 0; f += Number(r.f) || 0; s += Number(r.s) || 0; }
       return { a, f, s, total: a + f + s, count: block.hileras.length };
     }
 
@@ -2282,19 +1089,9 @@
       let a = 0, f = 0, s = 0, hileras = 0;
       for (const b of orchardData) {
         const st = getBlockStats(b);
-        a += st.a;
-        f += st.f;
-        s += st.s;
-        hileras += st.count;
+        a += st.a; f += st.f; s += st.s; hileras += st.count;
       }
-      return {
-        bloques: orchardData.length,
-        hileras,
-        a,
-        f,
-        s,
-        total: a + f + s
-      };
+      return { bloques: orchardData.length, hileras, a, f, s, total: a + f + s };
     }
 
     function updateGlobalSummary() {
@@ -2304,14 +1101,9 @@
       document.getElementById("global-adultas").textContent = fmt(g.a);
       document.getElementById("global-formacion").textContent = fmt(g.f);
       document.getElementById("global-secas").textContent = fmt(g.s);
-
-      const pctA = g.total ? ((g.a / g.total) * 100).toFixed(1) : 0;
-      const pctF = g.total ? ((g.f / g.total) * 100).toFixed(1) : 0;
-      const pctS = g.total ? ((g.s / g.total) * 100).toFixed(1) : 0;
-
-      document.getElementById("global-adultas-pct").textContent = `${pctA}% del total`;
-      document.getElementById("global-formacion-pct").textContent = `${pctF}% del total`;
-      document.getElementById("global-secas-pct").textContent = `${pctS}% del total`;
+      document.getElementById("global-adultas-pct").textContent = `${g.total ? ((g.a / g.total) * 100).toFixed(1) : 0}% del total`;
+      document.getElementById("global-formacion-pct").textContent = `${g.total ? ((g.f / g.total) * 100).toFixed(1) : 0}% del total`;
+      document.getElementById("global-secas-pct").textContent = `${g.total ? ((g.s / g.total) * 100).toFixed(1) : 0}% del total`;
     }
 
     function setSectorFilter(filter) {
@@ -2332,22 +1124,15 @@
         else if (currentFilter === "C") matchesFilter = b.sector === "C";
         else if (currentFilter === "RAINIER") matchesFilter = b.variedad.toLowerCase().includes("rainier");
 
-        const matchesQuery =
+        return matchesFilter && (
           b.nombre.toLowerCase().includes(query) ||
           b.orientacion.toLowerCase().includes(query) ||
-          b.variedad.toLowerCase().includes(query);
-
-        return matchesFilter && matchesQuery;
+          b.variedad.toLowerCase().includes(query)
+        );
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            <span style="font-size:2.2rem; display:block; margin-bottom:0.5rem;">🔍</span>
-            <p style="font-weight:800; font-size:1rem;">No se encontraron cuarteles</p>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">Intenta buscando otro número u orientación (ej: cartel, malla, afuera, arriba).</p>
-          </div>
-        `;
+        grid.innerHTML = `<div class="empty-state"><span style="font-size:2.2rem; display:block; margin-bottom:0.5rem;">🔍</span><p style="font-weight:800;">No se encontraron cuarteles</p></div>`;
         return;
       }
 
@@ -2357,77 +1142,42 @@
         const pctF = st.total ? (st.f / st.total) * 100 : 0;
         const pctS = st.total ? (st.s / st.total) * 100 : 0;
 
-        let badgeClass = "badge badge-num";
-        let badgeText = "Cuarteles 1 - 27";
-
-        if (block.variedad.toLowerCase().includes("rainier")) {
-          badgeClass = "badge badge-rainier";
-          badgeText = "Sector C · Rainier";
-        } else if (block.sector === "C") {
-          badgeClass = "badge badge-c";
-          badgeText = "Sector C";
-        }
+        let badgeClass = "badge badge-num", badgeText = "Cuarteles 1 - 27";
+        if (block.variedad.toLowerCase().includes("rainier")) { badgeClass = "badge badge-rainier"; badgeText = "Sector C · Rainier"; }
+        else if (block.sector === "C") { badgeClass = "badge badge-c"; badgeText = "Sector C"; }
 
         const card = document.createElement("button");
         card.type = "button";
         card.onclick = () => openCuartel(block.id);
         card.style.animationDelay = `${Math.min(idx * 15, 300)}ms`;
         card.className = "animate-card cuartel-card";
-
         card.innerHTML = `
           <div>
-            <div class="card-top">
-              <span class="${badgeClass}">${badgeText}</span>
-              <span class="pill-count">${st.count} ${st.count === 1 ? "hilera" : "hileras"}</span>
-            </div>
-
-            <div class="card-title-row">
-              <h3 class="card-title">${block.nombre}</h3>
-              <span class="arrow-circle">→</span>
-            </div>
-
+            <div class="card-top"><span class="${badgeClass}">${badgeText}</span><span class="pill-count">${st.count} ${st.count === 1 ? "hilera" : "hileras"}</span></div>
+            <div class="card-title-row"><h3 class="card-title">${escapeHTML(block.nombre)}</h3><span class="arrow-circle">→</span></div>
             <div class="orientacion-pill">
-              <svg class="orientacion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z" />
-              </svg>
-              <span>${block.orientacion}</span>
+              <svg class="orientacion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z" /></svg>
+              <span>${escapeHTML(block.orientacion)}</span>
             </div>
           </div>
-
           <div class="card-footer">
-            <div class="progress-track">
-              <div class="bar-adultas" style="width:${pctA}%"></div>
-              <div class="bar-formacion" style="width:${pctF}%"></div>
-              <div class="bar-secas" style="width:${pctS}%"></div>
-            </div>
-
+            <div class="progress-track"><div class="bar-adultas" style="width:${pctA}%"></div><div class="bar-formacion" style="width:${pctF}%"></div><div class="bar-secas" style="width:${pctS}%"></div></div>
             <div class="mini-stats">
               <span class="c-adultas">🍒 ${fmt(st.a)}</span>
               <span class="c-formacion">🌱 ${fmt(st.f)}</span>
               <span class="c-secas">🍂 ${fmt(st.s)}</span>
               <span class="total-chip">Total: ${fmt(st.total)}</span>
             </div>
-          </div>
-        `;
+          </div>`;
         grid.appendChild(card);
       });
     }
 
-    // =========================================================================
-    // VISTA 2: HILERAS DEL CUARTEL
-    // =========================================================================
     function openCuartel(blockId) {
       selectedBlockId = blockId;
-      const block = orchardData.find(b => b.id === blockId);
-      if (!block) return;
-
+      if (!orchardData.find(b => b.id === blockId)) return;
       document.getElementById("view-cuarteles").classList.add("hidden");
-      const viewHileras = document.getElementById("view-hileras");
-      viewHileras.classList.remove("hidden");
-      viewHileras.classList.remove("animate-view");
-      void viewHileras.offsetWidth;
-      viewHileras.classList.add("animate-view");
-
+      document.getElementById("view-hileras").classList.remove("hidden");
       renderCuartelDetail();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2435,12 +1185,7 @@
     function goHome() {
       selectedBlockId = null;
       document.getElementById("view-hileras").classList.add("hidden");
-      const viewCuarteles = document.getElementById("view-cuarteles");
-      viewCuarteles.classList.remove("hidden");
-      viewCuarteles.classList.remove("animate-view");
-      void viewCuarteles.offsetWidth;
-      viewCuarteles.classList.add("animate-view");
-
+      document.getElementById("view-cuarteles").classList.remove("hidden");
       updateGlobalSummary();
       renderCuarteles();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2450,9 +1195,7 @@
       updateGlobalSummary();
       if (selectedBlockId) {
         renderCuartelDetail();
-        if (selectedRowIndex !== null) {
-          updateModalContent();
-        }
+        if (selectedRowIndex !== null) updateModalContent();
       } else {
         renderCuarteles();
       }
@@ -2461,89 +1204,50 @@
     function renderCuartelDetail() {
       const block = orchardData.find(b => b.id === selectedBlockId);
       if (!block) return;
-
       const st = getBlockStats(block);
       const badge = document.getElementById("cuartel-badge");
-
-      if (block.variedad.toLowerCase().includes("rainier")) {
-        badge.textContent = "Sector C · Rainier";
-        badge.className = "badge badge-rainier";
-      } else if (block.sector === "C") {
-        badge.textContent = "Sector C";
-        badge.className = "badge badge-c";
-      } else {
-        badge.textContent = "Cuarteles 1 - 27";
-        badge.className = "badge badge-num";
-      }
+      if (block.variedad.toLowerCase().includes("rainier")) { badge.textContent = "Sector C · Rainier"; badge.className = "badge badge-rainier"; }
+      else if (block.sector === "C") { badge.textContent = "Sector C"; badge.className = "badge badge-c"; }
+      else { badge.textContent = "Cuarteles 1 - 27"; badge.className = "badge badge-num"; }
 
       document.getElementById("cuartel-hileras-count").textContent = `${st.count} ${st.count === 1 ? "hilera" : "hileras"}`;
       document.getElementById("cuartel-title").textContent = block.nombre;
       document.getElementById("cuartel-orientacion-text").textContent = block.orientacion;
-
       document.getElementById("c-stat-adultas").textContent = fmt(st.a);
       document.getElementById("c-stat-formacion").textContent = fmt(st.f);
       document.getElementById("c-stat-secas").textContent = fmt(st.s);
       document.getElementById("c-stat-total").textContent = fmt(st.total);
-
-      const pctA = st.total ? (st.a / st.total) * 100 : 0;
-      const pctF = st.total ? (st.f / st.total) * 100 : 0;
-      const pctS = st.total ? (st.s / st.total) * 100 : 0;
-
-      document.getElementById("c-bar-a").style.width = `${pctA}%`;
-      document.getElementById("c-bar-f").style.width = `${pctF}%`;
-      document.getElementById("c-bar-s").style.width = `${pctS}%`;
+      document.getElementById("c-bar-a").style.width = `${st.total ? (st.a / st.total) * 100 : 0}%`;
+      document.getElementById("c-bar-f").style.width = `${st.total ? (st.f / st.total) * 100 : 0}%`;
+      document.getElementById("c-bar-s").style.width = `${st.total ? (st.s / st.total) * 100 : 0}%`;
 
       const hGrid = document.getElementById("hileras-grid");
       hGrid.innerHTML = "";
-
       block.hileras.forEach((row, idx) => {
         const rowTotal = row.a + row.f + row.s;
-        const pctRowA = rowTotal ? (row.a / rowTotal) * 100 : 0;
-        const pctRowF = rowTotal ? (row.f / rowTotal) * 100 : 0;
-        const pctRowS = rowTotal ? (row.s / rowTotal) * 100 : 0;
-
         const btn = document.createElement("button");
         btn.type = "button";
         btn.onclick = () => openHileraModal(idx);
         btn.style.animationDelay = `${Math.min(idx * 14, 300)}ms`;
         btn.className = "animate-card hilera-card";
-
         btn.innerHTML = `
           <div>
-            <div class="hilera-header">
-              <span class="hilera-name">Hilera ${row.h}</span>
-              <span class="hilera-total-badge">${rowTotal}</span>
-            </div>
-
+            <div class="hilera-header"><span class="hilera-name">Hilera ${row.h}</span><span class="hilera-total-badge">${rowTotal}</span></div>
             <div class="progress-track" style="margin-top:0.55rem; height:0.35rem;">
-              <div class="bar-adultas" style="width:${pctRowA}%"></div>
-              <div class="bar-formacion" style="width:${pctRowF}%"></div>
-              <div class="bar-secas" style="width:${pctRowS}%"></div>
+              <div class="bar-adultas" style="width:${rowTotal ? (row.a / rowTotal) * 100 : 0}%"></div>
+              <div class="bar-formacion" style="width:${rowTotal ? (row.f / rowTotal) * 100 : 0}%"></div>
+              <div class="bar-secas" style="width:${rowTotal ? (row.s / rowTotal) * 100 : 0}%"></div>
             </div>
           </div>
-
           <div class="hilera-rows-list">
-            <div class="hilera-stat-line ${row.a > 0 ? "c-adultas" : "text-faint"}">
-              <span>🍒 Adultas</span>
-              <span>${row.a}</span>
-            </div>
-            <div class="hilera-stat-line ${row.f > 0 ? "c-formacion" : "text-faint"}">
-              <span>🌱 Form.</span>
-              <span>${row.f}</span>
-            </div>
-            <div class="hilera-stat-line ${row.s > 0 ? "c-secas" : "text-faint"}">
-              <span>🍂 Secas</span>
-              <span>${row.s}</span>
-            </div>
-          </div>
-        `;
+            <div class="hilera-stat-line ${row.a > 0 ? "c-adultas" : "text-faint"}"><span>🍒 Adultas</span><span>${row.a}</span></div>
+            <div class="hilera-stat-line ${row.f > 0 ? "c-formacion" : "text-faint"}"><span>🌱 Form.</span><span>${row.f}</span></div>
+            <div class="hilera-stat-line ${row.s > 0 ? "c-secas" : "text-faint"}"><span>🍂 Secas</span><span>${row.s}</span></div>
+          </div>`;
         hGrid.appendChild(btn);
       });
     }
 
-    // =========================================================================
-    // MODAL DETALLE DE HILERA Y EDICIÓN SINCRONIZADA
-    // =========================================================================
     function openHileraModal(rowIdx) {
       selectedRowIndex = rowIdx;
       toggleEditMode(false);
@@ -2560,14 +1264,11 @@
     function updateModalContent() {
       const block = orchardData.find(b => b.id === selectedBlockId);
       if (!block || selectedRowIndex === null) return;
-
       const row = block.hileras[selectedRowIndex];
       const total = row.a + row.f + row.s;
-
       document.getElementById("modal-cuartel-name").textContent = block.nombre;
       document.getElementById("modal-hilera-title").textContent = `Hilera ${row.h}`;
       document.getElementById("modal-cuartel-orientacion").textContent = block.orientacion;
-
       document.getElementById("m-val-adultas").textContent = fmt(row.a);
       document.getElementById("m-val-formacion").textContent = fmt(row.f);
       document.getElementById("m-val-secas").textContent = fmt(row.s);
@@ -2576,15 +1277,12 @@
       const pctA = total ? ((row.a / total) * 100).toFixed(0) : 0;
       const pctF = total ? ((row.f / total) * 100).toFixed(0) : 0;
       const pctS = total ? ((row.s / total) * 100).toFixed(0) : 0;
-
       document.getElementById("m-pct-adultas").textContent = `${pctA}%`;
       document.getElementById("m-pct-formacion").textContent = `${pctF}%`;
       document.getElementById("m-pct-secas").textContent = `${pctS}%`;
-
       document.getElementById("m-bar-adultas").style.width = `${pctA}%`;
       document.getElementById("m-bar-formacion").style.width = `${pctF}%`;
       document.getElementById("m-bar-secas").style.width = `${pctS}%`;
-
       document.getElementById("btn-prev-hilera").disabled = selectedRowIndex <= 0;
       document.getElementById("btn-next-hilera").disabled = selectedRowIndex >= block.hileras.length - 1;
     }
@@ -2592,17 +1290,11 @@
     function navigateHilera(delta) {
       const block = orchardData.find(b => b.id === selectedBlockId);
       if (!block || selectedRowIndex === null) return;
-
       const nextIdx = selectedRowIndex + delta;
       if (nextIdx >= 0 && nextIdx < block.hileras.length) {
         selectedRowIndex = nextIdx;
         toggleEditMode(false);
         updateModalContent();
-
-        const panel = document.getElementById("hilera-panel");
-        panel.classList.remove("stat-pop");
-        void panel.offsetWidth;
-        panel.classList.add("stat-pop");
       }
     }
 
@@ -2610,18 +1302,13 @@
       const viewMode = document.getElementById("modal-view-mode");
       const editMode = document.getElementById("modal-edit-mode");
       const triggerRow = document.getElementById("edit-trigger-row");
-
       if (enable) {
-        if (!isEditorMode) {
-          openPinModal();
-          return;
-        }
+        if (!isEditorMode) { openPinModal(); return; }
         const block = orchardData.find(b => b.id === selectedBlockId);
         const row = block.hileras[selectedRowIndex];
         document.getElementById("edit-a").value = row.a;
         document.getElementById("edit-f").value = row.f;
         document.getElementById("edit-s").value = row.s;
-
         viewMode.classList.add("hidden");
         triggerRow.classList.add("hidden");
         editMode.classList.remove("hidden");
@@ -2632,31 +1319,9 @@
       }
     }
 
-    function buildFlatRows() {
-      const nowISO = new Date().toISOString();
-      const flat = [];
-      orchardData.forEach(block => {
-        block.hileras.forEach(r => {
-          const total = (Number(r.a) || 0) + (Number(r.f) || 0) + (Number(r.s) || 0);
-          flat.push([
-            block.nombre,
-            block.orientacion,
-            r.h,
-            Number(r.a) || 0,
-            Number(r.f) || 0,
-            Number(r.s) || 0,
-            total,
-            nowISO
-          ]);
-        });
-      });
-      return flat;
-    }
-
     async function saveHileraEdit() {
       const block = orchardData.find(b => b.id === selectedBlockId);
       if (!block || selectedRowIndex === null) return;
-
       const fields = ["edit-a", "edit-f", "edit-s"].map(id => document.getElementById(id));
       const values = fields.map(field => field.value.trim());
       if (values.some(value => value === "" || !/^\d+$/.test(value) || Number(value) > 1000000)) {
@@ -2670,7 +1335,7 @@
       try {
         const row = block.hileras[selectedRowIndex];
         [row.a, row.f, row.s] = values.map(Number);
-        setPendingSync(true);
+        hasPendingSync = true;
         saveLocalCache();
         updateModalContent();
         renderCuartelDetail();
@@ -2683,23 +1348,25 @@
       }
     }
 
-    // =========================================================================
-    // UTILIDADES: PORTAPAPELES Y TOAST
-    // =========================================================================
-    function copyTextToClipboard(text) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
+    async function copyTextToClipboard(text) {
       try {
-        document.execCommand("copy");
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          textarea.remove();
+        }
         showToast("📋", "Resumen copiado al portapapeles");
       } catch (err) {
         showToast("⚠️", "No se pudo copiar");
       }
-      document.body.removeChild(textarea);
     }
 
     function copyCuartelSummary() {
@@ -2712,9 +1379,7 @@
         `Adultas: ${st.a} | En Formación: ${st.f} | Secas: ${st.s} | Total: ${st.total}`,
         "----------------------------------------"
       ];
-      block.hileras.forEach(r => {
-        lines.push(`Hilera ${r.h}: Adultas ${r.a} | En Formación ${r.f} | Secas ${r.s} (Total: ${r.a + r.f + r.s})`);
-      });
+      block.hileras.forEach(r => lines.push(`Hilera ${r.h}: Adultas ${r.a} | En Formación ${r.f} | Secas ${r.s} (Total: ${r.a + r.f + r.s})`));
       copyTextToClipboard(lines.join("\n"));
     }
 
@@ -2723,12 +1388,9 @@
       const toast = document.getElementById("toast");
       document.getElementById("toast-icon").textContent = icon;
       document.getElementById("toast-msg").textContent = msg;
-
       toast.classList.add("show");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 3000);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 3000);
     }
 
     document.addEventListener("keydown", (e) => {
@@ -2743,7 +1405,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       loadLocalCache();
-      initRoleFromSession();
+      updateRoleUI();
       updateGlobalSummary();
       renderCuarteles();
       fetchFromCloud(false);
