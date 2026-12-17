@@ -830,7 +830,7 @@
     <div class="pin-box modal-panel-anim">
       <div style="font-size:2rem;">📏</div>
       <h4 style="font-size:1.12rem; font-weight:800; margin-top:0.5rem;">Dimensiones del Cuartel</h4>
-      <p id="hectareas-modal-sub" style="font-size:0.82rem; color:var(--text-muted); margin-top:0.3rem;">Ingresa la superficie en hectáreas (ej: 1.5 o 2,4). Se guarda en este navegador.</p>
+      <p id="hectareas-modal-sub" style="font-size:0.82rem; color:var(--text-muted); margin-top:0.3rem;">Ingresa la superficie en hectáreas (ej: 1.5 o 2,4). Se guardará en Google Sheets y en este navegador.</p>
       <input
         type="number"
         id="hectareas-input"
@@ -841,7 +841,7 @@
         onkeydown="if(event.key==='Enter') saveHectareas()"
       />
       <div style="display:flex; gap:0.6rem; margin-top:1.1rem;">
-        <button onclick="saveHectareas()" class="btn-save" style="background:#059669;">Guardar</button>
+        <button id="btn-save-hectareas" onclick="saveHectareas()" class="btn-save" style="background:#059669;">Guardar</button>
         <button onclick="closeHectareasModal()" class="btn-cancel" style="flex:1;">Cancelar</button>
       </div>
     </div>
@@ -1119,18 +1119,28 @@
         if (!cName || !hLabel) return;
 
         const key = `${cName.toLowerCase()}||${cOrient.toLowerCase()}`;
-        if (!groupedCloud.has(key)) groupedCloud.set(key, { nombre: cName, orientacion: cOrient, rows: [] });
+        if (!groupedCloud.has(key)) groupedCloud.set(key, { nombre: cName, orientacion: cOrient, rows: [], ha: null });
         groupedCloud.get(key).rows.push({
           h: hLabel,
           a: Math.max(0, parseInt(r[3], 10) || 0),
           f: Math.max(0, parseInt(r[4], 10) || 0),
           s: Math.max(0, parseInt(r[5], 10) || 0)
         });
+        // Leer hectáreas si vienen en la columna 9 (índice 8) desde Google Sheets
+        if (r.length >= 9 && r[8] !== "" && r[8] !== null && r[8] !== undefined) {
+          const parsedHa = Number(String(r[8]).replace(",", "."));
+          if (Number.isFinite(parsedHa) && parsedHa > 0 && parsedHa <= 100000) {
+            groupedCloud.get(key).ha = parsedHa;
+          }
+        }
       });
 
       groupedCloud.forEach((group, key) => {
         const target = blockMap.get(key) || merged.find(b => b.nombre.trim().toLowerCase() === group.nombre.toLowerCase());
         if (!target) return;
+        if (group.ha !== null) {
+          hectareasMap[target.id] = group.ha;
+        }
         const rowMap = new Map(target.hileras.map(item => [String(item.h), item]));
         group.rows.forEach(cr => {
           if (rowMap.has(String(cr.h))) {
@@ -1143,6 +1153,7 @@
       });
 
       orchardData = merged;
+      saveHectareasLocal();
       saveLocalCache();
     }
 
@@ -1166,7 +1177,18 @@
         if (data && data.ok && Array.isArray(data.rows)) {
           if (data.rows.length > 0) {
             sheetIsEmpty = false;
-            if (!hasPendingSync) applyCloudRows(data.rows);
+            if (!hasPendingSync) {
+              // También soportar si el servidor devuelve un mapa `hectareas` aparte
+              if (data.hectareas && typeof data.hectareas === "object") {
+                Object.entries(data.hectareas).forEach(([id, val]) => {
+                  const num = Number(val);
+                  if (Number.isFinite(num) && num > 0 && num <= 100000) {
+                    hectareasMap[id] = num;
+                  }
+                });
+              }
+              applyCloudRows(data.rows);
+            }
             const nowStr = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
             setSyncStatus("online", `En vivo · Actualizado ${nowStr}`);
             if (manualTrigger) showToast("☁️", "Datos actualizados desde Google Sheets");
@@ -1194,9 +1216,11 @@
       const nowISO = new Date().toISOString();
       const flat = [];
       orchardData.forEach(block => {
+        const haVal = getBlockHectareas(block.id);
         block.hileras.forEach(r => {
           const total = (Number(r.a) || 0) + (Number(r.f) || 0) + (Number(r.s) || 0);
-          flat.push([block.nombre, block.orientacion, r.h, Number(r.a) || 0, Number(r.f) || 0, Number(r.s) || 0, total, nowISO]);
+          // Columna 9 (índice 8) incluye las hectáreas del cuartel para persistirlas en Google Sheets
+          flat.push([block.nombre, block.orientacion, r.h, Number(r.a) || 0, Number(r.f) || 0, Number(r.s) || 0, total, nowISO, haVal !== null ? haVal : ""]);
         });
       });
       return flat;
@@ -1219,7 +1243,7 @@
         const res = await fetchWithTimeout(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ pin: pinToUse, rows: buildFlatRows() })
+          body: JSON.stringify({ pin: pinToUse, rows: buildFlatRows(), hectareas: hectareasMap })
         });
         if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
         const result = await res.json();
@@ -1426,10 +1450,7 @@
         const pctF = st.total ? (st.f / st.total) * 100 : 0;
         const pctS = st.total ? (st.s / st.total) * 100 : 0;
         const primaryBlock = group.blocks[0];
-      if (!group.blocks.some(block => block.id === selectedBlockId)) {
-        selectedBlockId = primaryBlock.id;
-      }
-      const haVal = getBlockHectareas(primaryBlock.id);
+        const haVal = getBlockHectareas(primaryBlock.id);
 
         let badgeClass = "badge badge-num", badgeText = "Cuarteles 1 - 27";
         if (group.isRainier) { badgeClass = "badge badge-rainier"; badgeText = "Sector C · Rainier"; }
@@ -1761,6 +1782,40 @@
       }
     }
 
+    async function saveHectareas() {
+      const block = orchardData.find(b => b.id === selectedBlockId);
+      if (!block) return;
+      const input = document.getElementById("hectareas-input");
+      const raw = input.value.trim().replace(",", ".");
+      const value = Number(raw);
+      if (!raw || !Number.isFinite(value) || value <= 0 || value > 100000) {
+        showToast("⚠️", "Ingresa una superficie válida entre 0 y 100.000 ha.");
+        input.focus();
+        return;
+      }
+
+      const btn = document.getElementById("btn-save-hectareas");
+      btn.disabled = true;
+      const prevVal = hectareasMap[block.id];
+      hectareasMap[block.id] = Math.round(value * 100) / 100;
+      saveHectareasLocal();
+      refreshCurrentView();
+
+      const ok = await pushToCloud(`Superficie de ${block.nombre} guardada ✓`);
+      btn.disabled = false;
+      if (ok) {
+        closeHectareasModal();
+      } else if (prevVal !== undefined) {
+        hectareasMap[block.id] = prevVal;
+        saveHectareasLocal();
+        refreshCurrentView();
+      } else {
+        delete hectareasMap[block.id];
+        saveHectareasLocal();
+        refreshCurrentView();
+      }
+    }
+
     function openHectareasModal() {
       if (!isEditorMode) {
         openPinModal();
@@ -1779,24 +1834,6 @@
 
     function closeHectareasModal() {
       document.getElementById("hectareas-modal").classList.add("hidden");
-    }
-
-    function saveHectareas() {
-      const block = orchardData.find(b => b.id === selectedBlockId);
-      if (!block) return;
-      const input = document.getElementById("hectareas-input");
-      const raw = input.value.trim().replace(",", ".");
-      const value = Number(raw);
-      if (!raw || !Number.isFinite(value) || value <= 0 || value > 100000) {
-        showToast("⚠️", "Ingresa una superficie válida entre 0 y 100.000 ha.");
-        input.focus();
-        return;
-      }
-      hectareasMap[block.id] = Math.round(value * 100) / 100;
-      saveHectareasLocal();
-      closeHectareasModal();
-      refreshCurrentView();
-      showToast("✅", "Superficie guardada en este navegador.");
     }
 
     async function copyTextToClipboard(text) {
