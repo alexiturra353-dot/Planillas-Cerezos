@@ -360,6 +360,61 @@
     .btn-back { padding: 0.68rem 1rem; border-radius: 0.85rem; background: var(--bg-subtle); color: var(--text-main); font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.45rem; }
     .btn-copy-soft { padding: 0.68rem 0.95rem; border-radius: 0.85rem; background: var(--adultas-soft); color: var(--adultas-dark); font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; }
 
+    /* Navegación rápida entre cuarteles (‹ Anterior | 1 / N | Siguiente ›) */
+    .cuartel-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 0.28rem;
+      border-radius: 0.95rem;
+    }
+    .btn-cuartel-nav {
+      padding: 0.45rem 0.8rem;
+      border-radius: 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.15s ease;
+    }
+    .btn-cuartel-nav:hover:not(:disabled) {
+      background: var(--bg-card-solid);
+      color: var(--adultas-dark);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-cuartel-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+    .cuartel-nav-counter {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0 0.55rem;
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+    }
+
+    /* Secciones dentro de un cuartel combinado */
+    .sections-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+    .section-block { display: flex; flex-direction: column; gap: 0.75rem; }
+    .section-header-clean {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.95rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--adultas-main);
+      border-radius: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-title-clean { font-size: 1rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; }
+    .section-pills { display: flex; align-items: center; gap: 0.5rem; font-size: 0.76rem; font-weight: 700; flex-wrap: wrap; }
+
     .cuartel-summary-flex { display: flex; flex-direction: column; gap: 1.15rem; }
     @media (min-width: 820px) { .cuartel-summary-flex { flex-direction: row; align-items: center; justify-content: space-between; } }
     .cuartel-big-title { font-size: 1.65rem; font-weight: 800; margin-top: 0.35rem; letter-spacing: -0.02em; }
@@ -581,6 +636,19 @@
       <div class="cuartel-header-card">
         <div class="nav-top-row">
           <button onclick="goHome()" class="btn-back"><span>←</span> Volver a Cuarteles</button>
+
+          <div class="cuartel-nav-group" aria-label="Navegación entre cuarteles">
+            <button id="btn-prev-cuartel" onclick="navigateCuartel(-1)" class="btn-cuartel-nav" title="Cuartel anterior (←)">
+              <span>‹</span><span class="hide-xs">Anterior</span>
+            </button>
+            <span id="cuartel-nav-counter" class="cuartel-nav-counter">1 / 1</span>
+            <button id="btn-next-cuartel" onclick="navigateCuartel(1)" class="btn-cuartel-nav" title="Cuartel siguiente (→)">
+              <span class="hide-xs">Siguiente</span><span>›</span>
+            </button>
+          </div>
+
+          <button onclick="copyCuartelSummary()" class="btn-copy-soft"><span>📋</span> Copiar resumen</button>
+        </div>
           <button onclick="copyCuartelSummary()" class="btn-copy-soft"><span>📋</span> Copiar resumen del cuartel</button>
         </div>
 
@@ -641,7 +709,7 @@
         </div>
       </div>
 
-      <div id="hileras-grid" class="hileras-grid"></div>
+      <div id="hileras-grid" class="sections-stack"></div>
     </section>
   </main>
 
@@ -892,6 +960,7 @@
 
     let orchardData = buildBaseData();
     let currentFilter = "ALL";
+    let selectedGroupId = null;
     let selectedBlockId = null;
     let selectedRowIndex = null;
     let isEditorMode = false;
@@ -899,6 +968,72 @@
     let sheetIsEmpty = false;
     let isSyncing = false;
     let hasPendingSync = false;
+
+    // Agrupa cuarteles con el mismo nombre base (ej: C-1 Lapins + C-1 Santina),
+    // pero mantiene los Rainier en su propia tarjeta aparte.
+    function getGroupKey(block) {
+      if (block.variedad.toLowerCase().includes("rainier")) return `rainier::${block.id}`;
+      const baseName = block.nombre.replace(/\s*\([^)]*\)\s*/g, "").trim();
+      return `group::${baseName.toLowerCase()}`;
+    }
+
+    function getDisplayBaseName(block) {
+      if (block.variedad.toLowerCase().includes("rainier")) return block.nombre;
+      return block.nombre.replace(/\s*\([^)]*\)\s*/g, "").trim();
+    }
+
+    function getSectionLabel(block) {
+      const match = block.nombre.match(/\(([^)]+)\)/);
+      if (match) return match[1].trim();
+      if (block.variedad && block.variedad !== "General") return block.variedad;
+      return "Principal";
+    }
+
+    function getCuartelGroups() {
+      const map = new Map();
+      orchardData.forEach(block => {
+        const key = getGroupKey(block);
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            nombre: getDisplayBaseName(block),
+            sector: block.sector,
+            isRainier: block.variedad.toLowerCase().includes("rainier"),
+            blocks: []
+          });
+        }
+        map.get(key).blocks.push(block);
+      });
+      return Array.from(map.values());
+    }
+
+    function getFilteredGroups() {
+      const query = document.getElementById("search-cuartel").value.trim().toLowerCase();
+      return getCuartelGroups().filter(g => {
+        let matchesFilter = true;
+        if (currentFilter === "1-27") matchesFilter = g.sector === "1-27";
+        else if (currentFilter === "C") matchesFilter = g.sector === "C";
+        else if (currentFilter === "RAINIER") matchesFilter = g.isRainier;
+
+        const matchesQuery = !query ||
+          g.nombre.toLowerCase().includes(query) ||
+          g.blocks.some(b =>
+            b.nombre.toLowerCase().includes(query) ||
+            b.orientacion.toLowerCase().includes(query) ||
+            b.variedad.toLowerCase().includes(query)
+          );
+        return matchesFilter && matchesQuery;
+      });
+    }
+
+    function getGroupStats(group) {
+      let a = 0, f = 0, s = 0, count = 0;
+      group.blocks.forEach(b => {
+        const st = getBlockStats(b);
+        a += st.a; f += st.f; s += st.s; count += st.count;
+      });
+      return { a, f, s, total: a + f + s, count };
+    }
 
     const fmt = (num) => Number(num).toLocaleString("es-CL");
     const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -1266,56 +1401,56 @@
     }
 
     function renderCuarteles() {
-      const query = document.getElementById("search-cuartel").value.trim().toLowerCase();
       const grid = document.getElementById("cuarteles-grid");
       grid.innerHTML = "";
 
-      const filtered = orchardData.filter(b => {
-        let matchesFilter = true;
-        if (currentFilter === "1-27") matchesFilter = b.sector === "1-27";
-        else if (currentFilter === "C") matchesFilter = b.sector === "C";
-        else if (currentFilter === "RAINIER") matchesFilter = b.variedad.toLowerCase().includes("rainier");
-
-        return matchesFilter && (
-          b.nombre.toLowerCase().includes(query) ||
-          b.orientacion.toLowerCase().includes(query) ||
-          b.variedad.toLowerCase().includes(query)
-        );
-      });
+      const filtered = getFilteredGroups();
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="empty-state"><span style="font-size:2.2rem; display:block; margin-bottom:0.5rem;">🔍</span><p style="font-weight:800;">No se encontraron cuarteles</p></div>`;
         return;
       }
 
-      filtered.forEach((block, idx) => {
-        const st = getBlockStats(block);
+      filtered.forEach((group, idx) => {
+        const st = getGroupStats(group);
         const pctA = st.total ? (st.a / st.total) * 100 : 0;
         const pctF = st.total ? (st.f / st.total) * 100 : 0;
         const pctS = st.total ? (st.s / st.total) * 100 : 0;
-        const haVal = getBlockHectareas(block.id);
+        const primaryBlock = group.blocks[0];
+        const haVal = getBlockHectareas(primaryBlock.id);
 
         let badgeClass = "badge badge-num", badgeText = "Cuarteles 1 - 27";
-        if (block.variedad.toLowerCase().includes("rainier")) { badgeClass = "badge badge-rainier"; badgeText = "Sector C · Rainier"; }
-        else if (block.sector === "C") { badgeClass = "badge badge-c"; badgeText = "Sector C"; }
+        if (group.isRainier) { badgeClass = "badge badge-rainier"; badgeText = "Sector C · Rainier"; }
+        else if (group.sector === "C") { badgeClass = "badge badge-c"; badgeText = "Sector C"; }
 
         const haPill = haVal !== null
           ? `<span class="pill-ha-set">📏 ${formatHa(haVal)}</span>`
           : `<span class="pill-ha-empty">+ ha</span>`;
 
+        const sectionsPill = group.blocks.length > 1
+          ? `<span class="pill-count" style="background:var(--adultas-soft); color:var(--adultas-dark);">${group.blocks.length} secciones</span>`
+          : "";
+
+        const orientText = group.blocks.length === 1
+          ? primaryBlock.orientacion
+          : group.blocks.map(b => getSectionLabel(b)).join(" · ");
+
         const card = document.createElement("button");
         card.type = "button";
-        card.onclick = () => openCuartel(block.id);
+        card.onclick = () => openCuartelGroup(group.key);
         card.style.animationDelay = `${Math.min(idx * 15, 300)}ms`;
         card.className = "animate-card cuartel-card";
         card.innerHTML = `
           <div>
             <div class="card-top">
-              <span class="${badgeClass}">${badgeText}</span>
+              <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+                <span class="${badgeClass}">${badgeText}</span>
+                ${sectionsPill}
+              </div>
               <span class="pill-count">${st.count} ${st.count === 1 ? "hilera" : "hileras"}</span>
             </div>
             <div class="card-title-row">
-              <h3 class="card-title">${escapeHTML(block.nombre)}</h3>
+              <h3 class="card-title">${escapeHTML(group.nombre)}</h3>
               <span class="arrow-circle">→</span>
             </div>
             <div class="card-meta-row">
@@ -1323,7 +1458,7 @@
                 <svg class="orientacion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z" />
                 </svg>
-                <span>${escapeHTML(block.orientacion)}</span>
+                <span>${escapeHTML(orientText)}</span>
               </span>
               ${haPill}
             </div>
@@ -1347,12 +1482,182 @@
       });
     }
 
+    function openCuartelGroup(groupKey) {
+      const group = getCuartelGroups().find(g => g.key === groupKey);
+      if (!group) return;
+      selectedGroupId = groupKey;
+      selectedBlockId = group.blocks[0].id;
+      document.getElementById("view-cuarteles").classList.add("hidden");
+      document.getElementById("view-hileras").classList.remove("hidden");
+      renderHilerasView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateCuartel(delta) {
+      const groups = getFilteredGroups();
+      const activeList = groups.length > 0 ? groups : getCuartelGroups();
+      const currentIdx = activeList.findIndex(g => g.key === selectedGroupId);
+      if (currentIdx === -1) return;
+      const nextIdx = currentIdx + delta;
+      if (nextIdx >= 0 && nextIdx < activeList.length) {
+        selectedGroupId = activeList[nextIdx].key;
+        selectedBlockId = activeList[nextIdx].blocks[0].id;
+        renderHilerasView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function goHome() {
+      selectedGroupId = null;
+      selectedBlockId = null;
+      document.getElementById("view-hileras").classList.add("hidden");
+      document.getElementById("view-cuarteles").classList.remove("hidden");
+      updateGlobalSummary();
+      renderCuarteles();
+    }
+
+    function refreshCurrentView() {
+      updateGlobalSummary();
+      if (selectedGroupId) {
+        renderHilerasView();
+        if (selectedRowIndex !== null && !document.getElementById("hilera-modal").classList.contains("hidden")) {
+          updateModalContent();
+        }
+      } else {
+        renderCuarteles();
+      }
+    }
+
+    function renderHilerasView() {
+      const groups = getFilteredGroups();
+      const activeList = groups.length > 0 ? groups : getCuartelGroups();
+      const groupIdx = activeList.findIndex(g => g.key === selectedGroupId);
+      const group = groupIdx !== -1 ? activeList[groupIdx] : getCuartelGroups().find(g => g.key === selectedGroupId);
+      if (!group) return;
+
+      // Actualizar flechas y contador de cuarteles
+      const prevBtn = document.getElementById("btn-prev-cuartel");
+      const nextBtn = document.getElementById("btn-next-cuartel");
+      const counterEl = document.getElementById("cuartel-nav-counter");
+      if (prevBtn && nextBtn && counterEl && groupIdx !== -1) {
+        prevBtn.disabled = groupIdx <= 0;
+        nextBtn.disabled = groupIdx >= activeList.length - 1;
+        counterEl.textContent = `${groupIdx + 1} / ${activeList.length}`;
+      }
+
+      const st = getGroupStats(group);
+      const badge = document.getElementById("cuartel-badge");
+      if (group.isRainier) { badge.className = "badge badge-rainier"; badge.textContent = "Sector C · Rainier"; }
+      else if (group.sector === "C") { badge.className = "badge badge-c"; badge.textContent = "Sector C"; }
+      else { badge.className = "badge badge-num"; badge.textContent = "Cuarteles 1 - 27"; }
+
+      document.getElementById("cuartel-hileras-count").textContent = group.blocks.length > 1
+        ? `${group.blocks.length} secciones · ${st.count} hileras`
+        : `${st.count} ${st.count === 1 ? "hilera" : "hileras"}`;
+      document.getElementById("cuartel-title").textContent = group.nombre;
+      document.getElementById("cuartel-orientacion-text").textContent = group.blocks.length === 1
+        ? group.blocks[0].orientacion
+        : group.blocks.map(b => `${getSectionLabel(b)}: ${b.orientacion}`).join(" · ");
+
+      const primaryBlock = group.blocks[0];
+      selectedBlockId = primaryBlock.id;
+      const haVal = getBlockHectareas(primaryBlock.id);
+      const dimCard = document.getElementById("dim-card");
+      const haText = document.getElementById("cuartel-hectareas-text");
+      const haBtn = document.getElementById("btn-edit-hectareas");
+      if (haVal !== null) {
+        dimCard.classList.add("has-value");
+        haText.textContent = formatHa(haVal);
+        haBtn.textContent = "Editar";
+      } else {
+        dimCard.classList.remove("has-value");
+        haText.textContent = "Sin definir";
+        haBtn.textContent = "+ Agregar dimensiones";
+      }
+
+      document.getElementById("c-stat-adultas").textContent = fmt(st.a);
+      document.getElementById("c-stat-formacion").textContent = fmt(st.f);
+      document.getElementById("c-stat-secas").textContent = fmt(st.s);
+      document.getElementById("c-stat-total").textContent = fmt(st.total);
+      document.getElementById("c-bar-a").style.width = `${st.total ? (st.a / st.total) * 100 : 0}%`;
+      document.getElementById("c-bar-f").style.width = `${st.total ? (st.f / st.total) * 100 : 0}%`;
+      document.getElementById("c-bar-s").style.width = `${st.total ? (st.s / st.total) * 100 : 0}%`;
+
+      const hContainer = document.getElementById("hileras-grid");
+      hContainer.innerHTML = "";
+
+      group.blocks.forEach(block => {
+        const bSt = getBlockStats(block);
+        const sectionWrap = document.createElement("div");
+        sectionWrap.className = "section-block";
+
+        if (group.blocks.length > 1) {
+          const secHeader = document.createElement("div");
+          secHeader.className = "section-header-clean";
+          secHeader.innerHTML = `
+            <div class="section-title-clean">
+              <span>${escapeHTML(getSectionLabel(block))}</span>
+              <span class="pill-count">${bSt.count} hileras</span>
+            </div>
+            <div class="section-pills">
+              <span class="c-adultas">🍒 ${fmt(bSt.a)}</span>
+              <span class="c-formacion">🌱 ${fmt(bSt.f)}</span>
+              <span class="c-secas">🍂 ${fmt(bSt.s)}</span>
+              <span class="total-chip">${fmt(bSt.total)}</span>
+            </div>`;
+          sectionWrap.appendChild(secHeader);
+        }
+
+        const subGrid = document.createElement("div");
+        subGrid.className = "hileras-grid";
+
+        block.hileras.forEach((row, idx) => {
+          const rowTotal = row.a + row.f + row.s;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => {
+            selectedBlockId = block.id;
+            openHileraModal(idx);
+          };
+          btn.style.animationDelay = `${Math.min(idx * 10, 220)}ms`;
+          btn.className = "animate-card hilera-card";
+          btn.innerHTML = `
+            <div>
+              <div class="hilera-header"><span class="hilera-name">Hilera ${escapeHTML(row.h)}</span><span class="hilera-total-badge">${rowTotal}</span></div>
+              <div class="progress-track" style="margin-top:0.55rem; height:0.35rem;">
+                <div class="bar-adultas" style="width:${rowTotal ? (row.a / rowTotal) * 100 : 0}%"></div>
+                <div class="bar-formacion" style="width:${rowTotal ? (row.f / rowTotal) * 100 : 0}%"></div>
+                <div class="bar-secas" style="width:${rowTotal ? (row.s / rowTotal) * 100 : 0}%"></div>
+              </div>
+            </div>
+            <div class="hilera-rows-list">
+              <div class="hilera-stat-line ${row.a > 0 ? "c-adultas" : "text-faint"}"><span>🍒 Adultas</span><span>${row.a}</span></div>
+              <div class="hilera-stat-line ${row.f > 0 ? "c-formacion" : "text-faint"}"><span>🌱 Form.</span><span>${row.f}</span></div>
+              <div class="hilera-stat-line ${row.s > 0 ? "c-secas" : "text-faint"}"><span>🍂 Secas</span><span>${row.s}</span></div>
+            </div>`;
+          subGrid.appendChild(btn);
+        });
+
+        sectionWrap.appendChild(subGrid);
+        hContainer.appendChild(sectionWrap);
+      });
+    }
+
     function openCuartel(blockId) {
       selectedBlockId = blockId;
       document.getElementById("view-cuarteles").classList.add("hidden");
       document.getElementById("view-hileras").classList.remove("hidden");
       renderHilerasView();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateCuartel(delta) {
+      const idx = orchardData.findIndex(b => b.id === selectedBlockId);
+      if (idx === -1) return;
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < orchardData.length) {
+        openCuartel(orchardData[nextIdx].id);
+      }
     }
 
     function goHome() {
@@ -1560,53 +1865,17 @@
     function saveHectareas() {
       const block = orchardData.find(b => b.id === selectedBlockId);
       if (!block) return;
-      const raw = document.getElementById("hectareas-input").value.trim().replace(",", ".");
-      if (raw === "" || Number(raw) === 0) {
-        delete hectareasMap[block.id];
-      } else {
-        const val = parseFloat(raw);
-        if (!Number.isFinite(val) || val < 0) {
-          showToast("⚠️", "Ingresa un número válido de hectáreas.");
-          return;
-        }
-        hectareasMap[block.id] = Number(val.toFixed(2));
-      }
-      saveHectareasLocal();
-      closeHectareasModal();
-      refreshCurrentView();
-      showToast("📏", `Dimensiones actualizadas para ${block.nombre}`);
-    }
 
-    function copyTextToClipboard(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          () => showToast("📋", "Resumen copiado para WhatsApp"),
-          () => fallbackCopy(text)
-        );
-      } else {
-        fallbackCopy(text);
+      const currentIdx = orchardData.findIndex(b => b.id === selectedBlockId);
+      const prevBtn = document.getElementById("btn-prev-cuartel");
+      const nextBtn = document.getElementById("btn-next-cuartel");
+      const posSpan = document.getElementById("cuartel-nav-pos");
+      if (prevBtn && nextBtn && posSpan) {
+        prevBtn.disabled = currentIdx <= 0;
+        nextBtn.disabled = currentIdx >= orchardData.length - 1;
+        posSpan.textContent = `${currentIdx + 1} / ${orchardData.length}`;
       }
-    }
 
-    function fallbackCopy(text) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast("📋", "Resumen copiado para WhatsApp");
-      } catch (e) {
-        showToast("⚠️", "No se pudo copiar");
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function copyCuartelSummary() {
-      const block = orchardData.find(b => b.id === selectedBlockId);
-      if (!block) return;
       const st = getBlockStats(block);
       const ha = getBlockHectareas(block.id);
       const lines = [
@@ -1633,10 +1902,16 @@
     document.addEventListener("keydown", (e) => {
       const modalHidden = document.getElementById("hilera-modal").classList.contains("hidden");
       const editHidden = document.getElementById("modal-edit-mode").classList.contains("hidden");
+      const pinHidden = document.getElementById("pin-modal").classList.contains("hidden");
+      const haHidden = document.getElementById("hectareas-modal").classList.contains("hidden");
+
       if (!modalHidden && editHidden) {
         if (e.key === "ArrowLeft") navigateHilera(-1);
         if (e.key === "ArrowRight") navigateHilera(1);
         if (e.key === "Escape") closeHileraModal();
+      } else if (modalHidden && pinHidden && haHidden && selectedGroupId) {
+        if (e.key === "ArrowLeft") navigateCuartel(-1);
+        if (e.key === "ArrowRight") navigateCuartel(1);
       }
     });
 
