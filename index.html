@@ -343,6 +343,16 @@
       color: #ffffff;
       border-color: var(--adultas-main);
     }
+    .btn-section-ha {
+      padding: 0.36rem 0.62rem;
+      font-size: 0.72rem;
+      border-radius: 0.65rem;
+    }
+    .btn-section-ha.has-value {
+      background: var(--adultas-soft);
+      color: var(--adultas-dark);
+      border-color: var(--adultas-border);
+    }
 
     .card-footer { margin-top: 0.95rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); }
     .progress-track { height: 0.45rem; width: 100%; background: var(--bg-subtle); border-radius: 9999px; overflow: hidden; display: flex; }
@@ -392,7 +402,7 @@
       font-weight: 800;
       color: var(--text-muted);
       padding: 0 0.55rem;
-      border-left: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
       border-right: 1px solid var(--border-color);
     }
 
@@ -671,7 +681,7 @@
               <div class="dim-card-info">
                 <div class="dim-icon-box">📏</div>
                 <div>
-                  <span class="dim-label">Superficie del cuartel</span>
+                  <span id="dim-card-label" class="dim-label">Superficie del cuartel</span>
                   <span id="cuartel-hectareas-text" class="dim-value">Sin definir</span>
                 </div>
               </div>
@@ -796,7 +806,7 @@
       <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.3rem;">Ingresa la contraseña del servidor para habilitar la edición. Se comprobará al guardar cambios en Google Sheets.</p>
       <input
         type="password"
-        id="pin-input"
+                id="pin-input"
         maxlength="128"
         autocomplete="current-password"
         placeholder="Contraseña"
@@ -965,6 +975,63 @@
       return val !== null ? `${Number(val).toLocaleString("es-CL", { maximumFractionDigits: 2 })} ha` : "Sin definir";
     }
 
+    function parseHaValue(value) {
+      if (value === "" || value === null || value === undefined) return null;
+      const num = Number(String(value).replace(",", ".").trim());
+      if (!Number.isFinite(num) || num <= 0 || num > 100000) return null;
+      return Math.round(num * 100) / 100;
+    }
+
+    function normalizeKey(value) {
+      return String(value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    // Acepta como clave el id del bloque, el nombre completo del cuartel o su nombre base.
+    // Así funciona aunque el Apps Script devuelva el mapa `hectareas` con nombres en vez de ids.
+    function findBlockByKey(key) {
+      const raw = String(key ?? "").trim();
+      if (!raw) return null;
+      const candidates = orchardData.length ? orchardData : buildBaseData();
+      const byId = candidates.find(block => block.id === raw);
+      if (byId) return byId;
+      const normalized = normalizeKey(raw);
+      return candidates.find(block => normalizeKey(block.nombre) === normalized) ||
+        candidates.find(block => normalizeKey(getDisplayBaseName(block)) === normalized) ||
+        candidates.find(block => normalizeKey(block.nombre.replace(/\s*\([^)]*\)\s*/g, "")) === normalized) ||
+        null;
+    }
+
+    function mergeCloudHectareas(cloudHectareas) {
+      if (!cloudHectareas || typeof cloudHectareas !== "object") return;
+      let entries = [];
+      if (Array.isArray(cloudHectareas)) {
+        entries = cloudHectareas
+          .filter(item => Array.isArray(item) && item.length >= 2)
+          .map(item => [item[0], item[1]]);
+      } else {
+        entries = Object.entries(cloudHectareas);
+      }
+      entries.forEach(([key, value]) => {
+        const ha = parseHaValue(value);
+        if (ha === null) return;
+        const block = findBlockByKey(key);
+        if (block) hectareasMap[block.id] = ha;
+      });
+    }
+
+    function getGroupHectareas(group) {
+      const details = group.blocks.map(block => ({
+        block,
+        label: getSectionLabel(block),
+        ha: getBlockHectareas(block.id)
+      }));
+      const defined = details.filter(item => item.ha !== null);
+      const total = defined.length
+        ? Math.round(defined.reduce((sum, item) => sum + item.ha, 0) * 100) / 100
+        : null;
+      return { details, total, missing: details.length - defined.length };
+    }
+
     let orchardData = buildBaseData();
     let currentFilter = "ALL";
     let selectedGroupId = null;
@@ -975,6 +1042,7 @@
     let sheetIsEmpty = false;
     let isSyncing = false;
     let hasPendingSync = false;
+    let pendingActionAfterPin = null;
 
     // Agrupa cuarteles con el mismo nombre base (ej: C-1 Lapins + C-1 Santina),
     // pero mantiene los Rainier en su propia tarjeta aparte.
@@ -1128,21 +1196,20 @@
         });
         // Leer hectáreas si vienen en la columna 9 (índice 8) desde Google Sheets
         if (r.length >= 9 && r[8] !== "" && r[8] !== null && r[8] !== undefined) {
-          const parsedHa = Number(String(r[8]).replace(",", "."));
-          if (Number.isFinite(parsedHa) && parsedHa > 0 && parsedHa <= 100000) {
+          const parsedHa = parseHaValue(r[8]);
+          if (parsedHa !== null) {
             groupedCloud.get(key).ha = parsedHa;
           }
         }
       });
 
       groupedCloud.forEach((group, key) => {
-        const target = blockMap.get(key) || merged.find(b => b.nombre.trim().toLowerCase() === group.nombre.toLowerCase());
+        const target = blockMap.get(key) || merged.find(b => normalizeKey(b.nombre) === normalizeKey(group.nombre));
         if (!target) return;
         if (group.ha !== null) {
           hectareasMap[target.id] = group.ha;
         }
-        const rowMap = new Map(target.hileras.map(item => [String(item.h), item]));
-        group.rows.forEach(cr => {
+        const rowMap = new Map(targ        group.rows.forEach(cr => {
           if (rowMap.has(String(cr.h))) {
             const existing = rowMap.get(String(cr.h));
             existing.a = cr.a;
@@ -1178,15 +1245,8 @@
           if (data.rows.length > 0) {
             sheetIsEmpty = false;
             if (!hasPendingSync) {
-              // También soportar si el servidor devuelve un mapa `hectareas` aparte
-              if (data.hectareas && typeof data.hectareas === "object") {
-                Object.entries(data.hectareas).forEach(([id, val]) => {
-                  const num = Number(val);
-                  if (Number.isFinite(num) && num > 0 && num <= 100000) {
-                    hectareasMap[id] = num;
-                  }
-                });
-              }
+              // Soporte para el mapa `hectareas` aparte, venga con ids o con nombres de cuartel
+              mergeCloudHectareas(data.hectareas);
               applyCloudRows(data.rows);
             }
             const nowStr = new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
@@ -1261,7 +1321,7 @@
           const errMsg = result && result.error ? result.error : "Error al guardar";
           setSyncStatus("offline", `Error: ${errMsg}`);
           const normalizedError = errMsg.toLowerCase();
-          if (["pin", "contraseña", "no autorizado", "unauthorized", "forbidden"].some(term => normalizedError.includes(term))) {
+          if (["pin", "contraseña", "clave", "password", "credencial", "no autorizado", "unauthorized", "forbidden"].some(term => normalizedError.includes(term))) {
             currentPin = "";
             isEditorMode = false;
             updateRoleUI();
@@ -1290,7 +1350,7 @@
     }
 
     function openResetConfirmModal() {
-      if (!isEditorMode || !currentPin) { openPinModal(); return; }
+      if (!isEditorMode || !currentPin) { openPinModal(() => openResetConfirmModal()); return; }
       document.getElementById("reset-modal").classList.remove("hidden");
     }
 
@@ -1326,7 +1386,8 @@
       }
     }
 
-    function openPinModal() {
+    function openPinModal(afterUnlock = null) {
+      pendingActionAfterPin = typeof afterUnlock === "function" ? afterUnlock : null;
       const input = document.getElementById("pin-input");
       input.value = "";
       document.getElementById("pin-modal").classList.remove("hidden");
@@ -1334,6 +1395,7 @@
     }
 
     function closePinModal() {
+      pendingActionAfterPin = null;
       document.getElementById("pin-modal").classList.add("hidden");
     }
 
@@ -1342,6 +1404,7 @@
       if (!val) { showToast("⚠️", "Ingresa tu contraseña"); return; }
 
       const btn = document.getElementById("btn-submit-pin");
+      const nextAction = pendingActionAfterPin;
       btn.disabled = true;
       btn.textContent = "Activando...";
       try {
@@ -1352,6 +1415,7 @@
         closePinModal();
         updateRoleUI();
         showToast("🔓", "Modo Editor activado. La contraseña se validará al guardar.");
+        if (nextAction) setTimeout(nextAction, 0);
       } finally {
         btn.disabled = false;
         btn.textContent = "Desbloquear";
@@ -1450,14 +1514,15 @@
         const pctF = st.total ? (st.f / st.total) * 100 : 0;
         const pctS = st.total ? (st.s / st.total) * 100 : 0;
         const primaryBlock = group.blocks[0];
-        const haVal = getBlockHectareas(primaryBlock.id);
+        const groupHa = getGroupHectareas(group);
+        const haDetails = groupHa.details.map(d => `${d.label}: ${formatHa(d.ha)}`).join(" · ");
 
         let badgeClass = "badge badge-num", badgeText = "Cuarteles 1 - 27";
         if (group.isRainier) { badgeClass = "badge badge-rainier"; badgeText = "Sector C · Rainier"; }
-        else if (group.sector === "C") { badgeClass = "badge badge-c"; badgeText = "Sector C"; }
+        else if (group.sector === "C") { badgeClass = "badge-c"; badgeText = "Sector C"; }
 
-        const haPill = haVal !== null
-          ? `<span class="pill-ha-set">📏 ${formatHa(haVal)}</span>`
+        const haPill = groupHa.total !== null
+          ? `<span class="pill-ha-set" title="${escapeHTML(haDetails)}">📏 ${formatHa(groupHa.total)}</span>`
           : `<span class="pill-ha-empty">+ ha</span>`;
 
         const sectionsPill = group.blocks.length > 1
@@ -1547,8 +1612,8 @@
       document.getElementById("view-cuarteles").classList.remove("hidden");
       updateGlobalSummary();
       renderCuarteles();
-    }
-
+    }et.hileras.map(item => [String(item.h), item]));
+    
     function refreshCurrentView() {
       updateGlobalSummary();
       if (selectedGroupId) {
@@ -1593,11 +1658,20 @@
         : group.blocks.map(b => `${getSectionLabel(b)}: ${b.orientacion}`).join(" · ");
 
       const primaryBlock = group.blocks[0];
-      selectedBlockId = primaryBlock.id;
+      if (!selectedBlockId || !group.blocks.some(b => b.id === selectedBlockId)) {
+        selectedBlockId = primaryBlock.id;
+      }
       const haVal = getBlockHectareas(primaryBlock.id);
       const dimCard = document.getElementById("dim-card");
+      const dimLabel = document.getElementById("dim-card-label");
       const haText = document.getElementById("cuartel-hectareas-text");
       const haBtn = document.getElementById("btn-edit-hectareas");
+      if (dimLabel) {
+        dimLabel.textContent = group.blocks.length > 1
+          ? `Superficie · ${getSectionLabel(primaryBlock)}`
+          : "Superficie del cuartel";
+      }
+      haBtn.onclick = () => openHectareasModalFor(primaryBlock.id);
       if (haVal !== null) {
         dimCard.classList.add("has-value");
         haText.textContent = formatHa(haVal);
@@ -1625,6 +1699,7 @@
         sectionWrap.className = "section-block";
 
         if (group.blocks.length > 1) {
+          const secHa = getBlockHectareas(block.id);
           const secHeader = document.createElement("div");
           secHeader.className = "section-header-clean";
           secHeader.innerHTML = `
@@ -1637,6 +1712,7 @@
               <span class="c-formacion">🌱 ${fmt(bSt.f)}</span>
               <span class="c-secas">🍂 ${fmt(bSt.s)}</span>
               <span class="total-chip">${fmt(bSt.total)}</span>
+              <button type="button" class="btn-dim-action btn-section-ha ${secHa !== null ? "has-value" : ""}" onclick="openHectareasModalFor('${escapeHTML(block.id)}')" title="Superficie de ${escapeHTML(block.nombre)}">📏 ${secHa !== null ? formatHa(secHa) : "+ ha"}</button>
             </div>`;
           sectionWrap.appendChild(secHeader);
         }
@@ -1731,7 +1807,8 @@
       const editMode = document.getElementById("modal-edit-mode");
       const triggerRow = document.getElementById("edit-trigger-row");
       if (enable) {
-        if (!isEditorMode) { openPinModal(); return; }
+        if (!isEditorMode) { openPinModal(() => toggleEditMode(true)); return; }
+        if (!selectedBlockId || selectedRowIndex === null) return;
         const block = orchardData.find(b => b.id === selectedBlockId);
         const row = block.hileras[selectedRowIndex];
         document.getElementById("edit-a").value = row.a;
@@ -1785,6 +1862,11 @@
     async function saveHectareas() {
       const block = orchardData.find(b => b.id === selectedBlockId);
       if (!block) return;
+      if (!isEditorMode || !currentPin) {
+        closeHectareasModal();
+        openPinModal(() => openHectareasModalFor(block.id));
+        return;
+      }
       const input = document.getElementById("hectareas-input");
       const raw = input.value.trim().replace(",", ".");
       const value = Number(raw);
@@ -1796,30 +1878,43 @@
 
       const btn = document.getElementById("btn-save-hectareas");
       btn.disabled = true;
-      const prevVal = hectareasMap[block.id];
-      hectareasMap[block.id] = Math.round(value * 100) / 100;
+      const blockId = block.id;
+      const blockName = block.nombre;
+      const prevVal = hectareasMap[blockId];
+      hectareasMap[blockId] = Math.round(value * 100) / 100;
       saveHectareasLocal();
       refreshCurrentView();
 
-      const ok = await pushToCloud(`Superficie de ${block.nombre} guardada ✓`);
-      btn.disabled = false;
+      let ok = false;
+      try {
+        ok = await pushToCloud(`Superficie de ${blockName} guardada ✓`);
+      } finally {
+        btn.disabled = false;
+      }
       if (ok) {
         closeHectareasModal();
       } else if (prevVal !== undefined) {
-        hectareasMap[block.id] = prevVal;
+        hectareasMap[blockId] = prevVal;
         saveHectareasLocal();
         refreshCurrentView();
       } else {
-        delete hectareasMap[block.id];
+        delete hectareasMap[blockId];
         saveHectareasLocal();
         refreshCurrentView();
       }
     }
 
+    function openHectareasModalFor(blockId) {
+      const block = orchardData.find(b => b.id === blockId);
+      if (!block) return;
+      selectedBlockId = block.id;
+      openHectareasModal();
+    }
+
     function openHectareasModal() {
-      if (!isEditorMode) {
-        openPinModal();
+      if (!isEditorMode || !currentPin) {
         showToast("🔐", "Activa el Modo Editor para agregar dimensiones.");
+        openPinModal(() => openHectareasModal());
         return;
       }
       const block = orchardData.find(b => b.id === selectedBlockId);
