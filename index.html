@@ -861,7 +861,7 @@
     // =========================================================================
     // ENDPOINT EN VIVO DE GOOGLE APPS SCRIPT (ACTUALIZADO)
     // =========================================================================
-    const API_URL = "https://script.google.com/macros/s/AKfycbxcZ_HMhkjuQNzINzdz0O1eAF7xG96Xb5hdoNixY2JllTJ2xujoNUYTsKVTnzvvnhuS/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyCOQTWhy5l6i_Ajuw_y8jHnQ-6ydG1Jyq34OOOaCqmuE4n6m6FfyWYyCe_sMJamNcJ/exec";
     const STORAGE_KEY = "inventario_cerezos_fundo_cache_v1";
     const HECTAREAS_KEY = "inventario_cerezos_hectareas_v1";
 
@@ -1181,8 +1181,14 @@
 
       try {
         const res = await fetchWithTimeout(API_URL, { method: "GET", cache: "no-store" });
-        if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
-        const data = await res.json();
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error("INVALID_JSON");
+        }
 
         if (data && data.ok && Array.isArray(data.rows)) {
           if (data.rows.length > 0) {
@@ -1208,12 +1214,29 @@
             if (manualTrigger) showToast("ℹ️", "La hoja está vacía; activa Modo Editor para subir la base");
           }
         } else {
-          throw new Error("Respuesta inválida del servidor");
+          throw new Error((data && data.error) ? `SERVER_${data.error}` : "INVALID_RESPONSE");
         }
       } catch (err) {
         const hasCache = loadLocalCache();
-        setSyncStatus("offline", hasCache ? "Sin internet · Usando respaldo guardado" : "Sin internet · Base local");
-        if (manualTrigger) showToast("📡", "Sin conexión: mostrando datos guardados");
+        const code = err && err.message ? err.message : "";
+        let statusMsg = hasCache ? "Sin conexión · Usando respaldo guardado" : "Sin conexión · Base local";
+        let toastMsg = "Sin conexión: mostrando datos guardados";
+
+        if (code === "INVALID_JSON") {
+          statusMsg = "Error de acceso · Revisa permiso 'Cualquier persona' en Apps Script";
+          toastMsg = "Apps Script no devolvió datos (revisa permiso 'Cualquier persona')";
+        } else if (code.startsWith("SERVER_")) {
+          const detail = code.slice(7);
+          statusMsg = `Error servidor: ${detail}`;
+          toastMsg = `Error de Google Sheets: ${detail}`;
+        } else if (code.startsWith("HTTP_")) {
+          const httpCode = code.slice(5);
+          statusMsg = `Error HTTP ${httpCode} · Revisa la URL del script`;
+          toastMsg = `Error HTTP ${httpCode} al conectar con Google Sheets`;
+        }
+
+        setSyncStatus("offline", statusMsg);
+        if (manualTrigger) showToast("📡", toastMsg);
       } finally {
         isSyncing = false;
         if (refreshIcon) refreshIcon.classList.remove("spin-icon");
@@ -1255,8 +1278,14 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ pin: pinToUse, rows: buildFlatRows(), hectareas: hectareasMap })
         });
-        if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
-        const result = await res.json();
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        const rawText = await res.text();
+        let result;
+        try {
+          result = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error("INVALID_JSON");
+        }
 
         if (result && result.ok) {
           sheetIsEmpty = false;
@@ -1276,13 +1305,19 @@
             isEditorMode = false;
             updateRoleUI();
             if (!document.getElementById("hilera-modal").classList.contains("hidden")) toggleEditMode(false);
-            showToast("🔐", "Contraseña incorrecta o sesión no autorizada.");
+            showToast("🔐", "Contraseña incorrecta. Verifica la clave en Modo Editor.");
           } else {
             showToast("⚠️", errMsg);
           }
           return false;
         }
       } catch (err) {
+        const code = err && err.message ? err.message : "";
+        if (code === "INVALID_JSON" || code.startsWith("HTTP_")) {
+          setSyncStatus("offline", "Error de permiso o URL en Apps Script");
+          showToast("⚠️", "Google Apps Script rechazó la respuesta. Revisa acceso 'Cualquier persona'.");
+          return false;
+        }
         hasPendingSync = true;
         setSyncStatus("offline", "Sin señal · Cambios pendientes de subir");
         showToast("📡", "No se pudo confirmar el guardado. Revisa la conexión antes de volver a intentarlo.");
