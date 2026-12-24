@@ -1029,7 +1029,8 @@
       return getCuartelGroups().filter(g => {
         let matchesFilter = true;
         if (currentFilter === "1-27") matchesFilter = g.sector === "1-27";
-        else if (currentFilter === "C") matchesFilter = g.sector === "C";
+        // Excluir los bloques Rainier de la pestaña Sector C para que cada uno quede en su propia pestaña
+        else if (currentFilter === "C") matchesFilter = g.sector === "C" && !g.isRainier;
         else if (currentFilter === "RAINIER") matchesFilter = g.isRainier;
 
         const matchesQuery = !query ||
@@ -1450,19 +1451,40 @@
       return { a, f, s, total: a + f + s, count: block.hileras.length };
     }
 
+    // Identifica de forma segura si un bloque corresponde a la variedad Rainier
+    function isRainierBlock(block) {
+      return String(block && block.variedad || "").toLowerCase().includes("rainier");
+    }
+
+    // Filtra los bloques según la pestaña activa (separando Sector C de Variedad Rainier)
+    function getBlocksByFilter(filter) {
+      if (filter === "1-27") return orchardData.filter(b => b.sector === "1-27");
+      if (filter === "C") return orchardData.filter(b => b.sector === "C" && !isRainierBlock(b));
+      if (filter === "RAINIER") return orchardData.filter(b => isRainierBlock(b));
+      return orchardData;
+    }
+
     function getGlobalStats() {
+      const activeBlocks = getBlocksByFilter(currentFilter);
       let a = 0, f = 0, s = 0, hileras = 0;
-      for (const b of orchardData) {
+      for (const b of activeBlocks) {
         const st = getBlockStats(b);
         a += st.a; f += st.f; s += st.s; hileras += st.count;
       }
-      return { bloques: orchardData.length, hileras, a, f, s, total: a + f + s };
+      return { bloques: activeBlocks.length, hileras, a, f, s, total: a + f + s };
     }
 
     function updateGlobalSummary() {
       const g = getGlobalStats();
+      const tabLabels = {
+        "ALL": "",
+        "1-27": "Cuarteles 1 - 27 · ",
+        "C": "Sector C (sin Rainier) · ",
+        "RAINIER": "Solo Rainier · "
+      };
+      const prefix = tabLabels[currentFilter] || "";
       document.getElementById("global-total").textContent = fmt(g.total);
-      document.getElementById("global-sub-count").textContent = `${fmt(g.bloques)} bloques · ${fmt(g.hileras)} hileras`;
+      document.getElementById("global-sub-count").textContent = `${prefix}${fmt(g.bloques)} bloques · ${fmt(g.hileras)} hileras`;
       document.getElementById("global-adultas").textContent = fmt(g.a);
       document.getElementById("global-formacion").textContent = fmt(g.f);
       document.getElementById("global-secas").textContent = fmt(g.s);
@@ -1475,6 +1497,7 @@
       currentFilter = filter;
       document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
       document.getElementById(`filter-${filter}`).classList.add("active");
+      updateGlobalSummary();
       renderCuarteles();
     }
 
@@ -1498,7 +1521,7 @@
         const haVal = getBlockHectareas(primaryBlock.id);
 
         let badgeClass = "badge badge-num", badgeText = "Cuarteles 1 - 27";
-        if (group.isRainier) { badgeClass = "badge badge-rainier"; badgeText = "Sector C · Rainier"; }
+        if (group.isRainier) { badgeClass = "badge badge-rainier"; badgeText = "Variedad Rainier"; }
         else if (group.sector === "C") { badgeClass = "badge badge-c"; badgeText = "Sector C"; }
 
         const haPill = haVal !== null
@@ -1625,7 +1648,7 @@
 
       const st = getGroupStats(group);
       const badge = document.getElementById("cuartel-badge");
-      if (group.isRainier) { badge.className = "badge badge-rainier"; badge.textContent = "Sector C · Rainier"; }
+      if (group.isRainier) { badge.className = "badge badge-rainier"; badge.textContent = "Variedad Rainier"; }
       else if (group.sector === "C") { badge.className = "badge badge-c"; badge.textContent = "Sector C"; }
       else { badge.className = "badge badge-num"; badge.textContent = "Cuarteles 1 - 27"; }
 
